@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Estudos SAA-C03</title>
-<meta name="claude:search" content="Plataforma pessoal de estudos para a certificação AWS Solutions Architect Associate (SAA-C03), com menu lateral, dashboard de estatísticas, índice de prontidão para marcar a prova, histórico de evolução, cronograma editável, registro de horas com cronômetro, banco de questões, simulados, caderno de erros e materiais em português. Funciona offline num único arquivo HTML.">
+<meta name="claude:search" content="Plataforma pessoal de estudos para a certificação AWS Solutions Architect Associate (SAA-C03), com menu lateral, dashboard, índice de prontidão para marcar a prova, registro de horas com cronômetro, cronograma em semanas e em mês, labs, banco de questões, simulados, caderno de erros e materiais em português. Funciona offline num único arquivo HTML.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--y:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--o:light-dark(#a3a39c,#6b6b66);--h1:light-dark(#d4d4cf,#3f3f3b);--h2:light-dark(#9a9a94,#77776f);--h3:light-dark(#55554f,#b8b8b0);--h4:light-dark(#111110,#ededea)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--y:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--h1:light-dark(#d4d4cf,#3f3f3b);--h2:light-dark(#9a9a94,#77776f);--h3:light-dark(#55554f,#b8b8b0);--h4:light-dark(#111110,#ededea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -37,40 +37,45 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;ma
 <style>
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%;background:linear-gradient(to right,var(--side) 248px,transparent 248px)}
 aside{background:var(--side);color:#ededea;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px}
-.brand{padding:0 10px 18px}.brand b{display:block;font-size:22px;letter-spacing:-.01em}.brand span{font-size:13px;color:#a1a19b}
+.brand{padding:0 10px 14px}.brand b{display:block;font-size:22px}.brand span{font-size:13px;color:#a1a19b}
+.thm{display:flex;align-items:center;gap:8px;margin:0 10px 16px;min-height:40px;padding:6px 12px;border:1px solid #3a3a37;border-radius:6px;background:transparent;color:#d6d6d1;font-weight:500;font-size:14px;width:calc(100% - 20px)}
+.thm:hover{background:#242422;color:#fff}.thm svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 aside nav{display:flex;flex-direction:column;gap:2px}
 aside nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;text-decoration:none;color:#d6d6d1;font-weight:500;font-size:15px;min-height:44px}
 aside nav a svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 aside nav a:hover{background:#242422;color:#fff}
 aside nav a[aria-current=page]{background:#fff;color:#111110}
-aside nav a[aria-current=page] svg{stroke:#111110}
 .sfoot{margin-top:auto;border-top:1px solid #2e2e2b;padding:16px 10px 0;font-size:13px;color:#a1a19b}
 .sfoot b{color:#fff;font-size:28px;display:block;line-height:1}
 .mini{height:6px;background:#2e2e2b;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--y)}
 #status{display:block;margin-top:10px}
-.thm{display:flex;align-items:center;gap:8px;margin:0 10px 18px;min-height:40px;padding:6px 12px;border:1px solid #3a3a37;border-radius:6px;background:transparent;color:#d6d6d1;font-weight:500;font-size:14px;width:calc(100% - 20px)}
-.thm:hover{background:#242422;color:#fff}.thm svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media(max-width:900px){.thm{order:3;margin:0;width:auto;flex:none;padding:6px 10px}.thm span{display:none}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}.thm{order:3;margin:0;width:auto;flex:none;padding:6px 10px}.thm span{display:none}}
 @media(max-width:560px){aside nav a svg{display:none}.brand b{font-size:18px}}
 main{padding:clamp(16px,3vw,36px);max-width:1320px;width:100%}
-.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:22px}
-.top h1{font-size:clamp(28px,3.4vw,40px)}
-.top p{margin:6px 0 0;color:var(--mut)}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.top h1{font-size:clamp(28px,3.4vw,40px)}.top p{margin:6px 0 0;color:var(--mut);max-width:70ch}
 section[data-v]{display:none}section[data-v].on{display:block}
 .card{background:var(--card);border-radius:10px;padding:20px}
-.card h3{font-size:17px;margin-bottom:4px}
-.card .sub{font-size:14px;color:var(--mut);margin:0 0 14px}
-.grid{display:grid;gap:16px}
-.g12{grid-template-columns:repeat(12,minmax(0,1fr))}
-.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
-@media(max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}.c6{grid-column:span 12}}
-@media(max-width:560px){.c3{grid-column:span 12}}
-.kpi b{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1;font-weight:600;margin:6px 0 4px}
-.kpi span{font-size:14px;color:var(--mut)}
-.kpi .tg{font-size:13px;font-weight:600}
-.tg.ok{color:var(--ok)}.tg.warn{color:var(--warn)}.tg.bad{color:var(--bad)}
+.card h3{font-size:17px;margin-bottom:4px}.card .sub{font-size:14px;color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:16px}.g12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:1100px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
 .empty{color:var(--mut);padding:14px 0}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.badge.ok{background:#d9f2e0;color:#14532d}.badge.warn{background:#fff3b0;color:#5c4400}.badge.bad{background:#fde0dd;color:#7a1d16}
+.bar8{height:8px;background:var(--pl);border-radius:4px;overflow:hidden}.bar8 i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.lang{font-size:11px;font-weight:700;border:1px solid var(--line);padding:0 5px;border-radius:3px;margin-left:6px;white-space:nowrap}
+.note{font-size:15px;border-left:3px solid var(--y);padding-left:10px;margin:10px 0}
+.err{color:var(--bad);font-size:14px;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:38px;padding:4px 14px;font-size:15px;border-color:var(--line);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}.task label{flex:1;cursor:pointer}.task .when{font-size:13px;color:var(--mut)}
+.task.hol label{color:var(--mut)}
+svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;font-size:12px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px;align-items:center}
+.leg s{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;text-decoration:none}
 </style>
 
 <div class="app">
@@ -79,148 +84,122 @@ section[data-v]{display:none}section[data-v].on{display:block}
  <button type="button" class="thm" id="thm" aria-label="Tema"></button>
  <nav id="nav">
   <a href="#dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></a>
-  <a href="#evolucao"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg><span>Evolução</span></a>
   <a href="#cronograma"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Cronograma</span></a>
   <a href="#horas"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Horas de estudo</span></a>
   <a href="#praticar"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg><span>Praticar</span></a>
   <a href="#simulados"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Simulados</span></a>
   <a href="#erros"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Caderno de erros</span></a>
+  <a href="#evolucao"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg><span>Evolução</span></a>
   <a href="#materiais"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h13"/></svg><span>Materiais</span></a>
-  <a href="#config"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Configurações</span></a>
+  <a href="#config"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Configurações</span></a>
  </nav>
- <div class="sfoot">
-  Índice de prontidão<b id="sf-idx">–</b><div class="mini"><i id="sf-bar" style="width:0"></i></div>
-  <span id="sf-exam">Prova: –</span>
-  <span id="status">Salvo neste navegador</span>
- </div>
+ <div class="sfoot">Índice de prontidão<b id="sf-idx">–</b><div class="mini"><i id="sf-bar" style="width:0"></i></div><span id="sf-exam"></span><span id="status">Salvo neste navegador</span></div>
 </aside>
 
 <main>
 <style>
-.ready{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
-.gauge{position:relative;width:170px;height:170px}
-.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
-.gauge .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.gauge .v b{font-size:46px;line-height:1}.gauge .v span{font-size:13px;color:var(--mut)}
-.verdict{font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.15;margin-bottom:6px}
-.badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px}
-.badge.ok{background:#d9f2e0;color:#14532d}.badge.warn{background:#fff3b0;color:#5c4400}.badge.bad{background:#fde0dd;color:#7a1d16}
-.comp{display:grid;gap:8px;margin-top:12px}
-.comp div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
-.comp .t{height:8px;background:var(--pl);border-radius:4px;overflow:hidden}.comp .t i{display:block;height:100%;background:var(--ink)}
-@media(max-width:640px){.ready{grid-template-columns:minmax(0,1fr)}.gauge{margin:0 auto}}
-.today h3{font-size:20px}
-.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-.task:first-of-type{border-top:0}.task label{flex:1;cursor:pointer}
-.task .when{font-size:13px;color:var(--mut)}
-.note{font-size:15px;border-left:3px solid var(--y);padding-left:10px;margin:10px 0}
+.rstrip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 22px;align-items:center;padding:16px 20px;margin-bottom:16px}
+.rnum{display:flex;align-items:baseline;gap:4px}.rnum b{font-size:40px;line-height:1}.rnum span{color:var(--mut);font-size:14px}
+.rtxt{display:grid;gap:8px}.rtxt .v{font-weight:600;font-size:17px}
+.rtrack{position:relative;height:10px;background:var(--pl);border-radius:5px}
+.rtrack i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:5px}
+.rtrack s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--y);box-shadow:0 0 0 1px var(--card)}
+.rtick{position:relative;height:16px;font-size:12px;color:var(--mut)}.rtick span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.rstrip details{grid-column:1/-1}.rstrip summary{cursor:pointer;font-size:14px;color:var(--mut)}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.comp div{background:var(--pl2);border-radius:8px;padding:10px 12px;font-size:14px}.comp b{display:block;font-size:20px}.comp .bar8{margin-top:6px}
+@media(max-width:700px){.rstrip{grid-template-columns:auto minmax(0,1fr)}.rstrip .badge{grid-column:1/-1;justify-self:start}}
+.logcard{display:grid;gap:14px;align-content:start}
+.logtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.logtop h3{font-size:22px}
+.tmr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--card);border-radius:10px;padding:16px 18px}
+.tmr b{font-size:clamp(34px,4vw,48px);font-variant-numeric:tabular-nums;line-height:1;min-width:5.2em}
+.tmr button{background:var(--y);color:#111110;border-color:var(--y)}.tmr button.ghost{background:transparent;color:var(--card);border-color:var(--mut)}
 .log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
-.log label{display:grid;gap:4px;font-size:13px;font-weight:600}
-.log .w2,.log .w4{grid-column:1/-1}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{min-height:36px;padding:4px 12px;font-size:14px;border-color:var(--line);font-weight:500}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;padding:12px;background:var(--pl2);border-radius:8px}
-.timer b{font-size:28px;font-variant-numeric:tabular-nums;min-width:4.5em}
+.log label{display:grid;gap:4px;font-size:13px;font-weight:600}.log .full{grid-column:1/-1}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1250px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{display:grid;gap:4px;align-content:start}
+.kpi .l{font-size:14px;color:var(--mut)}.kpi b{font-size:clamp(30px,3.2vw,40px);line-height:1.05;font-weight:600}
+.kpi .s{font-size:13px;font-weight:600}.kpi .bar8{margin-top:8px}
+.s.ok{color:var(--ok)}.s.warn{color:var(--warn)}.s.bad{color:var(--bad)}
 .hm{display:grid;gap:3px;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
-.hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--pl);min-width:8px}
+.hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--pl);min-width:10px}
 .hm i.l1{background:var(--h1)}.hm i.l2{background:var(--h2)}.hm i.l3{background:var(--h3)}.hm i.l4{background:var(--h4)}
 .hm i.t{outline:2px solid var(--y);outline-offset:1px}
-.hm i.x{background:transparent}
-.hm em{font-style:normal;font-size:11px;color:var(--mut);text-align:center;line-height:1}
-.hm .dl{font-size:11px;color:var(--mut);display:flex;align-items:center}
-.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px;align-items:center}
-.leg s{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;text-decoration:none}
-.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
-.bar .t{height:12px;background:var(--pl);position:relative;border-radius:6px;overflow:hidden}.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px}
-.bar .t s{position:absolute;top:0;bottom:0;width:2px;background:var(--y);left:80%}
-svg.ch{width:100%;display:block;overflow:visible}
-svg.ch text{fill:currentColor;font-size:12px}
+.hm em{font-style:normal;font-size:11px;color:var(--mut);text-align:center;line-height:1}.hm .dl{font-size:11px;color:var(--mut);display:flex;align-items:center}
+.dbar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.dbar .t{height:12px;background:var(--pl);position:relative;border-radius:6px;overflow:hidden}.dbar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px}
+.dbar .t s{position:absolute;top:0;bottom:0;width:2px;background:var(--y);left:80%}
 </style>
 <section data-v="dashboard">
- <div class="top"><div><h1 id="d-title">Dashboard</h1><p id="d-sub"></p></div><button class="pri" id="d-log-btn">Registrar estudo</button></div>
+ <div class="top"><div><h1>Dashboard</h1><p id="d-sub"></p></div></div>
+ <div class="card rstrip" id="rstrip">
+  <div class="rnum"><b id="r-idx">–</b><span>/100</span></div>
+  <div class="rtxt"><div class="v" id="r-verdict"></div><div><div class="rtrack"><i id="r-fill"></i><s style="left:65%"></s><s style="left:80%"></s></div><div class="rtick"><span style="left:65%">65</span><span style="left:80%">80</span></div></div><div class="sm mut" id="r-why"></div></div>
+  <span class="badge" id="r-badge"></span>
+  <details><summary>O que compõe o índice de prontidão</summary><div class="comp" id="r-comp"></div></details>
+ </div>
  <div class="grid g12">
-  <div class="card c8"><div class="ready">
-   <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" style="stroke:var(--pl)" stroke-width="12" fill="none"/><circle id="g-arc" cx="60" cy="60" r="52" style="stroke:var(--ink)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="0 327"/><circle cx="60" cy="60" r="52" style="stroke:var(--y)" stroke-width="12" fill="none" stroke-dasharray="2 325" stroke-dashoffset="-261"/></svg><div class="v"><b id="g-val">–</b><span>de 100</span></div></div>
-   <div><span class="badge" id="r-badge">–</span><div class="verdict" id="r-verdict"></div><div class="mut sm" id="r-why"></div><div class="comp" id="r-comp"></div></div>
-  </div></div>
-  <div class="card c4 today" id="today"></div>
-  <div class="card c3 kpi"><span>Dias até a prova</span><b id="k-days">–</b><span class="tg" id="k-days-t"></span></div>
-  <div class="card c3 kpi"><span>Horas de AWS</span><b id="k-hours">0</b><span class="tg" id="k-hours-t"></span></div>
-  <div class="card c3 kpi"><span>Sequência de estudo</span><b id="k-streak">0</b><span class="tg" id="k-streak-t"></span></div>
-  <div class="card c3 kpi"><span>Plano concluído</span><b id="k-plan">0%</b><span class="tg" id="k-plan-t"></span></div>
-  <div class="card c8"><h3>Horas por semana</h3><p class="sub">Horas de estudo registradas em cada semana. A marca amarela é a meta semanal.</p><svg class="ch" id="ch-week" height="240" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>Horas registradas</span><span><s style="background:var(--y)"></s>Meta da semana</span></div></div>
-  <div class="card c4"><h3>Domínios da prova</h3><p class="sub">Acerto no banco de questões do app. A marca amarela é 80%.</p><div id="dom-bars"></div></div>
+  <div class="card c7 logcard" id="logcard"></div>
+  <div class="card c5" id="today"></div>
+  <div class="c12 kpis" id="kpis"></div>
+  <div class="card c8"><h3>Horas por semana</h3><p class="sub">Horas registradas em cada semana do plano. A marca amarela é a meta da semana.</p><svg class="ch" id="ch-week" height="230" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>Horas registradas</span><span><s style="background:var(--y)"></s>Meta da semana</span></div></div>
+  <div class="card c4"><h3>Domínios da prova</h3><p class="sub">Acerto no banco de questões da plataforma. A marca amarela é 80%.</p><div id="dom-bars"></div></div>
   <div class="card c7"><h3>Dias de estudo</h3><p class="sub">Cada quadrado é um dia do plano. Quanto mais escuro, mais tempo de estudo.</p><div class="scroll"><div class="hm" id="hm"></div></div><div class="leg"><span>Menos</span><span><s style="background:var(--pl)"></s></span><span><s style="background:var(--h1)"></s></span><span><s style="background:var(--h2)"></s></span><span><s style="background:var(--h3)"></s></span><span><s style="background:var(--h4)"></s></span><span>Mais</span><span><s style="background:transparent;outline:2px solid var(--y)"></s>Hoje</span></div></div>
-  <div class="card c5"><h3>Simulados</h3><p class="sub">Nota de cada simulado registrado. A faixa amarela vai de 80% a 100%.</p><svg class="ch" id="ch-sim" height="200" role="img" aria-label="Notas dos simulados"></svg></div>
+  <div class="card c5"><h3>Simulados</h3><p class="sub">Nota de cada simulado registrado. A faixa amarela vai de 80% a 100%.</p><svg class="ch" id="ch-sim" height="210" role="img" aria-label="Notas dos simulados"></svg></div>
  </div>
 </section>
 
 <style>
-.wt{width:100%;border-collapse:collapse;font-size:15px}
-.wt th,.wt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.wt th{font-size:13px;color:var(--mut);font-weight:600}
-.wt tr.cur td{background:var(--pl2)}
-.ms{list-style:none;padding:0;margin:0}
-.ms li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.ms li:first-child{border-top:0}.ms li.no{color:var(--mut)}
-</style>
-<section data-v="evolucao">
- <div class="top"><div><h1>Evolução</h1><p>Seu histórico semana a semana, recalculado a partir dos registros. Se você corrigir uma data ou uma hora, o histórico se ajusta.</p></div></div>
- <div class="grid g12">
-  <div class="card c8"><h3>Índice de prontidão por semana</h3><p class="sub">Acima da linha de 80 dá para marcar a prova. Entre 65 e 80, marque para 3 ou 4 semanas depois.</p><svg class="ch" id="ch-idx" height="240" role="img" aria-label="Índice de prontidão por semana"></svg></div>
-  <div class="card c4"><h3>Marcos</h3><p class="sub">Conquistas do caminho, com a data em que aconteceram.</p><ul class="ms" id="ms"></ul></div>
-  <div class="card c6"><h3>Horas de AWS acumuladas</h3><p class="sub">Linha cheia: o que você registrou. Tracejada: o que o plano previa.</p><svg class="ch" id="ch-cum" height="220" role="img" aria-label="Horas acumuladas"></svg></div>
-  <div class="card c6"><h3>Acerto por domínio</h3><p class="sub">Acerto acumulado no banco do app, semana a semana.</p><svg class="ch" id="ch-dom" height="220" role="img" aria-label="Acerto por domínio ao longo das semanas"></svg><div class="leg" id="dom-leg"></div></div>
-  <div class="card c12"><h3>Semana a semana</h3><div class="scroll"><table class="wt stack" id="evt"><thead><tr><th>Semana</th><th>Horas AWS</th><th>Acumulado</th><th>Simulados</th><th>Pior domínio</th><th>Erros abertos</th><th>Índice</th></tr></thead><tbody></tbody></table></div></div>
- </div>
-</section>
-
-<style>
+.vt{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.vt button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.rot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 16px}
+.rot div{background:var(--card);padding:10px 4px;text-align:center;font-size:13px;border-radius:6px}.rot div.on{background:var(--ink);color:var(--card)}.rot b{display:block;font-size:15px}
+@media(max-width:600px){.rot{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .wl{display:grid;gap:10px}
-details.w{background:var(--card);border-radius:10px}
-details.w.cur{box-shadow:inset 5px 0 0 var(--y)}
+details.w{background:var(--card);border-radius:10px}details.w.cur{box-shadow:inset 5px 0 0 var(--y)}
 details.w summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:6.5em minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px}
 details.w summary::-webkit-details-marker{display:none}
-.wn{font-weight:700;font-size:15px}.wd{font-size:13px;color:var(--mut)}
-.wtt{font-weight:600}
-.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pl2);white-space:nowrap}
-.pill.done{background:var(--ink);color:var(--card)}
-.pill.hol{background:#fff3b0;color:#5c4400}
-.wb{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.wn{font-weight:700;font-size:15px}.wd{font-size:13px;color:var(--mut)}.wtt{font-weight:600}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pl2);white-space:nowrap}.pill.done{background:var(--ink);color:var(--card)}.pill.hol{background:#fff3b0;color:#5c4400}
+.wb{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
 @media(max-width:820px){.wb{grid-template-columns:minmax(0,1fr)}details.w summary{grid-template-columns:5.2em minmax(0,1fr)}details.w summary .pill{grid-column:2;justify-self:start}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tags span{font-size:13px;background:var(--pl2);padding:3px 9px;border-radius:4px}
 .ml{display:flex;flex-direction:column;gap:3px;margin-top:6px}.ml a{font-weight:500}
-.lang{font-size:11px;font-weight:700;border:1px solid var(--line);padding:0 5px;border-radius:3px;margin-left:6px;white-space:nowrap}
-.hbar{height:8px;background:var(--pl);border-radius:4px;overflow:hidden;margin:6px 0 2px}.hbar i{display:block;height:100%;background:var(--ink)}
-.rot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 18px}
-.rot div{background:var(--card);padding:10px 4px;text-align:center;font-size:13px;border-radius:6px}
-.rot div.aws{background:var(--ink);color:var(--card)}.rot div.res{background:var(--pl)}
-.rot b{display:block;font-size:15px}
-@media(max-width:600px){.rot{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lab{background:var(--pl2);border-radius:8px;padding:12px 14px;margin-top:14px}
+.lab h4{margin:0 0 6px;font-size:15px}.lab .task{border-color:var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .hd{font-size:13px;color:var(--mut);font-weight:600;padding:4px 6px}
+.cal .d{background:var(--card);border-radius:8px;min-height:104px;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.cal .d.out{opacity:.4}.cal .d.today{box-shadow:inset 0 0 0 2px var(--y)}
+.cal .d .n{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:4px}
+.cal .d .n em{font-style:normal;font-weight:500;color:var(--mut);font-size:11px}
+.cal .ses{display:flex;gap:5px;align-items:flex-start;line-height:1.25}
+.cal .ses i{flex:none;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--ink);margin-top:2px}.cal .ses.ok i{background:var(--ink)}
+.cal .hol{color:var(--warn);font-weight:600}.cal .min{margin-top:auto;font-weight:700}
+.cal .exam{background:var(--y);color:#111110;font-weight:700;border-radius:4px;padding:1px 6px;align-self:flex-start}
+@media(max-width:760px){.cal .d{min-height:62px;padding:5px}.cal .ses span,.cal .hol{display:none}.cal .ses{display:inline-flex}.cal .d .n em{display:none}}
 </style>
 <section data-v="cronograma">
  <div class="top"><div><h1>Cronograma</h1><p id="cr-sub"></p></div><a href="#config" class="sm">Mudar datas e rotina</a></div>
- <div class="rot" id="rot"></div>
- <div class="wl" id="weeks"></div>
+ <div class="vt" role="group" aria-label="Visualização"><button class="ghost" data-cv="sem" aria-pressed="true">Semanas</button><button class="ghost" data-cv="mes" aria-pressed="false">Mês</button></div>
+ <div id="cv-sem"><div class="rot" id="rot"></div><div class="wl" id="weeks"></div></div>
+ <div id="cv-mes" hidden><div class="vt"><button class="ghost sm" id="m-prev" aria-label="Mês anterior">‹</button><b id="m-title" style="font-size:20px;min-width:9em;text-align:center"></b><button class="ghost sm" id="m-next" aria-label="Próximo mês">›</button><button class="ghost sm" id="m-today">Hoje</button></div><div class="cal" id="cal"></div><div class="leg"><span><s style="border:1.5px solid var(--ink)"></s>Sessão planejada</span><span><s style="background:var(--ink)"></s>Sessão concluída</span><span><s style="background:var(--y)"></s>Prova</span><span>Em negrito: minutos registrados no dia</span></div></div>
 </section>
 
 <style>
 .st{width:100%;border-collapse:collapse;font-size:15px}
-.st th,.st td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.st th,.st td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .st th{font-size:13px;color:var(--mut);font-weight:600;padding-block:10px}
-.st input,.st select{min-height:38px;padding:4px 8px;font-size:15px}
-.st td.n{width:7em}.st td.d{width:10.5em}.st td.k{width:9em}
-.sumrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-.sumrow div{background:var(--pl2);border-radius:8px;padding:10px 14px;font-size:14px}.sumrow b{font-size:20px;display:block}
+.st input{min-height:38px;padding:4px 8px;font-size:15px}.st td.n{width:7em}.st td.d{width:10.5em}
+.sumrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.sumrow div{background:var(--pl2);border-radius:8px;padding:10px 14px;font-size:14px}.sumrow b{font-size:20px;display:block}
 </style>
 <section data-v="horas">
- <div class="top"><div><h1>Horas de estudo</h1><p>Registre cada sessão de estudo. Tudo aqui pode ser editado direto na tabela: data, duração e nota.</p></div></div>
+ <div class="top"><div><h1>Horas de estudo</h1><p>Registre cada sessão. Data, duração e nota podem ser editadas direto na tabela.</p></div></div>
  <div class="grid g12">
-  <div class="card c5"><h3>Nova sessão</h3><p class="sub">Use o cronômetro ou informe a duração.</p><div id="logbox"></div></div>
-  <div class="card c7"><h3>Resumo</h3><p class="sub">Totais de todo o período e da semana atual.</p><div class="sumrow" id="h-sum"></div>
-   <label class="sm" for="h-filter" style="font-weight:600">Mostrar</label> <select id="h-filter" style="max-width:20em;margin-top:4px"></select>
-  </div>
+  <div class="card c6 logcard" id="logcard2"></div>
+  <div class="card c6"><h3>Resumo</h3><p class="sub">Totais do plano e da semana atual.</p><div class="sumrow" id="h-sum"></div><label class="sm" for="h-filter" style="font-weight:600">Mostrar</label><select id="h-filter" style="max-width:22em;margin-top:4px;display:block"></select></div>
   <div class="card c12"><div class="scroll"><table class="st stack" id="st"><thead><tr><th>Data</th><th>Minutos</th><th>Nota</th><th>Semana</th><th></th></tr></thead><tbody></tbody></table></div></div>
  </div>
 </section>
@@ -229,63 +208,61 @@ details.w summary::-webkit-details-marker{display:none}
 .qz{max-width:860px}
 .qopts{display:grid;gap:10px;margin:18px 0}
 .qopt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);padding:12px 14px;border-radius:8px;cursor:pointer;background:var(--card)}
-.qopt:has(input:checked){border-color:var(--ink)}
-.qopt input{margin-top:2px}
+.qopt:has(input:checked){border-color:var(--ink)}.qopt input{margin-top:2px}
 .qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px}
-.qtext{font-size:18px;font-weight:500}
-.qnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qtext{font-size:18px;font-weight:500}.qnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:6px 0 18px}
-.cfg label{font-size:14px;font-weight:600;display:grid;gap:6px}
-.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+.cfg label{font-size:14px;font-weight:600;display:grid;gap:6px}.ck{display:flex;gap:10px;align-items:center;min-height:44px}
 @media(max-width:640px){.cfg{grid-template-columns:minmax(0,1fr)}}
-.res{border-top:1px solid var(--line);padding:14px 0}
-.res .okk{color:var(--ok);font-weight:700}.res .no{color:var(--bad);font-weight:700}
+.res{border-top:1px solid var(--line);padding:14px 0}.res .okk{color:var(--ok);font-weight:700}.res .no{color:var(--bad);font-weight:700}
 .big{font-size:clamp(44px,7vw,72px);font-weight:600;line-height:1}
-.err{color:var(--bad);font-size:14px;margin-top:6px}
 </style>
 <section data-v="praticar">
- <div class="top"><div><h1>Praticar</h1><p>41 questões originais por domínio, no estilo da prova, para fixar cada tema. Não substituem os simulados completos. As que você errar vão para o caderno de erros.</p></div></div>
+ <div class="top"><div><h1>Praticar</h1><p>41 questões originais, separadas pelos domínios da prova, para fixar cada tema. Elas contam na sua meta de questões, mas não substituem os simulados completos. As que você errar vão para o caderno de erros.</p></div></div>
  <div class="card qz" id="qz"></div>
 </section>
 
 <style>
 .form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end}
-.form label{display:grid;gap:5px;font-size:14px;font-weight:600}
-.form .w2{grid-column:span 2}.form .w6{grid-column:1/-1}
-@media(max-width:760px){.form{grid-template-columns:repeat(2,minmax(0,1fr))}.form .w2{grid-column:1/-1}}
+.form label{display:grid;gap:5px;font-size:14px;font-weight:600}.form .w2{grid-column:span 2}.form .w3{grid-column:span 3}.form .w6{grid-column:1/-1}
+.form label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+@media(max-width:760px){.form{grid-template-columns:repeat(2,minmax(0,1fr))}.form .w2,.form .w3{grid-column:1/-1}}
 .lt{width:100%;border-collapse:collapse;font-size:15px}
-.lt th,.lt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.lt th{font-size:13px;color:var(--mut);font-weight:600}
+.lt th,.lt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.lt th{font-size:13px;color:var(--mut);font-weight:600}
+.tag{font-size:12px;font-weight:700;background:var(--pl2);border-radius:4px;padding:1px 6px;margin-left:6px}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.guide div{background:var(--pl2);border-radius:8px;padding:12px 14px;font-size:14px}.guide b{display:block;font-size:22px}
+@media(max-width:700px){.guide{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section data-v="simulados">
- <div class="top"><div><h1>Simulados</h1><p>Registre os simulados feitos fora do app. Só os completos (65 questões, cronometrados) entram na média do índice de prontidão.</p></div></div>
+ <div class="top"><div><h1>Simulados</h1><p>Registre aqui os simulados feitos em outras plataformas. As rodadas da plataforma entram sozinhas. Tudo soma na meta de questões, mas só os simulados completos e inéditos entram na média do índice de prontidão.</p></div></div>
  <div class="grid g12">
-  <div class="card c12"><form class="form" id="simf">
+  <div class="c12 kpis" id="s-kpis"></div>
+  <div class="card c12"><h3>Quantos simulados fazer?</h3><p class="sub">Não existe estatística oficial de aprovados. Estas são as metas deste plano, que você pode mudar em Configurações.</p>
+   <div class="guide"><div><b id="g-q">500</b>questões resolvidas no total, somando a plataforma e os simulados externos</div><div><b id="g-f">5</b>simulados completos inéditos (65 questões, 130 min), feitos nas semanas 8 a 10</div><div><b>80%</b>ou mais, de forma consistente, antes de marcar a prova. Simulado refeito não conta: você já conhece as respostas.</div></div></div>
+  <div class="card c12"><h3>Registrar simulado externo</h3><form class="form" id="simf" style="margin-top:12px">
    <label>Data<input type="date" id="s-date" required></label>
    <label class="w2">Fonte<select id="s-src"><option>CloudForAll (Udemy)</option><option>Gustavo Dambros (Udemy)</option><option>Questões oficiais AWS</option><option>Simulado do grupo do time</option><option>Outro</option></select></label>
    <label>Acertos<input type="number" id="s-ok" min="0" required></label>
    <label>Questões<input type="number" id="s-tot" min="1" value="65" required></label>
    <label>Minutos<input type="number" id="s-min" min="0" placeholder="130"></label>
-   <label class="w2 ck" style="font-weight:600"><input type="checkbox" id="s-full" checked> Completo e cronometrado</label>
+   <label class="w2 ck"><input type="checkbox" id="s-full" checked> Completo e cronometrado</label>
+   <label class="w2 ck"><input type="checkbox" id="s-re"> Refeito (já tinha feito antes)</label>
    <label class="w2">Nome<input type="text" id="s-name" placeholder="Simulado 2"></label>
-   <label class="w2">Observação<input type="text" id="s-note" placeholder="Errei muito em VPC"></label>
+   <label class="w6">Observação<input type="text" id="s-note" placeholder="Errei muito em VPC"></label>
    <div class="w6"><button class="pri" type="submit">Registrar simulado</button><div class="err" id="s-err"></div></div>
   </form></div>
   <div class="card c12"><h3>Histórico</h3><div class="scroll"><table class="lt stack" id="simt"><thead><tr><th>Data</th><th>Fonte</th><th>Nota</th><th>Tipo</th><th>Obs.</th><th></th></tr></thead><tbody></tbody></table></div></div>
-  <div class="card c12"><h3>Rodadas no banco do app</h3><div class="scroll"><table class="lt stack" id="quizt"><thead><tr><th>Data</th><th>Domínio</th><th>Nota</th><th>Tempo</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card c12"><h3>Rodadas na plataforma</h3><div class="scroll"><table class="lt stack" id="quizt"><thead><tr><th>Data</th><th>Domínio</th><th>Nota</th><th>Tempo</th></tr></thead><tbody></tbody></table></div></div>
  </div>
 </section>
 
 <style>
-.ef{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-.ef button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.ef{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.ef button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .ei{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
-.ei.done .eq{text-decoration:line-through;color:var(--mut)}
-.eq{font-weight:500}.ea{font-size:15px;margin-top:4px}
-.ei textarea{min-height:44px;margin-top:8px;font-size:15px}
+.ei.done .eq{text-decoration:line-through;color:var(--mut)}.eq{font-weight:500}.ea{font-size:15px;margin-top:4px}.ei textarea{min-height:44px;margin-top:8px;font-size:15px}
 </style>
 <section data-v="erros">
- <div class="top"><div><h1>Caderno de erros</h1><p>Para cada erro, escreva com suas palavras por que a resposta certa é a certa, depois marque como revisado. É o que mais faz a nota subir.</p></div></div>
+ <div class="top"><div><h1>Caderno de erros</h1><p>Para cada erro, escreva com suas palavras por que a resposta certa é a certa e marque como revisado. É o que mais faz a nota subir.</p></div></div>
  <div class="grid g12">
   <div class="card c12"><form class="form" id="errf">
    <label class="w2">Domínio<select id="e-dom"><option value="1">Seguras</option><option value="2">Resilientes</option><option value="3">Alto desempenho</option><option value="4">Custo</option></select></label>
@@ -299,23 +276,32 @@ details.w summary::-webkit-details-marker{display:none}
 </section>
 
 <style>
+.wt{width:100%;border-collapse:collapse;font-size:15px}
+.wt th,.wt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.wt th{font-size:13px;color:var(--mut);font-weight:600}.wt tr.cur td{background:var(--pl2)}
+.ms{list-style:none;padding:0;margin:0}.ms li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.ms li:first-child{border-top:0}.ms li.no{color:var(--mut)}
+</style>
+<section data-v="evolucao">
+ <div class="top"><div><h1>Evolução</h1><p>Seu histórico semana a semana, recalculado a partir dos registros. Se você corrigir uma data ou uma hora, o histórico se ajusta.</p></div></div>
+ <div class="grid g12">
+  <div class="card c8"><h3>Índice de prontidão por semana</h3><p class="sub">Acima de 80 dá para marcar a prova. Entre 65 e 80, marque para 3 ou 4 semanas depois.</p><svg class="ch" id="ch-idx" height="230" role="img" aria-label="Índice de prontidão por semana"></svg></div>
+  <div class="card c4"><h3>Marcos</h3><p class="sub">Conquistas do caminho, com a data.</p><ul class="ms" id="ms"></ul></div>
+  <div class="card c6"><h3>Horas acumuladas</h3><p class="sub">Linha cheia: o que você registrou. Tracejada: o que o plano previa.</p><svg class="ch" id="ch-cum" height="210" role="img" aria-label="Horas acumuladas"></svg></div>
+  <div class="card c6"><h3>Questões acumuladas</h3><p class="sub">Questões resolvidas na plataforma e nos simulados externos. Tracejada: a meta.</p><svg class="ch" id="ch-q" height="210" role="img" aria-label="Questões acumuladas"></svg></div>
+  <div class="card c12"><h3>Semana a semana</h3><div class="scroll"><table class="wt stack" id="evt"><thead><tr><th>Semana</th><th>Horas</th><th>Acumulado</th><th>Questões</th><th>Simulados</th><th>Erros abertos</th><th>Índice</th></tr></thead><tbody></tbody></table></div></div>
+ </div>
+</section>
+
+<style>
 .gt{width:100%;border-collapse:collapse;font-size:15px}
-.gt th,.gt td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
-.gt th{font-size:13px;color:var(--mut);font-weight:600}
-.gt tr.cur td{background:var(--pl2)}
-.gt td:first-child{white-space:nowrap;font-weight:600}
+.gt th,.gt td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}.gt th{font-size:13px;color:var(--mut);font-weight:600}.gt tr.cur td{background:var(--pl2)}.gt td:first-child{white-space:nowrap;font-weight:600}
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.mat{background:var(--card);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
-.mat.key{box-shadow:inset 0 0 0 2px var(--ink)}
-.mat h3{font-size:17px}.mat .k{font-size:13px;font-weight:700;color:var(--mut)}
-.mat .own{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:15px}
+.mat{background:var(--card);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}.mat.key{box-shadow:inset 0 0 0 2px var(--ink)}
+.mat h3{font-size:17px}.mat .k{font-size:13px;font-weight:700;color:var(--mut)}.mat .own{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:15px}
 .mgrp{margin:26px 0 12px;font-size:21px}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 </style>
 <section data-v="materiais">
- <div class="top"><div><h1>Materiais</h1><p>Só conteúdo em português, ou com dublagem automática em português no YouTube. O kit essencial custa cerca de R$ 50 em promoção da Udemy (R$ 24,90 cada em 16/12/2026). A prova é paga à parte: US$ 150 mais impostos.</p></div></div>
- <div class="tabs"><button class="ghost" data-mt="grade" aria-pressed="true">Por semana</button><button class="ghost" data-mt="cat" aria-pressed="false">Catálogo</button></div>
+ <div class="top"><div><h1>Materiais</h1><p>Só conteúdo em português ou com dublagem automática em português no YouTube. O kit essencial custa cerca de R$ 50 em promoção da Udemy (R$ 24,90 cada em 16/12/2026). A prova é paga à parte: US$ 150 mais impostos.</p></div></div>
+ <div class="vt" role="group" aria-label="Visualização"><button class="ghost" data-mt="grade" aria-pressed="true">Por semana</button><button class="ghost" data-mt="cat" aria-pressed="false">Catálogo</button></div>
  <div id="m-grade" class="card"><div class="scroll"><table class="gt stack" id="grid"><thead><tr><th>Semana</th><th>Tema</th><th>Base</th><th>Complemento</th><th>Prática</th></tr></thead><tbody></tbody></table></div></div>
  <div id="m-cat" hidden></div>
 </section>
@@ -325,60 +311,35 @@ details.w summary::-webkit-details-marker{display:none}
 .set label{display:grid;gap:5px;font-size:14px;font-weight:600}.set label.ck{display:flex;gap:10px;align-items:center}
 @media(max-width:700px){.set{grid-template-columns:minmax(0,1fr)}}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.days label{display:grid;gap:5px;font-size:13px;font-weight:700;text-align:center}
-.days select{padding:6px 4px;font-size:14px}
+.days label{display:grid;gap:5px;font-size:13px;font-weight:700;text-align:center}.days select{padding:6px 4px;font-size:14px}
 @media(max-width:700px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bk{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .lst{padding-left:20px;margin:8px 0}.lst li{margin:6px 0}
-.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
-.info div{background:var(--pl2);padding:12px;border-radius:8px;font-size:14px}.info b{display:block;font-size:22px}
-@media(max-width:700px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section data-v="config">
- <div class="top"><div><h1>Configurações</h1><p>Datas, rotina da semana, dados da prova e backup. Ao mudar a data de início ou a rotina, o cronograma, as metas e os gráficos se recalculam.</p></div></div>
+ <div class="top"><div><h1>Configurações</h1><p>Datas, rotina, metas, prova, aparência e backup. Ao mudar a data de início ou a rotina, o cronograma, as metas e os gráficos se recalculam.</p></div></div>
  <div class="grid g12">
-  <div class="card c7"><h3>Datas do plano</h3><p class="sub">O plano tem uma semana de largada e 18 semanas. A data de início vai para a segunda-feira da semana escolhida.</p>
-   <div class="set">
-    <label>Início da semana 1<input type="date" id="c-start"></label>
-    <label>Data da prova<input type="date" id="c-exam"></label>
-    <label>&nbsp;<button type="button" class="ghost" id="c-suggest">Usar a data sugerida</button></label>
-   </div>
+  <div class="card c7"><h3>Datas do plano</h3><p class="sub">Uma semana de largada, 7 semanas de conteúdo, 3 de prática e a semana da prova. O início vai sempre para uma segunda-feira.</p>
+   <div class="set"><label>Início da semana 1<input type="date" id="c-start"></label><label>Data da prova<input type="date" id="c-exam"></label><label>&nbsp;<button type="button" class="ghost" id="c-suggest">Usar a data sugerida</button></label></div>
    <p class="sm mut" id="c-dates-info" style="margin:10px 0 0"></p>
    <div class="bk"><button type="button" id="c-shift">Adiar tudo em 1 semana</button><button type="button" class="ghost" id="c-unshift">Adiantar 1 semana</button></div>
-   <p class="sm mut" id="c-shift-msg" role="status"></p>
-  </div>
-  <div class="card c5"><h3>Horas por dia</h3><p class="sub">Quanto tempo de estudo cabe em cada dia. Isso define a meta semanal.</p>
-   <div class="set" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <label>Dias úteis (h)<input type="number" id="c-wd" min="0.5" max="6" step="0.5"></label>
-    <label>Sábado e domingo (h)<input type="number" id="c-we" min="0.5" max="8" step="0.5"></label>
-   </div>
-   <p class="sm" id="c-target" style="margin:12px 0 0"></p>
-  </div>
-  <div class="card c12"><h3>Rotina da semana</h3><p class="sub">Escolha o que cada dia recebe. As sessões do cronograma seguem os dias de AWS, na ordem da semana.</p>
+   <p class="sm mut" id="c-msg" role="status"></p></div>
+  <div class="card c5"><h3>Metas</h3><p class="sub">Metas de prática usadas nos cards e na página de simulados.</p>
+   <div class="set" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label>Questões no total<input type="number" id="c-gq" min="50" step="50"></label><label>Simulados completos<input type="number" id="c-gf" min="1" max="12"></label></div></div>
+  <div class="card c12"><h3>Rotina da semana</h3><p class="sub">Horas de AWS em cada dia. Zero é folga. A meta de cada semana é a soma desses dias.</p>
    <div class="days" id="c-days"></div>
-  </div>
-  <div class="card c12"><h3>Aparência</h3><p class="sub">Automático segue o tema do seu sistema operacional.</p><div class="chips" role="group" aria-label="Tema" id="c-theme"><button type="button" data-th="auto">Automático</button><button type="button" data-th="light">Claro</button><button type="button" data-th="dark">Escuro</button></div></div>
+   <label class="ck sm" style="margin-top:14px;font-weight:600;display:flex;gap:10px;align-items:center"><input type="checkbox" id="c-hol"> Folga nos feriados (a sessão vira opcional e não conta na meta)</label>
+   <p class="sm" id="c-target" style="margin:10px 0 0"></p></div>
   <div class="card c6"><h3>Sua prova</h3>
-   <div class="set" style="margin-top:10px">
-    <label>Local<select id="c-place"><option>A definir</option><option>SoftSell (Curitiba)</option><option>KNN Idiomas (Curitiba)</option><option>On-line</option></select></label>
-    <label class="ck" style="font-weight:600"><input type="checkbox" id="c-booked"> Prova agendada</label>
-   </div>
-   <div class="info"><div><b>65</b>questões (50 valem nota)</div><div><b>130 min</b>de duração</div><div><b>720</b>de 1.000 para passar</div></div>
-   <ul class="lst sm">
-    <li><b>SoftSell:</b> Rua Emiliano Perneta, 680, 9º andar, Centro, Curitiba</li>
-    <li><b>KNN Idiomas:</b> R. Dr. Alcídes Viêira Arco-Verde, 681, Guabirotuba, Curitiba</li>
-    <li>A prova é oferecida em português. Dá para remarcar sem custo até 24h antes. No centro de testes, leve dois documentos com foto.</li>
-    <li>Labs: use uma conta AWS pessoal no plano gratuito e nunca as contas da empresa. Não crie Organizations nem Control Tower nela (isso tira a conta do plano gratuito). Apague NAT gateway, load balancers e RDS ao fim de cada lab.</li>
-   </ul>
-  </div>
-  <div class="card c6"><h3>Backup e outra máquina</h3><p class="sub">Seus dados ficam só neste navegador. Em outra máquina a plataforma começa do zero. Para levar o progresso, exporte aqui e importe lá. Importar substitui o que estiver salvo naquele navegador.</p>
-   <div class="bk"><button class="pri" type="button" id="b-exp">Exportar backup</button><button type="button" id="b-copy">Copiar backup</button>
-    <label style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;font-weight:600;cursor:pointer;background:var(--card)">Importar backup<input type="file" id="b-imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+   <div class="set" style="margin-top:10px"><label>Local<select id="c-place"><option>A definir</option><option>SoftSell (Curitiba)</option><option>KNN Idiomas (Curitiba)</option><option>On-line</option></select></label><label class="ck"><input type="checkbox" id="c-booked"> Prova agendada</label></div>
+   <ul class="lst sm"><li>65 questões (50 valem nota), 130 minutos, 720 de 1.000 para passar. A prova é oferecida em português.</li><li><b>SoftSell:</b> Rua Emiliano Perneta, 680, 9º andar, Centro. <b>KNN Idiomas:</b> R. Dr. Alcídes Viêira Arco-Verde, 681, Guabirotuba.</li><li>Remarcar é grátis até 24h antes. No centro de testes, leve dois documentos com foto.</li><li>Labs: use uma conta AWS pessoal no plano gratuito, com MFA e alerta de orçamento. Não crie Organizations nem Control Tower nela.</li></ul>
+   <h3 style="margin-top:18px">Aparência</h3><div class="chips" role="group" aria-label="Tema" id="c-theme" style="margin-top:8px"><button type="button" data-th="auto">Automático</button><button type="button" data-th="light">Claro</button><button type="button" data-th="dark">Escuro</button></div></div>
+  <div class="card c6"><h3>Backup e outra máquina</h3><p class="sub">Seus dados ficam só neste navegador. Em outra máquina, a plataforma começa do zero. Para levar o progresso, exporte aqui e importe lá. Importar substitui o que estiver salvo naquele navegador.</p>
+   <div class="bk"><button class="pri" type="button" id="b-exp">Exportar backup</button><button type="button" id="b-copy">Copiar backup</button><label style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;font-weight:600;cursor:pointer;background:var(--card)">Importar backup<input type="file" id="b-imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
    <p class="sm" id="b-msg" role="status"></p>
    <details style="margin-top:10px"><summary class="sm" style="cursor:pointer">Colar backup como texto</summary><textarea id="b-txt" placeholder="Cole aqui o conteúdo do backup"></textarea><button type="button" id="b-paste" style="margin-top:8px">Importar texto colado</button></details>
    <p class="sm mut" style="margin-top:14px">Último backup: <span id="b-last">nunca</span></p>
-   <div class="bk" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px"><button type="button" class="danger" id="b-reset">Apagar todos os dados deste navegador</button></div>
-  </div>
+   <div class="bk" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px"><button type="button" class="danger" id="b-reset">Apagar todos os dados deste navegador</button></div></div>
  </div>
 </section>
 </main>
@@ -386,11 +347,8 @@ details.w summary::-webkit-details-marker{display:none}
 
 <script>
 {
+/* ======== conteúdo da certificação (para outra certificação, troque este bloco) ======== */
 const DOM={1:{n:"Arquiteturas seguras",p:30,s:"Seguras"},2:{n:"Arquiteturas resilientes",p:26,s:"Resilientes"},3:{n:"Alto desempenho",p:24,s:"Desempenho"},4:{n:"Custo otimizado",p:20,s:"Custo"}};
-const DN=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-const DNL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
-const HOL={"2026-12-25":"Natal","2027-01-01":"Ano-novo","2027-02-08":"Carnaval","2027-02-09":"Carnaval","2027-03-26":"Sexta-feira Santa","2027-04-21":"Tiradentes","2027-05-01":"Dia do Trabalho","2027-05-27":"Corpus Christi","2027-09-07":"Independência","2027-09-08":"N. Sra. da Luz (Curitiba)","2027-10-12":"N. Sra. Aparecida","2027-11-02":"Finados","2027-11-15":"Proclamação da República","2027-11-20":"Consciência Negra","2027-12-25":"Natal"};
-
 const yt=id=>"https://www.youtube.com/watch?v="+id;
 const MAT={
  c1:{sh:"Curso CloudForAll: seções do tema",t:"Certificação AWS Solutions Architect Associate SAA-C03 PT-BR",by:"Marlon Anesi (CloudForAll), Udemy",l:"PT",u:"https://www.udemy.com/course/certificacao-aws-solutions-architect-associate-saa-c03-curso/",d:"Nota 4,8 (466 avaliações), 23h de vídeo e mais de 50 labs, atualizado em 08/2026. Cenários com diagramas, bom para quem já é dev.",g:"k",why:"Curso principal"},
@@ -415,29 +373,22 @@ const MAT={
 };
 const MGRP={k:"Kit essencial",f:"Grátis e oficiais",y:"YouTube em português",d:"YouTube com dublagem automática",o:"Opcionais"};
 
-const DEFR=["aulas do tema no curso","revisão ativa e questões","lab no console e questões"];
 const W=[
- {k:"w00",t:"Largada",tp:["Página oficial da prova","Vídeo de pegadinhas","Conta AWS de estudos","Diagnóstico"],r:["página oficial da prova e vídeo de pegadinhas","conta AWS pessoal no plano gratuito, com alerta de orçamento","diagnóstico: questões oficiais sem estudar"],nt:"Opcional, no ritmo das festas. Compre o curso e os simulados numa promoção e combine com o grupo do time como vai acompanhar.",b:["c1"],c:["o3","y2"],p:["o2"]},
- {k:"w01",t:"Fundamentos, contas e IAM",tp:["Regiões e AZs","IAM: usuários, grupos, roles e políticas","STS e AssumeRole","MFA","Organizations e SCPs","IAM Identity Center"],nt:"Seu território. Use o tempo extra para entender como a AWS avalia permissões: deny explícito, SCP, boundary.",b:["c1"],c:["y1","b1"],p:["app:1"]},
- {k:"w02",t:"EC2 e armazenamento",tp:["Tipos de instância","Sob demanda, Reserved, Spot e Savings Plans","AMI","EBS e snapshots","Instance store","EFS e FSx"],b:["c1"],c:["y1"],p:["app:4"]},
- {k:"w03",t:"Alta disponibilidade e escala",tp:["ALB, NLB e GWLB","Auto Scaling","Health checks","Placement groups","Multi-AZ"],b:["c1"],c:["y1"],p:["app:2"]},
- {k:"w04",t:"Bancos de dados e cache",tp:["RDS: Multi-AZ x read replica","Aurora Serverless v2 e Global","RDS Proxy","ElastiCache","Relacional x DynamoDB"],b:["c1"],c:["b3"],p:["app:3"]},
- {k:"w05",t:"Route 53 e S3 (parte 1)",tp:["Políticas de roteamento","Health checks","Classes e lifecycle","Versionamento","Replicação"],b:["c1"],c:["y1","b2"],p:["app:4"]},
- {k:"w06",t:"S3 (parte 2)",tp:["Criptografia","Bucket policy x IAM","Block Public Access","URLs pré-assinadas","Multipart e Transfer Acceleration","Notificações de eventos"],b:["c1"],c:["o1"],p:["app:1"]},
- {k:"w07",t:"Transferência de dados e borda",tp:["Snow Family","DataSync","Storage Gateway","Transfer Family","CloudFront e OAC","Global Accelerator"],nt:"Checkpoint: no fim da semana, 20 questões mistas no app.",b:["c1"],c:["y1"],p:["app:all"]},
- {k:"w08",t:"Desacoplamento e eventos",tp:["SQS standard e FIFO","DLQ e visibility timeout","SNS e fan-out","EventBridge","Kinesis Data Streams e Firehose","Amazon MQ","Step Functions"],nt:"Você já vive filas e DLQs no trabalho. Foque em quando escolher cada serviço.",b:["c1"],c:["b4","b5"],p:["app:2"]},
- {k:"w09",t:"Containers e serverless",tp:["ECS, Fargate e EKS","ECR","Lambda: limites e concorrência","API Gateway","DynamoDB: DAX, streams, global tables","Cognito"],b:["c1"],c:["y1"],p:["app:3"]},
- {k:"w10",t:"VPC (parte 1)",tp:["CIDR e sub-redes","Tabelas de rota","Internet gateway e NAT gateway","Security group x NACL","Flow Logs"],nt:"O tema que mais derruba devs na prova. Se precisar, use o dia de reserva.",b:["c1"],c:["b6","b7"],p:["app:1"]},
- {k:"w11",t:"VPC (parte 2)",tp:["Gateway endpoint e interface endpoint","PrivateLink","Peering","Transit Gateway","VPN","Direct Connect"],b:["c1"],c:["b8"],p:["app:4"]},
- {k:"w12",t:"Segurança e criptografia",tp:["KMS","Secrets Manager x Parameter Store","ACM","WAF e Shield","GuardDuty, Inspector, Macie, Security Hub","Permission boundaries"],nt:"Liga direto com o time de Autenticação e Autorização: anote um exemplo do trabalho para cada serviço.",b:["c1"],c:["y1"],p:["app:1"]},
- {k:"w13",t:"Observabilidade, governança e dados",tp:["CloudWatch","CloudTrail","Config","Control Tower","Trusted Advisor","Athena, Glue, Redshift, EMR","OpenSearch, QuickSight, Lake Formation","Serviços de ML: o que cada um faz"],b:["c1"],c:["o1"],p:["app:3"]},
- {k:"w14",t:"DR, migração e custos",tp:["Backup e restore, pilot light, warm standby, multi-site","RPO e RTO","AWS Backup e Elastic Disaster Recovery","DMS e Application Migration Service","Savings Plans, Cost Explorer, Budgets","Well-Architected"],nt:"Fim do conteúdo.",b:["c1"],c:["y1"],p:["app:4"]},
- {k:"w15",t:"Prática por domínio",tp:["Simulado no modo prática","Revisão dos erros","Domínio mais fraco"],r:["simulado 1 da CloudForAll no modo prática","revisar todos os erros no caderno","banco do app no domínio mais fraco"],b:["s1"],c:["y3"],p:["s1","app:all"]},
- {k:"w16",t:"Simulados completos",tp:["Pontos fracos","Simulado cronometrado"],r:["estudar os pontos fracos do caderno de erros","questões do segundo banco nesses temas","simulado completo 2, cronometrado (130 min: estenda um pouco a sessão)"],b:["s1"],c:["s2"],p:["s1","s2"]},
- {k:"w17",t:"Reta final",tp:["Simulados completos","Questões oficiais de novo"],r:["revisar os erros do simulado 2","simulado completo 3 (use a reserva se precisar)","simulado completo 4 e questões oficiais"],nt:"Semana de aperto: se der, use a reserva e um dia livre para simulados.",b:["s1"],c:["y2"],p:["s1","o2"]},
- {k:"w18",t:"Semana da prova",tp:["Último simulado","Revisão leve","Descanso"],r:["último simulado e revisão dos erros","revisão leve, nada de conteúdo novo","prova"],nt:"Na véspera, só revisão leve e descanso.",b:["s1"],c:[],p:["s1"]}
+ {t:"Largada",tp:["Página oficial da prova","Pegadinhas da prova","Conta AWS de estudos","Diagnóstico"],r:["ler a página oficial da prova","vídeo das pegadinhas da SAA-C03","criar a conta AWS de estudos, com MFA e alerta de orçamento de US$ 5","comprar o curso e os simulados numa promoção","diagnóstico: questões oficiais da AWS, sem estudar","combinar com o grupo do time como vai acompanhar"],nt:"Semana opcional, no ritmo das festas.",b:["c1"],c:["o3","y2"],p:["o2"],labs:[]},
+ {t:"IAM e contas · EC2 e armazenamento",A:"IAM",B:"EC2",tp:["Regiões e AZs","IAM: usuários, grupos, roles e políticas","STS e AssumeRole","Organizations e SCPs","EC2 e modelos de compra","AMI, EBS, instance store","EFS e FSx"],nt:"IAM é seu território: use o tempo para entender como a AWS avalia permissões (deny explícito, SCP, boundary).",b:["c1"],c:["y1","b1"],p:["app:1","app:4"],labs:[["Usuário administrador com MFA, um grupo e uma role assumida por outra identidade; teste no IAM Policy Simulator.","Remova a role e o grupo de teste."],["EC2 com user data, snapshot de EBS, AMI e um EFS montado em duas instâncias.","Termine as instâncias e apague snapshots, AMI e o EFS."]]},
+ {t:"Alta disponibilidade · Bancos e cache",A:"alta disponibilidade",B:"bancos de dados",tp:["ALB, NLB e GWLB","Auto Scaling e health checks","Placement groups","RDS: Multi-AZ x read replica","Aurora Serverless v2 e Global","RDS Proxy e ElastiCache"],b:["c1"],c:["y1","b3"],p:["app:2","app:3"],labs:[["ALB com Auto Scaling em 2 AZs. Derrube uma instância e veja o health check agir.","Apague o load balancer e o Auto Scaling group (cobram por hora)."],["RDS single-AZ no free tier, conectado de uma EC2, e uma read replica.","Apague a réplica e o RDS, sem snapshot final."]]},
+ {t:"Route 53 e S3",A:"Route 53 e S3",B:"S3 avançado",tp:["Políticas de roteamento do Route 53","Classes e lifecycle do S3","Versionamento e replicação","Criptografia e bucket policy","Block Public Access e URLs pré-assinadas","Multipart e Transfer Acceleration"],b:["c1"],c:["y1","b2"],p:["app:4","app:1"],labs:[["Bucket com versionamento, lifecycle e replicação para outra região.","Esvazie e apague os buckets."],["SSE-KMS, bucket policy restritiva e URL pré-assinada pela CLI.","Agende a exclusão da chave KMS e apague o bucket."]]},
+ {t:"Transferência e borda · Desacoplamento",A:"transferência e borda",B:"desacoplamento",tp:["Snow, DataSync, Storage Gateway","CloudFront e OAC","Global Accelerator","SQS, DLQ e visibility timeout","SNS e fan-out","EventBridge, Kinesis, Step Functions"],nt:"Filas e DLQs você vive no trabalho: foque em quando escolher cada serviço.",b:["c1"],c:["b4","b5"],p:["app:2","app:all"],labs:[["CloudFront com OAC na frente de um bucket privado.","Desative e apague a distribuição e o bucket."],["SQS com DLQ e Lambda consumidora; SNS em fan-out para duas filas.","Apague filas, tópico e a Lambda."]]},
+ {t:"Containers e serverless · VPC (parte 1)",A:"containers e serverless",B:"VPC",tp:["ECS, Fargate, EKS, ECR","Lambda e API Gateway","DynamoDB, DAX e global tables","Cognito","Sub-redes e rotas","IGW e NAT gateway","Security group x NACL"],nt:"VPC é o tema que mais derruba devs. Se precisar, estude AWS antes do outro estudo nesta semana.",b:["c1"],c:["y1","b6","b7"],p:["app:3","app:1"],labs:[["CRUD com API Gateway, Lambda e DynamoDB.","Apague a API, a função e a tabela."],["VPC do zero com sub-rede pública e privada, IGW e NAT gateway.","Apague o NAT gateway e libere o IP elástico assim que terminar."]]},
+ {t:"VPC (parte 2) · Segurança",A:"VPC avançada",B:"segurança",tp:["Gateway e interface endpoints","PrivateLink e peering","Transit Gateway, VPN, Direct Connect","KMS e Secrets Manager","WAF e Shield","GuardDuty, Inspector, Macie"],nt:"Segurança liga direto com o seu time de Auth: anote um exemplo do trabalho para cada serviço.",b:["c1"],c:["b8","y1"],p:["app:4","app:1"],labs:[["Gateway endpoint do S3 para uma instância privada e peering entre duas VPCs.","Apague endpoints, peering, instâncias e VPCs."],["Chave KMS, segredo no Secrets Manager e SecureString no Parameter Store.","Apague o segredo e agende a exclusão da chave."]]},
+ {t:"Observabilidade e dados · DR e custos",A:"observabilidade e dados",B:"DR e custos",tp:["CloudWatch, CloudTrail, Config","Athena, Glue, Redshift, EMR","Serviços de ML: o que cada um faz","Estratégias de DR, RPO e RTO","AWS Backup, DMS, MGN","Savings Plans, Budgets, Well-Architected"],nt:"Fim do conteúdo.",b:["c1"],c:["o1","y1"],p:["app:3","app:4"],labs:[["Alarme do CloudWatch com SNS e Athena consultando logs no S3.","Apague o alarme, o tópico e a tabela do Athena."],["Plano do AWS Backup para um volume EBS; explore Budgets e Cost Explorer.","Apague o plano e os recovery points."]]},
+ {t:"Prática por domínio",tp:["Simulado no modo prática","Revisão dos erros","Domínio mais fraco"],r:["revisar todos os erros do caderno","questões do domínio mais fraco na plataforma","rever as aulas do tema mais fraco","questões mistas na plataforma","simulado 1 da CloudForAll no modo prática","revisar o simulado 1, questão por questão"],b:["s1"],c:["y3"],p:["s1","app:all"],labs:[]},
+ {t:"Simulados completos",tp:["Pontos fracos","Simulados cronometrados"],r:["revisar os erros do simulado 1","estudar os pontos fracos","questões do segundo banco nos pontos fracos","revisão ativa dos resumos","simulado completo 2, cronometrado (130 min)","simulado completo 3, cronometrado (130 min)"],b:["s1"],c:["s2"],p:["s1","s2"],labs:[]},
+ {t:"Reta final",tp:["Simulados completos","Questões oficiais"],r:["revisar os erros dos simulados 2 e 3","questões oficiais da AWS","revisão dos pontos fracos","revisão leve","simulado completo 4, cronometrado (130 min)","simulado completo 5 e revisão"],nt:"Se o índice estiver em 80 ou mais, marque a prova para a semana seguinte.",b:["s1"],c:["y2"],p:["s1","o2"],labs:[]},
+ {t:"Semana da prova",tp:["Revisão leve","Descanso","Prova"],r:["revisão leve do caderno de erros","revisão leve, nada de conteúdo novo","prova","descanso","descanso","descanso"],nt:"Na véspera, só revisão leve e descanso.",b:["s1"],c:[],p:["s1"],labs:[]}
 ];
-
+W.forEach((w,i)=>{w.k="w"+String(i).padStart(2,"0");if(!w.r&&w.A)w.r=["aulas de "+w.A,"aulas de "+w.A,"revisão ativa e questões de "+w.A,"aulas de "+w.B,"aulas e revisão de "+w.B,"lab da semana e questões mistas"]});
+const HOL={"2026-12-25":"Natal","2027-01-01":"Ano-novo","2027-02-08":"Carnaval","2027-02-09":"Carnaval","2027-03-26":"Sexta-feira Santa","2027-04-21":"Tiradentes","2027-05-01":"Dia do Trabalho","2027-05-27":"Corpus Christi","2027-09-07":"Independência","2027-09-08":"N. Sra. da Luz (Curitiba)","2027-10-12":"N. Sra. Aparecida","2027-11-02":"Finados","2027-11-15":"Proclamação da República","2027-11-20":"Consciência Negra","2027-12-25":"Natal"};
 const Q=[
 {id:"q101",d:1,q:"Uma função Lambda precisa gravar itens em uma tabela DynamoDB. Qual é a forma mais segura de dar esse acesso?",o:["Criar um usuário IAM e guardar as chaves de acesso em variáveis de ambiente da função","Associar à função uma role de execução IAM que permita apenas dynamodb:PutItem naquela tabela","Usar as credenciais da conta root guardadas no Secrets Manager","Abrir a tabela com uma política que aceite qualquer principal da conta"],a:[1],e:"A role de execução entrega credenciais temporárias, trocadas automaticamente, e a política restrita à ação e à tabela aplica o menor privilégio. Chave de longo prazo em variável de ambiente e uso da root são más práticas."},
 {id:"q102",d:1,q:"Um site estático no S3 deve ser servido só pelo CloudFront. O acesso direto ao bucket precisa ser negado.",o:["Ativar a hospedagem de site estático e deixar o bucket público","Configurar Origin Access Control (OAC) na distribuição e uma bucket policy que só aceite essa distribuição, mantendo o Block Public Access ativo","Gerar URLs pré-assinadas de 7 dias para todos os objetos","Restringir o acesso pelo cabeçalho Referer na bucket policy"],a:[1],e:"Com OAC o CloudFront assina as requisições à origem, e a bucket policy aceita só o serviço CloudFront daquela distribuição. O Referer pode ser falsificado."},
@@ -482,7 +433,10 @@ const Q=[
 {id:"q409",d:4,q:"Um banco relacional tem carga muito variável, com horas quase ociosas e picos curtos, e o time não quer dimensionar capacidade à mão.",o:["Aurora Serverless v2","RDS na maior instância disponível","DynamoDB com capacidade provisionada fixa","Banco em EC2 com Reserved Instance"],a:[0],e:"O Aurora Serverless v2 ajusta a capacidade sozinho conforme a carga."}
 ];
 const QMAP=Object.fromEntries(Q.map(x=>[x.id,x]));
+/* ======== fim do conteúdo da certificação ======== */
 
+const DN=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],DNL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
@@ -496,157 +450,165 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const fmtH=m=>{const h=m/60;return (Math.round(h*10)/10).toLocaleString("pt-BR")};
-const monday=s=>{const d=pd(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)};
-const sugExam=start=>addD(start,17*7+3);
+const nf=v=>(Math.round(v*10)/10).toLocaleString("pt-BR");
+const fmtH=m=>nf(m/60);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const monday=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
 
-const KEY="saa-c03-plataforma-v2",OLD="saa-c03-preparacao-v1";
-const blank=()=>({v:2,cfg:{start:"2027-01-04",exam:"2027-05-06",wdH:1,weH:2,days:{0:"livre",1:"aws",2:"aws",3:"livre",4:"livre",5:"reserva",6:"aws"},place:"A definir",booked:false,bookedAt:null,lastBackup:null,theme:"auto"},weeks:{},sessions:[],sims:[],quiz:[],errs:[],mats:{},qs:{},timer:null});
-function normalize(d){const b=blank();const o=Object.assign(b,d||{});o.cfg=Object.assign(blank().cfg,(d&&d.cfg)||{});o.cfg.days=Object.assign(blank().cfg.days,(d&&d.cfg&&d.cfg.days)||{});["sessions","sims","quiz","errs"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});o.sessions=o.sessions.filter(x=>x.kind!=="outro").map(x=>Object.assign(x,{kind:"aws"}));Object.keys(o.cfg.days).forEach(d=>{if(!["aws","reserva","livre"].includes(o.cfg.days[d]))o.cfg.days[d]="livre"});return o}
-function fromV1(d){const o=blank();o.sims=d.sims||[];o.quiz=d.quiz||[];o.errs=(d.errs||[]).map(e=>Object.assign({},e,{doneAt:e.done?(e.doneAt||e.date):null}));o.mats=(d.profile&&d.profile.mats)||{};o.qs=(d.profile&&d.profile.qs)||{};if(d.profile){o.cfg.place=d.profile.place||o.cfg.place;o.cfg.booked=!!d.profile.booked}
- Object.entries(d.weeks||{}).forEach(([k,v])=>{o.weeks[k]={d:(v.d||[]).map(x=>x?today():false),n:v.n||""};if(Number(v.h)>0)o.sessions.push({id:uid(),date:today(),min:Math.round(Number(v.h)*60),kind:"aws",note:"Importado da versão anterior ("+k+")"})});return o}
+/* ======== dados ======== */
+const KEY="saa-c03-plataforma-v2",OLD="saa-c03-preparacao-v1",CERT="saa-c03";
+const DEFH={0:2,1:1,2:1,3:1,4:1,5:0,6:2};
+const blank=()=>({v:3,cert:CERT,cfg:{start:"2027-01-04",exam:null,hrs:Object.assign({},DEFH),holOff:true,goalQ:500,goalFull:5,place:"A definir",booked:false,bookedAt:null,lastBackup:null,theme:"auto"},done:{},labs:{},notes:{},sessions:[],sims:[],quiz:[],errs:[],mats:{},qs:{},timer:null});
+function normalize(d){const o=Object.assign(blank(),d||{});const c=(d&&d.cfg)||{};o.cfg=Object.assign(blank().cfg,c);
+ if(!c.hrs)o.cfg.hrs=Object.assign({},DEFH);delete o.cfg.days;delete o.cfg.wdH;delete o.cfg.weH;delete o.weeks;
+ ["sessions","sims","quiz","errs"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});["done","labs","notes","mats","qs"].forEach(k=>{if(!o[k]||typeof o[k]!=="object")o[k]={}});
+ o.sessions=o.sessions.filter(x=>x.kind!=="outro");o.errs.forEach(e=>{if(e.done&&!e.doneAt)e.doneAt=e.date});o.v=3;o.cert=CERT;return o}
+function fromV1(d){const p=d.profile||{};return normalize({sims:d.sims,quiz:d.quiz,errs:d.errs,mats:p.mats,qs:p.qs,cfg:{place:p.place||"A definir",booked:!!p.booked}})}
 let S=blank(),storeOk=true;
 try{const raw=localStorage.getItem(KEY);if(raw)S=normalize(JSON.parse(raw));else{const old=localStorage.getItem(OLD);if(old)S=fromV1(JSON.parse(old))}}catch(e){storeOk=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}catch(e){storeOk=false}const el=$("status");el.textContent=storeOk?"Salvo neste navegador":"Não está salvando: exporte o backup";el.style.color=storeOk?"":"#ff8a80"}
 
-/* ---------- plano ---------- */
+/* ======== plano ======== */
 const NW=W.length;
-const wStart=i=>i===0?addD(S.cfg.start,-7):addD(S.cfg.start,7*(i-1));
+const wStart=i=>addD(S.cfg.start,7*(i-1));
 const wEnd=i=>addD(wStart(i),6);
 function weekIdx(d){const s0=wStart(0);if(d<s0)return -1;const i=Math.floor(diffD(s0,d)/7);return i>=NW?NW:i}
-const awsDays=()=>[1,2,3,4,5,6,0].filter(d=>S.cfg.days[d]==="aws");
-const dayH=d=>(d===0||d===6)?Number(S.cfg.weH)||0:Number(S.cfg.wdH)||0;
-const weekTargetH=i=>{const t=awsDays().reduce((a,d)=>a+dayH(d),0);return i===0?Math.round(t/2*2)/2:t};
+const sugExam=()=>addD(wStart(NW-1),2);
+const examDate=()=>S.cfg.exam||sugExam();
+const hOf=dow=>Number(S.cfg.hrs[dow])||0;
+const studyDows=()=>[1,2,3,4,5,6,0].filter(d=>hOf(d)>0);
+const weekCap=()=>studyDows().reduce((a,d)=>a+hOf(d),0);
+function tasks(i){const ds=studyDows(),n=ds.length,R=W[i].r||[],m=R.length;return ds.map((dow,j)=>{const idx=n<=1?0:(n<=m?Math.round(j*(m-1)/(n-1)):j);const label=idx<m?R[idx]:"revisão ativa e questões";const date=addD(wStart(i),(dow+6)%7);const hol=!!(S.cfg.holOff&&HOL[date]);return{id:W[i].k+"-"+dow,i,dow,date,h:hOf(dow),label,hol,extra:label==="descanso"||label==="prova"||(i===NW-1&&date>examDate())}})}
+const counted=t=>!t.hol&&!t.extra&&t.i!==0;
+const weekTargetH=i=>tasks(i).filter(counted).reduce((a,t)=>a+t.h,0);
 const planTotalH=()=>W.reduce((a,_,i)=>a+weekTargetH(i),0);
-function tasks(i){const ad=awsDays();const r=W[i].r||DEFR;const n=Math.max(ad.length,1);return Array.from({length:n},(_,j)=>({day:ad[j],label:(r[j]||(j<r.length?r[j]:"revisão e questões"))}))}
-const wkS=k=>S.weeks[k]||(S.weeks[k]={d:[],n:""});
-function dateOfTask(i,day){if(day==null)return wStart(i);return addD(wStart(i),(day+6)%7)}
-function holidaysIn(i){const out=[];for(let k=0;k<7;k++){const d=addD(wStart(i),k);if(HOL[d])out.push([d,HOL[d]])}return out}
+const isDone=(t,T)=>{const v=S.done[t.id];return !!v&&(!T||v<=T)};
+function allTasks(){return W.flatMap((_,i)=>tasks(i))}
+function plannedTo(T){return allTasks().filter(t=>counted(t)&&t.date<=T).reduce((a,t)=>a+t.h,0)}
+function contentPct(T){const ts=W.slice(1,8).flatMap((_,k)=>tasks(k+1)).filter(counted);return ts.length?ts.filter(t=>isDone(t,T)).length/ts.length*100:0}
+function planStat(){const ts=allTasks().filter(counted);return[ts.filter(t=>isDone(t)).length,ts.length]}
 
-/* ---------- métricas ---------- */
-const minsBy=(kind,until,from)=>S.sessions.filter(s=>s.kind===kind&&(!until||s.date<=until)&&(!from||s.date>=from)).reduce((a,s)=>a+(Number(s.min)||0),0);
-function plannedTo(T){let h=0;W.forEach((_,i)=>{const s=wStart(i),e=wEnd(i);if(e<=T)h+=weekTargetH(i);else if(s<=T){const ad=awsDays();if(ad.length){const done=ad.filter(d=>dateOfTask(i,d)<=T).length;h+=weekTargetH(i)*done/ad.length}}});return h}
-function taskDone(i,j,T){const v=wkS(W[i].k).d[j];return v&&(!T||v<=T)}
-function contentPct(T){let t=0,d=0;for(let i=1;i<=14;i++){tasks(i).forEach((_,j)=>{t++;if(taskDone(i,j,T))d++})}return t?d/t*100:0}
-function planPct(){let t=0,d=0;W.forEach((_,i)=>tasks(i).forEach((_,j)=>{t++;if(taskDone(i,j))d++}));return t?Math.round(d/t*100):0}
-function fullSims(T){return S.sims.filter(x=>x.full&&(!T||x.date<=T)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+/* ======== métricas ======== */
+const minsTo=(until,from)=>S.sessions.filter(s=>(!until||s.date<=until)&&(!from||s.date>=from)).reduce((a,s)=>a+(Number(s.min)||0),0);
+function fullSims(T){return S.sims.filter(x=>x.full&&!x.re&&(!T||x.date<=T)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+function qTotals(T){let n=0,ok=0;S.quiz.forEach(q=>{if(!T||q.date<=T){n+=q.tot;ok+=q.ok}});S.sims.forEach(s=>{if(!T||s.date<=T){n+=Number(s.tot)||0;ok+=Number(s.ok)||0}});return{n,ok}}
 function domAcc(T){const r={1:[0,0],2:[0,0],3:[0,0],4:[0,0]};S.quiz.filter(q=>!T||q.date<=T).forEach(q=>Object.entries(q.by||{}).forEach(([d,v])=>{if(r[d]){r[d][0]+=v[0];r[d][1]+=v[1]}}));return r}
 function readiness(T){T=T||today();
  const fs=fullSims(T),last=fs.slice(-3),avg=last.length?last.reduce((a,x)=>a+x.ok/x.tot*100,0)/last.length:null;
- const sim=avg==null?0:clamp((avg-50)/35,0,1)*100;
- const cont=contentPct(T);
- const da=domAcc(T);const accs=[1,2,3,4].map(d=>da[d][1]>=5?da[d][0]/da[d][1]*100:0);const worst=Math.min(...accs);const dom=clamp((worst-50)/35,0,1)*100;
- const pl=plannedTo(T),hrs=pl>0?clamp(minsBy("aws",T)/60/pl,0,1)*100:(minsBy("aws",T)>0?100:0);
- const errsT=S.errs.filter(e=>e.date<=T),res=errsT.filter(e=>e.doneAt&&e.doneAt<=T).length;const er=errsT.length?res/errsT.length*100:(fs.length?100:0);
+ const sim=avg==null?0:clamp((avg-50)/35,0,1)*100,cont=contentPct(T);
+ const da=domAcc(T),accs=[1,2,3,4].map(d=>da[d][1]>=5?da[d][0]/da[d][1]*100:0),worst=Math.min(...accs),dom=clamp((worst-50)/35,0,1)*100;
+ const pl=plannedTo(T),done=minsTo(T)/60,hrs=pl>0?clamp(done/pl,0,1)*100:(done>0?100:0);
+ const eT=S.errs.filter(e=>e.date<=T),res=eT.filter(e=>e.doneAt&&e.doneAt<=T).length,er=eT.length?res/eT.length*100:(fs.length?100:0);
  let idx=.5*sim+.2*cont+.15*dom+.1*hrs+.05*er;const capped=fs.length<2&&idx>79;if(fs.length<2)idx=Math.min(idx,79);
- return{idx:Math.round(idx),avg,nFull:fs.length,capped,parts:[["Simulados completos",sim,.5,avg==null?"nenhum ainda":Math.round(avg)+"% de média"],["Conteúdo concluído",cont,.2,Math.round(cont)+"% das sessões"],["Pior domínio no app",dom,.15,accs.some(a=>a>0)?Math.round(worst)+"% de acerto":"sem dados"],["Horas em dia",hrs,.1,Math.round(hrs)+"% do previsto"],["Erros revisados",er,.05,errsT.length?res+" de "+errsT.length:"nenhum erro"]]}}
-function verdict(r){if(r.idx>=80)return{c:"ok",b:"Pode marcar",t:"Você está pronto para marcar a prova."};if(r.idx>=65)return{c:"warn",b:"Quase lá",t:"Marque a prova para daqui a 3 ou 4 semanas."};return{c:"bad",b:"Ainda não",t:"Ainda não é hora de marcar a prova."}}
-function streak(){const days=new Set(S.sessions.map(s=>s.date));let d=today(),n=0;if(!days.has(d))d=addD(d,-1);while(days.has(d)){n++;d=addD(d,-1)}return n}
+ return{idx:Math.round(idx),avg,nFull:fs.length,capped,parts:[["Simulados completos",sim,.5,avg==null?"nenhum ainda":Math.round(avg)+"% de média"],["Conteúdo concluído",cont,.2,Math.round(cont)+"% das sessões"],["Pior domínio na plataforma",dom,.15,accs.some(a=>a>0)?Math.round(worst)+"% de acerto":"sem dados"],["Horas em dia",hrs,.1,nf(done)+"h de "+nf(pl)+"h previstas"],["Erros revisados",er,.05,eT.length?res+" de "+eT.length:"nenhum erro"]]}}
+function verdict(r){if(r.idx>=80)return{c:"ok",b:"Pode marcar a prova",t:"Você está pronto para marcar a prova."};if(r.idx>=65)return{c:"warn",b:"Quase lá",t:"Marque a prova para daqui a 3 ou 4 semanas."};return{c:"bad",b:"Ainda não",t:"Ainda não é hora de marcar a prova."}}
+function streak(){const ds=new Set(S.sessions.map(s=>s.date));let d=today(),n=0;if(!ds.has(d))d=addD(d,-1);while(ds.has(d)){n++;d=addD(d,-1)}return n}
 
-/* ---------- gráficos ---------- */
-const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
-function inkColor(){return getComputedStyle(document.body).color}
-function lineChart(svg,{labels,series,yMax,yMin=0,bands=[],refs=[],unit=""}){const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:40,r:14,t:12,b:28};const n=labels.length;if(!n){svg.innerHTML="";return}
- const X=i=>P.l+(n===1?0.5:i/(n-1))*(Wd-P.l-P.r),Y=v=>P.t+(yMax-v)/(yMax-yMin)*(H-P.t-P.b);const ink=inkColor();let g="";
+/* ======== gráficos ======== */
+const ink=()=>getComputedStyle(document.body).color;
+function lineChart(svg,{labels,series,yMax,yMin=0,bands=[],refs=[],unit=""}){const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:42,r:14,t:12,b:28},n=labels.length;if(!n){svg.innerHTML="";return}
+ const X=i=>P.l+(n===1?.5:i/(n-1))*(Wd-P.l-P.r),Y=v=>P.t+(yMax-v)/(yMax-yMin)*(H-P.t-P.b),c=ink();let g="";
  bands.forEach(b=>g+=`<rect x="${P.l}" y="${Y(b.to)}" width="${Wd-P.l-P.r}" height="${Y(b.from)-Y(b.to)}" fill="${b.c}" opacity="${b.o||.3}"/>`);
- const ticks=[yMin,(yMin+yMax)/2,yMax,...refs];[...new Set(ticks)].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${refs.includes(v)?.45:.12}" ${refs.includes(v)?'stroke-dasharray="4 4"':""}/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${Math.round(v)}${unit}</text>`);
+ [...new Set([yMin,Math.round((yMin+yMax)/2),Math.round(yMax),...refs])].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${refs.includes(v)?.45:.12}" ${refs.includes(v)?'stroke-dasharray="4 4"':""}/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${v}${unit}</text>`);
  const step=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((Wd-P.l)/46))));labels.forEach((l,i)=>{if(i%step===0||i===n-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" opacity=".7">${esc(l)}</text>`});
- series.forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:[X(i),Y(clamp(v,yMin,yMax))]).filter(Boolean);if(!pts.length)return;const col=s.c||ink;if(pts.length>1)g+=`<polyline fill="none" stroke="${col}" stroke-width="${s.w||2.5}" ${s.dash?`stroke-dasharray="${s.dash}"`:""} points="${pts.map(p=>p.join(",")).join(" ")}"/>`;if(s.dots!==false)pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${s.r||3.5}" fill="${col}"/>`)});
- svg.innerHTML=g}
-function weekBars(){const svg=$("ch-week");const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:32,r:8,t:10,b:28};const ci=weekIdx(today());
- const data=W.map((_,i)=>[minsBy("aws",wEnd(i),wStart(i))/60,0,weekTargetH(i)]);const ymax=Math.max(4,...data.map(d=>Math.max(d[0]+d[1],d[2])))*1.1;
- const bw=(Wd-P.l-P.r)/NW,Y=v=>P.t+(ymax-v)/ymax*(H-P.t-P.b);const ink=inkColor(),oc=css("--o")||"#a3a39c";let g="";
- [0,Math.round(ymax/2),Math.floor(ymax)].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${v}h</text>`);
- data.forEach(([a,o,t],i)=>{const x=P.l+i*bw+bw*.18,w=bw*.64;if(i===ci)g+=`<rect x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${H-P.t-P.b}" fill="currentColor" opacity=".06"/>`;
-  g+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" style="fill:var(--ink)"><title>Semana ${i}: ${fmtH(a*60)}h de AWS</title></rect><line x1="${x-2}" x2="${x+w+2}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ffe600" stroke-width="3"/>`;
-  if(NW<=20&&(bw>18||i%2===0))g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" opacity="${i===ci?1:.7}" ${i===ci?'font-weight="700"':""}>${i}</text>`});
- svg.innerHTML=g}
-function heatmap(){const el=$("hm");const t=today();const days={};S.sessions.forEach(s=>days[s.date]=(days[s.date]||0)+(Number(s.min)||0));let h='<span class="dl"></span>'+[1,2,3,4,5,6,0].map(d=>`<span class="dl">${DN[d][0]}</span>`).join("");
- W.forEach((_,i)=>{h+=`<em>${i}</em>`;for(let k=0;k<7;k++){const d=addD(wStart(i),k),m=days[d]||0;const l=m===0?"":m<30?"l1":m<60?"l2":m<120?"l3":"l4";h+=`<i class="${l}${d===t?" t":""}" title="${br(d)}: ${m} min${HOL[d]?" · "+esc(HOL[d]):""}"></i>`}});
- el.style.gridTemplateColumns=`1.2em repeat(${NW},minmax(10px,1fr))`;el.innerHTML=h}
+ series.forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:[X(i),Y(clamp(v,yMin,yMax))]).filter(Boolean);if(!pts.length)return;if(pts.length>1)g+=`<polyline fill="none" stroke="${c}" stroke-width="${s.w||2.5}" ${s.dash?`stroke-dasharray="${s.dash}"`:""} points="${pts.map(p=>p.join(",")).join(" ")}"/>`;if(s.dots!==false)pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${c}"/>`)});svg.innerHTML=g}
+function weekBars(){const svg=$("ch-week");const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:32,r:8,t:10,b:28},ci=weekIdx(today());
+ const data=W.map((_,i)=>[minsTo(wEnd(i),wStart(i))/60,weekTargetH(i)]),ym=Math.max(4,...data.map(d=>Math.max(d[0],d[1])))*1.12,bw=(Wd-P.l-P.r)/NW,Y=v=>P.t+(ym-v)/ym*(H-P.t-P.b);let g="";
+ [0,Math.round(ym/2),Math.floor(ym)].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${v}h</text>`);
+ data.forEach(([a,t],i)=>{const x=P.l+i*bw+bw*.2,w=bw*.6;if(i===ci)g+=`<rect x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${H-P.t-P.b}" fill="currentColor" opacity=".06"/>`;g+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" rx="3" style="fill:var(--ink)"><title>Semana ${i}: ${nf(a)}h de ${nf(t)}h</title></rect><line x1="${x-3}" x2="${x+w+3}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ffe600" stroke-width="3"/><text x="${x+w/2}" y="${H-8}" text-anchor="middle" opacity="${i===ci?1:.7}" ${i===ci?'font-weight="700"':""}>${i}</text>`});svg.innerHTML=g}
+function heatmap(){const el=$("hm"),t=today(),days={};S.sessions.forEach(s=>days[s.date]=(days[s.date]||0)+(Number(s.min)||0));let h='<span class="dl"></span>'+[1,2,3,4,5,6,0].map(d=>`<span class="dl">${DN[d][0]}</span>`).join("");
+ W.forEach((_,i)=>{h+=`<em>${i}</em>`;for(let k=0;k<7;k++){const d=addD(wStart(i),k),m=days[d]||0,l=m===0?"":m<30?"l1":m<60?"l2":m<120?"l3":"l4";h+=`<i class="${l}${d===t?" t":""}" title="${br(d)}: ${m} min${HOL[d]?" · "+esc(HOL[d]):""}"></i>`}});
+ el.style.gridTemplateColumns=`1.2em repeat(${NW},minmax(12px,1fr))`;el.innerHTML=h}
+function simChart(){const svg=$("ch-sim"),pts=S.sims.slice().sort((a,b)=>a.date<b.date?-1:1);if(!pts.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">Os simulados registrados aparecem aqui.</text>`;return}
+ lineChart(svg,{labels:pts.map(p=>br(p.date)),series:[{v:pts.map(p=>p.ok/p.tot*100)}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35}],refs:[72],unit:"%"})}
 
-/* ---------- render ---------- */
-function renderSide(){const r=readiness();$("sf-idx").textContent=r.idx;$("sf-bar").style.width=r.idx+"%";const ex=S.cfg.exam;const dd=ex?diffD(today(),ex):null;$("sf-exam").textContent=ex?"Prova em "+brY(ex)+(dd>=0?" · faltam "+dd+" dias":""):"Prova: sem data"}
-
-function logForm(pre){return `<div class="timer"><b id="${pre}tm">00:00:00</b><button type="button" class="${S.timer?"":"pri"}" id="${pre}tb">${S.timer?"Parar e preencher":"Iniciar cronômetro"}</button>${S.timer?`<button type="button" class="ghost sm" id="${pre}tx">Descartar</button>`:""}</div>
+/* ======== registro ======== */
+function logForm(pre,big){const wk=weekIdx(today()),wa=wk>=0&&wk<NW?minsTo(wEnd(wk),wStart(wk)):0,wt=wk>=0&&wk<NW?weekTargetH(wk):0,td=minsTo(today(),today());
+ return `<div class="logtop"><h3>Registrar estudo</h3><span class="sm mut">Hoje: <b>${td} min</b>${wt?` · semana: <b>${fmtH(wa)}h</b> de ${nf(wt)}h`:""}</span></div>${wt?`<div class="bar8"><i style="width:${clamp(pct(wa/60,wt),0,100)}%"></i></div>`:""}
+ <div class="tmr"><b id="${pre}tm">${S.timer?"…":"00:00:00"}</b><button type="button" id="${pre}tb">${S.timer?"Parar e preencher":"Iniciar cronômetro"}</button>${S.timer?`<button type="button" class="ghost sm" id="${pre}tx">Descartar</button>`:""}</div>
  <form class="log" id="${pre}f"><label>Data<input type="date" id="${pre}d" value="${today()}" required></label><label>Minutos<input type="number" id="${pre}m" min="5" max="600" step="5" placeholder="60"></label>
- <div class="w4 chips" role="group" aria-label="Duração rápida">${[30,45,60,90,120].map(m=>`<button type="button" data-qm="${m}" aria-pressed="false">${m<60?m+" min":(m/60).toLocaleString("pt-BR")+"h"}</button>`).join("")}</div>
- <label class="w4">Nota<input type="text" id="${pre}n" placeholder="Ex.: seção de VPC, 2 labs"></label><div class="w4"><button class="pri" type="submit">Registrar sessão</button> <span class="sm" id="${pre}msg" role="status"></span><div class="err" id="${pre}e"></div></div></form>`}
-function bindLog(pre){const f=$(pre+"f");if(!f)return;
+ <div class="full chips" role="group" aria-label="Duração rápida">${[30,45,60,90,120].map(m=>`<button type="button" data-qm="${m}" aria-pressed="false">${m<60?m+" min":nf(m/60)+"h"}</button>`).join("")}</div>
+ <label class="full">Nota<input type="text" id="${pre}n" placeholder="Ex.: seções de VPC, lab de sub-redes"></label><div class="full"><button class="pri" type="submit">Registrar sessão</button> <span class="sm" id="${pre}msg" role="status"></span><div class="err" id="${pre}e"></div></div></form>`}
+function mountLog(boxId,pre){const box=$(boxId);if(box.contains(document.activeElement)&&document.activeElement.tagName!=="BUTTON")return;box.innerHTML=logForm(pre);const f=$(pre+"f");
  f.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{$(pre+"m").value=b.dataset.qm;f.querySelectorAll("[data-qm]").forEach(x=>x.setAttribute("aria-pressed",x===b));$(pre+"e").textContent=""});
  $(pre+"m").oninput=()=>{$(pre+"e").textContent="";f.querySelectorAll("[data-qm]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.qm===$(pre+"m").value))};
  f.onsubmit=e=>{e.preventDefault();const m=parseInt($(pre+"m").value),d=$(pre+"d").value;if(!d){$(pre+"e").textContent="Escolha a data.";return}if(isNaN(m)||m<5||m>600){$(pre+"e").textContent="Informe a duração em minutos, entre 5 e 600.";return}
-  S.sessions.push({id:uid(),date:d,min:m,kind:"aws",note:$(pre+"n").value.trim()});save();$(pre+"m").value="";$(pre+"n").value="";f.querySelectorAll("[data-qm]").forEach(x=>x.setAttribute("aria-pressed","false"));render(["dash","horas","side","evo","cron"]);const msg=$(pre+"msg");if(msg)msg.textContent="Sessão registrada."};
- $(pre+"tb").onclick=()=>{if(S.timer){const m=Math.max(5,Math.round((Date.now()-S.timer.start)/60000));const start=S.timer;S.timer=null;save();render(["dash","horas"]);setTimeout(()=>{["d-","h-"].forEach(p=>{if($(p+"m")){$(p+"m").value=m;$(p+"d").value=ymd(new Date(start.start))}});const fm=$(pre+"m");if(fm)fm.focus()},0)}else{S.timer={start:Date.now()};save();render(["dash","horas"])}};
+  S.sessions.push({id:uid(),date:d,min:m,note:$(pre+"n").value.trim()});save();render(["dash","horas","side","evo","cron"]);const g=$(pre+"msg");if(g)g.textContent="Sessão registrada."};
+ $(pre+"tb").onclick=()=>{if(S.timer){const st=S.timer.start,m=Math.max(5,Math.round((Date.now()-st)/60000));S.timer=null;save();render(["dash","horas"]);[["d-","logcard"],["h-","logcard2"]].forEach(([p])=>{if($(p+"m")){$(p+"m").value=m;$(p+"d").value=ymd(new Date(st))}});const fm=$(pre+"m");if(fm)fm.focus()}else{S.timer={start:Date.now()};save();render(["dash","horas"])}};
  if($(pre+"tx"))$(pre+"tx").onclick=()=>{S.timer=null;save();render(["dash","horas"])}}
-setInterval(()=>{if(!S.timer)return;const s=Math.floor((Date.now()-S.timer.start)/1000);const t=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);["d-tm","h-tm"].forEach(id=>{const el=$(id);if(el)el.textContent=t})},1000);
+setInterval(()=>{if(!S.timer)return;const s=Math.floor((Date.now()-S.timer.start)/1000),t=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);["d-tm","h-tm"].forEach(id=>{const el=$(id);if(el)el.textContent=t})},1000);
 
-function taskRow(i,j,pre){const t=tasks(i)[j];const st=wkS(W[i].k);const id=pre+W[i].k+"-"+j;const d=dateOfTask(i,t.day);return `<div class="task"><input type="checkbox" id="${id}" data-wi="${i}" data-j="${j}"${st.d[j]?" checked":""}><label for="${id}">${t.day!=null?`<span class="when">${DN[t.day]} ${br(d)}${HOL[d]?" · "+esc(HOL[d]):""}</span><br>`:""}${esc(t.label.charAt(0).toUpperCase()+t.label.slice(1))}</label></div>`}
-function bindTasks(root){root.querySelectorAll("input[data-wi]").forEach(c=>c.onchange=()=>{const i=+c.dataset.wi,j=+c.dataset.j;const st=wkS(W[i].k);st.d[j]=c.checked?today():false;save();render(["dash","side","evo","cronpill"]);document.querySelectorAll(`input[data-wi="${i}"][data-j="${j}"]`).forEach(o=>o.checked=c.checked)})}
+function taskRow(t,pre){const id=pre+t.id;return `<div class="task${t.hol?" hol":""}"><input type="checkbox" id="${id}" data-tid="${t.id}"${S.done[t.id]?" checked":""}><label for="${id}"><span class="when">${DN[t.dow]} ${br(t.date)} · ${nf(t.h)}h${t.hol?" · "+esc(HOL[t.date])+" (opcional)":""}</span><br>${esc(cap(t.label))}</label></div>`}
+function bindTasks(root){root.querySelectorAll("input[data-tid]").forEach(c=>c.onchange=()=>{const id=c.dataset.tid;if(c.checked)S.done[id]=today();else delete S.done[id];save();document.querySelectorAll(`input[data-tid="${id}"]`).forEach(o=>o.checked=c.checked);render(["dash","side","evo","pills","mes"])})}
 
-function renderDash(){const t=today(),ci=weekIdx(t),dow=new Date().getDay();
- const r=readiness(),v=verdict(r);$("g-val").textContent=r.idx;$("g-arc").setAttribute("stroke-dasharray",(r.idx/100*327).toFixed(1)+" 327");$("g-arc").style.opacity=r.idx>0?1:0;
- const bd=$("r-badge");bd.className="badge "+v.c;bd.textContent=v.b;$("r-verdict").textContent=v.t;
+/* ======== dashboard ======== */
+function kpiCard(l,b,s,cls,p){return `<div class="card kpi"><span class="l">${l}</span><b>${b}</b><span class="s ${cls||""}">${s}</span>${p!=null?`<div class="bar8"><i style="width:${clamp(p,0,100)}%"></i></div>`:""}</div>`}
+function renderDash(){const t=today(),ci=weekIdx(t);
+ const r=readiness(),v=verdict(r);$("r-idx").textContent=r.idx;$("r-fill").style.width=r.idx+"%";$("r-verdict").textContent=v.t;const bd=$("r-badge");bd.className="badge "+v.c;bd.textContent=v.b;
  const drag=r.parts.map(p=>[p[0],(100-p[1])*p[2]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>1).slice(0,2).map(x=>x[0].toLowerCase());
- $("r-why").textContent=(r.capped?"O índice fica limitado a 79 até você fazer 2 simulados completos. ":"")+(drag.length?"O que mais pesa agora: "+drag.join(" e ")+".":"Tudo em dia.");
- $("r-comp").innerHTML=r.parts.map(p=>`<div><span>${esc(p[0])} <span class="mut">${Math.round(p[2]*100)}%</span></span><span class="t"><i style="width:${Math.round(p[1])}%"></i></span><span class="xs mut">${Math.round(p[1])}</span></div>`).join("");
- $("d-sub").textContent=ci<0?"O plano começa em "+brY(wStart(1))+", com a semana de largada a partir de "+brY(wStart(0))+".":ci>=NW?"As 18 semanas terminaram.":"Semana "+ci+" de 18 · "+W[ci].t;
- let td="";if(ci<0||ci>=NW){const i=ci<0?0:NW-1;td=`<h3>${ci<0?"Próxima semana: largada":"Plano concluído"}</h3><p class="sub">${ci<0?"Começa em "+brY(wStart(0))+".":"Depois da prova, o próximo passo natural é a Developer Associate, com 50% de desconto."}</p>${ci<0?tasks(0).map((_,j)=>taskRow(0,j,"d-")).join(""):""}`}
- else{const role=S.cfg.days[dow];const msg={aws:"Hoje é dia de AWS.",livre:"Hoje é dia livre: sem AWS no plano.",reserva:"Hoje é reserva: descanso ou recuperar o que ficou para trás."}[role];const wa=minsBy("aws",wEnd(ci),wStart(ci));
-  td=`<div class="xs mut">${DNL[dow].charAt(0).toUpperCase()+DNL[dow].slice(1)}, ${br(t)}${HOL[t]?" · "+esc(HOL[t]):""}</div><h3>${esc(msg)}</h3><p class="sub" style="margin-top:4px">Semana ${ci}: ${esc(W[ci].t)}</p>${tasks(ci).map((_,j)=>taskRow(ci,j,"d-")).join("")}<div class="sm" style="margin-top:8px">AWS nesta semana: <b>${fmtH(wa)}h</b> de ${weekTargetH(ci).toLocaleString("pt-BR")}h</div><div class="hbar"><i style="width:${clamp(pct(wa/60,weekTargetH(ci)),0,100)}%"></i></div>`}
- $("today").innerHTML=td+`<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px" id="d-logwrap">${logForm("d-")}</div>`;bindTasks($("today"));bindLog("d-");
- const ex=S.cfg.exam,dd=ex?diffD(t,ex):null;$("k-days").textContent=dd==null?"–":dd<0?"Feita":dd;$("k-days-t").textContent=ex?brY(ex)+(S.cfg.booked?" · agendada":" · não agendada"):"Defina em Configurações";$("k-days-t").className="tg "+(S.cfg.booked?"ok":"warn");
- const ah=minsBy("aws")/60,pl=plannedTo(t);$("k-hours").textContent=fmtH(minsBy("aws"));const diff=ah-pl;$("k-hours-t").textContent=pl>0?(diff>=-0.25?"Em dia com o plano ("+fmtH(pl*60)+"h previstas)":fmtH(-diff*60)+"h abaixo do previsto até hoje"):"de "+planTotalH().toLocaleString("pt-BR")+"h no plano";$("k-hours-t").className="tg "+(pl>0?(diff>=-0.25?"ok":diff>=-2?"warn":"bad"):"");
- const sk=streak();$("k-streak").textContent=sk+(sk===1?" dia":" dias");$("k-streak-t").textContent=S.sessions.length?"Total: "+new Set(S.sessions.map(s=>s.date)).size+" dias com estudo":"Registre sua primeira sessão";$("k-streak-t").className="tg";
- const pp=planPct();$("k-plan").textContent=pp+"%";let tot=0,dn=0;W.forEach((_,i)=>tasks(i).forEach((_,j)=>{tot++;if(taskDone(i,j))dn++}));$("k-plan-t").textContent=dn+" de "+tot+" sessões marcadas";$("k-plan-t").className="tg";
- const da=domAcc();$("dom-bars").innerHTML=[1,2,3,4].map(d=>{const[ok,n]=da[d];const p=n?pct(ok,n):null;return `<div class="bar"><span>${DOM[d].s} <span class="mut xs">${DOM[d].p}%</span></span><div class="t"><i style="width:${p||0}%"></i><s></s></div><b>${p==null?"–":p+"%"}</b></div>`}).join("")+`<p class="sm mut">${Object.keys(S.qs).length} de ${Q.length} questões já respondidas. <a href="#praticar">Praticar</a></p>`;
+ $("r-why").textContent=(r.capped?"Fica limitado a 79 até você fazer 2 simulados completos. ":"")+(drag.length?"O que mais pesa agora: "+drag.join(" e ")+".":"Tudo em dia.");
+ $("r-comp").innerHTML=r.parts.map(p=>`<div>${esc(p[0])} <span class="mut xs">peso ${Math.round(p[2]*100)}%</span><b>${Math.round(p[1])}</b><span class="xs mut">${esc(p[3])}</span><div class="bar8"><i style="width:${Math.round(p[1])}%"></i></div></div>`).join("");
+ $("d-sub").textContent=ci<0?"O plano começa em "+brY(wStart(1))+". A semana de largada começa em "+brY(wStart(0))+".":ci>=NW?"O plano terminou.":(ci===0?"Semana de largada":"Semana "+ci+" de "+(NW-1))+" · "+W[ci].t;
+ mountLog("logcard","d-");
+ let td;const dow=new Date().getDay();
+ if(ci<0){td=`<h3>Ainda não começou</h3><p class="sub">A largada é em ${brY(wStart(0))}. Ela é opcional e serve para preparar o terreno.</p>`+tasks(0).map(x=>taskRow(x,"d-")).join("")}
+ else if(ci>=NW){td=`<h3>Plano concluído</h3><p class="sub">Depois da prova, o próximo passo natural é a Developer Associate, com 50% de desconto.</p>`}
+ else{const ts=tasks(ci),tt=ts.filter(x=>x.date===t),nx=ts.find(x=>x.date>t&&!x.hol&&!x.extra);
+  td=`<div class="xs mut">${cap(DNL[dow])}, ${br(t)}${HOL[t]?" · "+esc(HOL[t]):""}</div><h3 style="font-size:20px;margin:2px 0 4px">${tt.length?(tt[0].hol?"Feriado: estudar é opcional":"Sua sessão de hoje"):"Hoje é folga"}</h3><p class="sub">${esc(W[ci].t)}</p>${tt.map(x=>taskRow(x,"d-")).join("")}${nx?`<p class="sm mut" style="margin-top:10px">Próxima: ${DN[nx.dow]} ${br(nx.date)}, ${esc(nx.label)}.</p>`:""}
+  <details style="margin-top:8px"><summary class="sm" style="cursor:pointer">Ver a semana inteira</summary>${ts.map(x=>taskRow(x,"dw-")).join("")}</details>`}
+ $("today").innerHTML=td;bindTasks($("today"));
+ const ex=examDate(),dd=diffD(t,ex),span=Math.max(1,diffD(wStart(0),ex)),el=clamp(diffD(wStart(0),t)/span*100,0,100);
+ const hd=minsTo()/60,ht=planTotalH(),pl=plannedTo(t),gap=hd-pl;
+ const q=qTotals(),fs=fullSims(),av=fs.slice(-3);const avg=av.length?Math.round(av.reduce((a,x)=>a+x.ok/x.tot*100,0)/av.length):null;
+ const[dn,tot]=planStat(),sk=streak();
+ $("kpis").innerHTML=kpiCard("Dias até a prova",dd<0?"Feita":dd,brY(ex)+(S.cfg.booked?" · agendada":" · não agendada"),S.cfg.booked?"ok":"warn",el)
+  +kpiCard("Horas de estudo",nf(hd)+"h","de "+nf(ht)+"h"+(pl>0?(gap>=-.25?" · em dia":" · "+nf(-gap)+"h atrás"):""),pl>0?(gap>=-.25?"ok":gap>=-2?"warn":"bad"):"",pct(hd,ht))
+  +kpiCard("Questões resolvidas",q.n,"de "+S.cfg.goalQ+(q.n?" · "+pct(q.ok,q.n)+"% de acerto":""),"",pct(q.n,S.cfg.goalQ))
+  +kpiCard("Simulados completos",fs.length,"de "+S.cfg.goalFull+(avg!=null?" · média "+avg+"%":""),avg==null?"":avg>=80?"ok":avg>=70?"warn":"bad",pct(fs.length,S.cfg.goalFull))
+  +kpiCard("Sequência de estudo",sk+(sk===1?" dia":" dias"),dn+" de "+tot+" sessões do plano feitas","",pct(dn,tot));
+ const da=domAcc();$("dom-bars").innerHTML=[1,2,3,4].map(d=>{const[ok,n]=da[d],p=n?pct(ok,n):null;return `<div class="dbar"><span>${DOM[d].s} <span class="mut xs">${DOM[d].p}%</span></span><div class="t"><i style="width:${p||0}%"></i><s></s></div><b>${p==null?"–":p+"%"}</b></div>`}).join("")+`<p class="sm mut">${Object.keys(S.qs).length} de ${Q.length} questões da plataforma já respondidas. <a href="#praticar">Praticar</a></p>`;
  weekBars();heatmap();simChart()}
-function simChart(){const svg=$("ch-sim");const pts=S.sims.slice().sort((a,b)=>a.date<b.date?-1:1);if(!pts.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">Os simulados registrados aparecem aqui.</text>`;return}
- lineChart(svg,{labels:pts.map(p=>br(p.date)),series:[{v:pts.map(p=>p.ok/p.tot*100),dots:true}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35}],refs:[72],unit:"%"})}
+function renderSide(){const r=readiness();$("sf-idx").textContent=r.idx;$("sf-bar").style.width=r.idx+"%";const ex=examDate(),dd=diffD(today(),ex);$("sf-exam").textContent="Prova em "+brY(ex)+(dd>=0?" · faltam "+dd+" dias":"")}
 
-function weeklySeries(){const ci=weekIdx(today());const last=ci<0?-1:Math.min(ci,NW-1);const rows=[];for(let i=0;i<=last;i++){const T=wEnd(i)<today()?wEnd(i):today();const r=readiness(T);const da=domAcc(T);const accs=[1,2,3,4].map(d=>da[d][1]?da[d][0]/da[d][1]*100:null);const valid=accs.map((a,k)=>[a,k+1]).filter(x=>x[0]!=null);const worst=valid.length?valid.sort((a,b)=>a[0]-b[0])[0]:null;
- const sw=S.sims.filter(s=>s.date>=wStart(i)&&s.date<=wEnd(i));rows.push({i,T,r,accs,worst,aws:minsBy("aws",wEnd(i),wStart(i)),cum:minsBy("aws",T)/60,plan:plannedTo(T),sims:sw,open:S.errs.filter(e=>e.date<=T&&!(e.doneAt&&e.doneAt<=T)).length})}return rows}
-function renderEvo(){const rows=weeklySeries();const ci=weekIdx(today());
- if(!rows.length){["ch-idx","ch-cum","ch-dom"].forEach(id=>$(id).innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">O histórico começa na semana de largada (${br(wStart(0))}).</text>`);$("evt").querySelector("tbody").innerHTML=`<tr><td colspan="8" class="empty">Ainda não há semanas no histórico.</td></tr>`}
- else{const L=rows.map(r=>"S"+r.i);
-  lineChart($("ch-idx"),{labels:L,series:[{v:rows.map(r=>r.r.idx)}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35},{from:65,to:80,c:"#ffe600",o:.12}],refs:[65,80]});
-  lineChart($("ch-cum"),{labels:L,series:[{v:rows.map(r=>r.plan),dash:"5 5",w:2,dots:false},{v:rows.map(r=>r.cum)}],yMax:Math.max(4,...rows.map(r=>Math.max(r.plan,r.cum)))*1.1,unit:"h"});
-  const dash=["","6 4","2 4","10 4 2 4"];lineChart($("ch-dom"),{labels:L,series:[1,2,3,4].map((d,k)=>({v:rows.map(r=>r.accs[k]),dash:dash[k],r:2.5})),yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.25}],unit:"%"});
-  $("dom-leg").innerHTML=[1,2,3,4].map((d,k)=>`<span><svg width="26" height="10" style="vertical-align:middle;margin-right:5px"><line x1="0" x2="26" y1="5" y2="5" stroke="currentColor" stroke-width="2.5" ${dash[k]?`stroke-dasharray="${dash[k]}"`:""}/></svg>${DOM[d].s}</span>`).join("");
-  $("evt").querySelector("tbody").innerHTML=rows.slice().reverse().map(r=>`<tr${r.i===ci?' class="cur"':""}><td><b>${r.i}</b> <span class="xs mut">${br(wStart(r.i))}</span></td><td>${fmtH(r.aws)}h <span class="xs mut">/ ${weekTargetH(r.i).toLocaleString("pt-BR")}h</span></td><td>${(Math.round(r.cum*10)/10).toLocaleString("pt-BR")}h <span class="xs mut">/ ${(Math.round(r.plan*10)/10).toLocaleString("pt-BR")}h</span></td><td>${r.sims.length?r.sims.map(s=>pct(s.ok,s.tot)+"%"+(s.full?"":"*")).join(", "):"–"}</td><td>${r.worst?DOM[r.worst[1]].s+" "+Math.round(r.worst[0])+"%":"–"}</td><td>${r.open}</td><td><b>${r.r.idx}</b></td></tr>`).join("")}
- const ms=[];const ss=S.sessions.slice().sort((a,b)=>a.date<b.date?-1:1);if(ss.length)ms.push([ss[0].date,"Primeira sessão registrada"]);
- let acc=0;for(const s of ss.filter(x=>x.kind==="aws")){acc+=Number(s.min)||0;if(acc>=1200){ms.push([s.date,"20 horas de AWS"]);break}}
- acc=0;for(const s of ss.filter(x=>x.kind==="aws")){acc+=Number(s.min)||0;if(acc>=3000){ms.push([s.date,"50 horas de AWS"]);break}}
- const fs=fullSims();if(fs.length)ms.push([fs[0].date,"Primeiro simulado completo"]);const f80=fs.find(x=>x.ok/x.tot>=.8);if(f80)ms.push([f80.date,"Primeiro simulado completo com 80% ou mais"]);
- let c65=null,c80=null;rows.forEach(r=>{if(!c65&&r.r.idx>=65)c65=r.T;if(!c80&&r.r.idx>=80)c80=r.T});if(c65)ms.push([c65,"Índice de prontidão passou de 65"]);if(c80)ms.push([c80,"Índice de prontidão passou de 80"]);
- let cd=null;for(let i=1;i<=14;i++)tasks(i).forEach((_,j)=>{const v=wkS(W[i].k).d[j];if(!v)cd="x";else if(cd!=="x"&&(!cd||v>cd))cd=v});if(cd&&cd!=="x")ms.push([cd,"Conteúdo das 14 semanas concluído"]);
- if(S.cfg.booked&&S.cfg.bookedAt)ms.push([S.cfg.bookedAt,"Prova agendada"]);
- ms.sort((a,b)=>a[0]<b[0]?-1:1);const pending=["Primeira sessão registrada","Primeiro simulado completo","Índice de prontidão passou de 80","Prova agendada"].filter(n=>!ms.some(m=>m[1]===n));
- $("ms").innerHTML=ms.map(m=>`<li><span class="mut">${brY(m[0])}</span><span>${esc(m[1])}</span></li>`).join("")+pending.map(n=>`<li class="no"><span>Pendente</span><span>${esc(n)}</span></li>`).join("")}
-
-function matLinks(ids){return ids.map(id=>{if(id.startsWith("app:")){const d=id.slice(4);return `<a href="#praticar" data-pd="${d}">App: ${d==="all"?"questões mistas":DOM[d].s}</a>`}const m=MAT[id];return `<a href="${m.u}" target="_blank" rel="noopener">${esc(m.sh||m.t)}</a><span class="xs mut">${esc(m.by)}<span class="lang">${m.l}</span></span>`}).join("")}
+/* ======== cronograma ======== */
+function matLinks(ids){return ids.map(id=>{if(id.startsWith("app:")){const d=id.slice(4);return `<a href="#praticar" data-pd="${d}">Plataforma: ${d==="all"?"questões mistas":DOM[d].s}</a>`}const m=MAT[id];return `<a href="${m.u}" target="_blank" rel="noopener">${esc(m.sh||m.t)}</a><span class="xs mut">${esc(m.by)}<span class="lang">${m.l}</span></span>`}).join("")}
 function bindPd(root){root.querySelectorAll("a[data-pd]").forEach(a=>a.onclick=()=>{qcfg.dom=a.dataset.pd;setTimeout(renderQuizCfg,0)})}
+function weekPill(i){const ts=tasks(i).filter(t=>i===0?!t.extra:counted(t)),n=ts.filter(t=>isDone(t)).length;return[n,ts.length]}
+function renderCron(){const ci=weekIdx(today());$("cr-sub").textContent="De "+brY(wStart(0))+" a "+brY(wEnd(NW-1))+" · "+nf(weekCap())+"h por semana · "+nf(planTotalH())+"h no plano · prova sugerida em "+brY(sugExam())+".";
+ $("rot").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${hOf(d)?"on":""}"><b>${DN[d]}</b>${hOf(d)?nf(hOf(d))+"h":"Folga"}</div>`).join("");
+ $("weeks").innerHTML=W.map((w,i)=>{const[n,T]=weekPill(i),hol=[...new Set(tasks(i).filter(t=>t.hol).map(t=>HOL[t.date]))],wa=minsTo(wEnd(i),wStart(i)),nk="n-"+w.k;
+  return `<details class="w${i===ci?" cur":""}" data-k="${w.k}"${i===ci||(ci<0&&i===0)?" open":""}><summary><div><div class="wn">${i===0?"Largada":"Semana "+i}</div><div class="wd">${br(wStart(i))} a ${br(wEnd(i))}</div></div><div class="wtt">${esc(w.t)}</div>${hol.length?`<span class="pill hol">${esc(hol.join(", "))}</span>`:"<span></span>"}<span class="pill${T&&n===T?" done":""}" data-pill="${i}">${T&&n===T?"Concluída":n+" de "+T}</span></summary>
+  <div class="wb"><div><div class="tags">${w.tp.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${w.nt?`<p class="note">${esc(w.nt)}</p>`:""}<div class="ml"><b class="sm">Materiais da semana</b>${matLinks([...w.b,...w.c,...w.p])}</div>
+  ${w.labs.length?`<div class="lab"><h4>Lab da semana</h4><p class="xs mut" style="margin:0 0 4px">Faça no fim de semana. Escolha um ou faça os dois.</p>${w.labs.map((l,j)=>`<div class="task"><input type="checkbox" id="lab-${w.k}-${j}" data-lab="${w.k}-${j}"${S.labs[w.k+"-"+j]?" checked":""}><label for="lab-${w.k}-${j}">${esc(l[0])}<br><span class="xs mut">Ao terminar: ${esc(l[1])}</span></label></div>`).join("")}</div>`:""}</div>
+  <div>${tasks(i).map(t=>taskRow(t,"c-")).join("")}<div class="sm" style="margin-top:8px">Registrado: <b>${fmtH(wa)}h</b> de ${nf(weekTargetH(i))}h</div><div class="bar8" style="margin-top:6px"><i style="width:${clamp(pct(wa/60,weekTargetH(i)),0,100)}%"></i></div>
+  <label for="${nk}" class="sm" style="display:block;margin-top:12px;font-weight:600">Anotações</label><textarea id="${nk}" data-n="${w.k}" placeholder="O que ficou difícil, dúvidas para levar ao grupo">${esc(S.notes[w.k]||"")}</textarea></div></div></details>`}).join("");
+ bindTasks($("weeks"));bindPd($("weeks"));$("weeks").querySelectorAll("textarea[data-n]").forEach(x=>x.oninput=()=>{S.notes[x.dataset.n]=x.value;save()});
+ $("weeks").querySelectorAll("input[data-lab]").forEach(c=>c.onchange=()=>{if(c.checked)S.labs[c.dataset.lab]=today();else delete S.labs[c.dataset.lab];save()});
+ renderMes()}
+function renderPills(){W.forEach((_,i)=>{const el=document.querySelector(`[data-pill="${i}"]`);if(!el)return;const[n,T]=weekPill(i);el.textContent=T&&n===T?"Concluída":n+" de "+T;el.classList.toggle("done",T&&n===T)})}
+let mCur=null;
+function renderMes(){if(!mCur){const t=today(),s=wStart(0);const base=t<s?s:t;mCur=[pd(base).getFullYear(),pd(base).getMonth()]}
+ const[y,m]=mCur;$("m-title").textContent=cap(MESES[m])+" de "+y;const first=ymd(new Date(y,m,1)),startC=monday(first),t=today(),ex=examDate();
+ const byDate={};allTasks().forEach(x=>(byDate[x.date]=byDate[x.date]||[]).push(x));const mins={};S.sessions.forEach(s=>mins[s.date]=(mins[s.date]||0)+(Number(s.min)||0));
+ let h=[1,2,3,4,5,6,0].map(d=>`<div class="hd">${DN[d]}</div>`).join("");let d=startC;
+ for(let k=0;k<42;k++){const dt=pd(d);if(k>=35&&dt.getMonth()!==m)break;const ts=(byDate[d]||[]).filter(x=>!x.extra),wi=weekIdx(d);
+  h+=`<div class="d${dt.getMonth()!==m?" out":""}${d===t?" today":""}"><div class="n">${dt.getDate()}${dt.getDay()===1&&wi>=0&&wi<NW?`<em>${wi===0?"Largada":"Sem. "+wi}</em>`:""}</div>${HOL[d]?`<span class="hol">${esc(HOL[d])}</span>`:""}${d===ex?`<span class="exam">Prova</span>`:""}${ts.map(x=>`<div class="ses${S.done[x.id]?" ok":""}" title="${esc(cap(x.label))}"><i></i><span>${esc(cap(x.label))}</span></div>`).join("")}${mins[d]?`<span class="min">${mins[d]} min</span>`:""}</div>`;d=addD(d,1)}
+ $("cal").innerHTML=h}
+$("m-prev").onclick=()=>{let[y,m]=mCur;m--;if(m<0){m=11;y--}mCur=[y,m];renderMes()};
+$("m-next").onclick=()=>{let[y,m]=mCur;m++;if(m>11){m=0;y++}mCur=[y,m];renderMes()};
+$("m-today").onclick=()=>{mCur=null;renderMes()};
+document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-cv]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("cv-sem").hidden=b.dataset.cv!=="sem";$("cv-mes").hidden=b.dataset.cv!=="mes"});
 
-function renderCron(){const ci=weekIdx(today());$("cr-sub").textContent="De "+brY(wStart(0))+" a "+brY(wEnd(NW-1))+" · meta de "+weekTargetH(1).toLocaleString("pt-BR")+"h de AWS por semana, "+planTotalH().toLocaleString("pt-BR")+"h no total.";
- const lab={aws:"AWS",livre:"Livre",reserva:"Reserva"};$("rot").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${S.cfg.days[d]==="aws"?"aws":S.cfg.days[d]==="reserva"?"res":""}"><b>${DN[d]}</b>${lab[S.cfg.days[d]]}${S.cfg.days[d]==="livre"?"":" · "+dayH(d).toLocaleString("pt-BR")+"h"}</div>`).join("");
- $("weeks").innerHTML=W.map((w,i)=>{const st=wkS(w.k);const n=tasks(i).filter((_,j)=>st.d[j]).length,T=tasks(i).length;const hol=holidaysIn(i);const wa=minsBy("aws",wEnd(i),wStart(i));return `<details class="w${i===ci?" cur":""}" data-k="${w.k}"${i===ci||(ci<0&&i===0)?" open":""}>
- <summary><div><div class="wn">Semana ${i}</div><div class="wd">${br(wStart(i))} a ${br(wEnd(i))}</div></div><div class="wtt">${esc(w.t)}</div>${hol.length?`<span class="pill hol">${esc(hol.map(h=>h[1]).filter((x,k,a)=>a.indexOf(x)===k).join(", "))}</span>`:"<span></span>"}<span class="pill${n===T?" done":""}" data-pill="${i}">${n===T?"Concluída":n+" de "+T}</span></summary>
- <div class="wb"><div><div class="tags">${w.tp.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${w.nt?`<p class="note">${esc(w.nt)}</p>`:""}<div class="ml"><b class="sm">Materiais da semana</b>${matLinks([...w.b,...w.c,...w.p])}</div></div>
- <div>${tasks(i).map((_,j)=>taskRow(i,j,"c-")).join("")}<div class="sm" style="margin-top:8px">AWS registrado: <b>${fmtH(wa)}h</b> de ${weekTargetH(i).toLocaleString("pt-BR")}h <a href="#horas" class="xs" data-hw="${i}">ver sessões</a></div><div class="hbar"><i style="width:${clamp(pct(wa/60,weekTargetH(i)),0,100)}%"></i></div>
- <label for="n-${w.k}" class="sm" style="display:block;margin-top:12px;font-weight:600">Anotações</label><textarea id="n-${w.k}" data-n="${w.k}" placeholder="O que ficou difícil, dúvidas para levar ao grupo">${esc(st.n)}</textarea></div></div></details>`}).join("");
- bindTasks($("weeks"));bindPd($("weeks"));$("weeks").querySelectorAll("textarea[data-n]").forEach(t=>t.oninput=()=>{wkS(t.dataset.n).n=t.value;save()});
- $("weeks").querySelectorAll("a[data-hw]").forEach(a=>a.onclick=()=>{hFilter=a.dataset.hw;setTimeout(renderHoras,0)})}
-function renderPills(){W.forEach((w,i)=>{const el=document.querySelector(`[data-pill="${i}"]`);if(!el)return;const st=wkS(w.k);const T=tasks(i).length,n=tasks(i).filter((_,j)=>st.d[j]).length;el.textContent=n===T?"Concluída":n+" de "+T;el.classList.toggle("done",n===T)})}
-
+/* ======== horas ======== */
 let hFilter="all";
-function renderHoras(){const box=$("logbox");if(!box.contains(document.activeElement)){box.innerHTML=logForm("h-");bindLog("h-")}
- const t=today(),ci=weekIdx(t);const wa=ci>=0&&ci<NW?minsBy("aws",wEnd(ci),wStart(ci)):0;
- $("h-sum").innerHTML=`<div><b>${fmtH(minsBy("aws"))}h</b>AWS no total</div><div><b>${fmtH(wa)}h</b>AWS nesta semana</div><div><b>${S.sessions.length}</b>sessões</div>`;
- const sel=$("h-filter");sel.innerHTML=`<option value="all">Todas as sessões</option>`+W.map((w,i)=>`<option value="${i}">Semana ${i} (${br(wStart(i))} a ${br(wEnd(i))})</option>`).join("")+`<option value="out">Fora do plano</option>`;sel.value=hFilter;sel.onchange=()=>{hFilter=sel.value;renderHoras()};
+function renderHoras(){mountLog("logcard2","h-");const t=today(),ci=weekIdx(t),wa=ci>=0&&ci<NW?minsTo(wEnd(ci),wStart(ci)):0;
+ $("h-sum").innerHTML=`<div><b>${fmtH(minsTo())}h</b>no total</div><div><b>${nf(planTotalH())}h</b>previstas no plano</div><div><b>${fmtH(wa)}h</b>nesta semana</div><div><b>${S.sessions.length}</b>sessões</div>`;
+ const sel=$("h-filter");sel.innerHTML=`<option value="all">Todas as sessões</option>`+W.map((w,i)=>`<option value="${i}">${i===0?"Largada":"Semana "+i} (${br(wStart(i))} a ${br(wEnd(i))})</option>`).join("")+`<option value="out">Fora do plano</option>`;sel.value=hFilter;sel.onchange=()=>{hFilter=sel.value;renderHoras()};
  let l=S.sessions.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);if(hFilter!=="all")l=l.filter(s=>{const i=weekIdx(s.date);return hFilter==="out"?(i<0||i>=NW):String(i)===hFilter});
  const tb=$("st").querySelector("tbody");if(tb.contains(document.activeElement)&&document.activeElement.tagName!=="BUTTON")return;
- tb.innerHTML=l.length?l.map(s=>{const i=weekIdx(s.date);return `<tr data-sid="${esc(s.id)}"><td class="d"><input type="date" data-f="date" value="${esc(s.date)}" aria-label="Data"></td><td class="n"><input type="number" data-f="min" min="5" max="600" step="5" value="${esc(s.min)}" aria-label="Minutos"></td><td><input type="text" data-f="note" value="${esc(s.note)}" aria-label="Nota" placeholder="Nota"></td><td class="xs mut">${i<0||i>=NW?"fora do plano":"Semana "+i}</td><td><button class="ghost sm" data-del="1">Apagar</button></td></tr>`}).join(""):`<tr><td colspan="5" class="empty">Nenhuma sessão ${hFilter==="all"?"registrada ainda. Use o cronômetro ou informe a duração acima.":"neste filtro."}</td></tr>`;
- tb.querySelectorAll("tr[data-sid]").forEach(tr=>{const s=S.sessions.find(x=>x.id===tr.dataset.sid);tr.querySelectorAll("[data-f]").forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f;let v=inp.value;if(f==="min"){v=parseInt(v);if(isNaN(v)||v<5||v>600){inp.value=s.min;return}}if(f==="date"&&!v){inp.value=s.date;return}s[f]=v;save();render(["dash","side","evo","cron"]);if(f==="date"){const td=tr.querySelector("td.xs");const i=weekIdx(v);td.textContent=i<0||i>=NW?"fora do plano":"Semana "+i}});
+ const wl=d=>{const i=weekIdx(d);return i<0||i>=NW?"fora do plano":i===0?"Largada":"Semana "+i};
+ tb.innerHTML=l.length?l.map(s=>`<tr data-sid="${esc(s.id)}"><td class="d"><input type="date" data-f="date" value="${esc(s.date)}" aria-label="Data"></td><td class="n"><input type="number" data-f="min" min="5" max="600" step="5" value="${esc(s.min)}" aria-label="Minutos"></td><td><input type="text" data-f="note" value="${esc(s.note)}" aria-label="Nota" placeholder="Nota"></td><td class="xs mut wkl">${wl(s.date)}</td><td><button class="ghost sm" data-del="1">Apagar</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Nenhuma sessão ${hFilter==="all"?"registrada ainda.":"neste filtro."}</td></tr>`;
+ tb.querySelectorAll("tr[data-sid]").forEach(tr=>{const s=S.sessions.find(x=>x.id===tr.dataset.sid);tr.querySelectorAll("[data-f]").forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f;let v=inp.value;if(f==="min"){v=parseInt(v);if(isNaN(v)||v<5||v>600){inp.value=s.min;return}}if(f==="date"&&!v){inp.value=s.date;return}s[f]=v;save();render(["dash","side","evo","cron"]);if(f==="date")tr.querySelector(".wkl").textContent=wl(v)});
   tr.querySelector("[data-del]").onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S.sessions=S.sessions.filter(x=>x.id!==s.id);save();render(["dash","side","evo","cron","horas"])}else{b.dataset.c="1";b.textContent="Confirmar"}}})}
 
 /* ---------- praticar ---------- */
@@ -668,15 +630,21 @@ function finishQ(){if(tick){clearInterval(tick);tick=null}const r=qs;qs=null;let
  $("qz").innerHTML=`<div class="big">${pct(ok,r.list.length)}%</div><p>${ok} de ${r.list.length} certas em ${Math.floor(secs/60)} min ${pad(secs%60)} s. ${r.list.length-ok?"As erradas foram para o caderno de erros.":"Nenhum erro."}</p><div class="qnav" style="margin:14px 0 8px"><button class="pri" id="qagain">Nova rodada</button><a href="#erros">Ir ao caderno de erros</a></div>`+r.list.map((q,j)=>{const a=r.ans[j],right=a.slice().sort().join()===q.a.slice().sort().join();return `<div class="res"><div class="${right?"okk":"no"}">${j+1}. ${right?"Certa":"Errada"}</div><div style="font-weight:500;margin:4px 0">${esc(q.q)}</div><div class="sm">Resposta certa: <b>${q.a.map(i=>esc(q.o[i])).join(" + ")}</b></div>${!right?`<div class="sm mut">Sua resposta: ${a.length?a.map(i=>esc(q.o[i])).join(" + "):"em branco"}</div>`:""}<p class="sm" style="margin:6px 0 0">${esc(q.e)}</p></div>`}).join("");
  $("qagain").onclick=renderQuizCfg;render(["dash","side","evo","sims","errs"])}
 
-/* ---------- simulados e erros ---------- */
-function renderSims(){const tb=$("simt").querySelector("tbody");const l=S.sims.slice().sort((a,b)=>a.date<b.date?1:-1);
- tb.innerHTML=l.length?l.map(s=>`<tr><td>${esc(brY(s.date))}</td><td>${esc(s.src)}${s.name?`<br><span class="xs mut">${esc(s.name)}</span>`:""}</td><td><b>${pct(s.ok,s.tot)}%</b> <span class="xs mut">${esc(s.ok)}/${esc(s.tot)}${s.min?" · "+esc(s.min)+" min":""}</span></td><td>${s.full?"Completo":"Parcial"}</td><td class="sm">${esc(s.note)}</td><td><button class="ghost sm" data-del="${esc(s.id)}">Apagar</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhum simulado registrado. O primeiro completo está previsto para a semana 15.</td></tr>`;
+
+
+/* ======== simulados ======== */
+function renderSims(){const q=qTotals(),fs=fullSims(),av=fs.slice(-3),avg=av.length?Math.round(av.reduce((a,x)=>a+x.ok/x.tot*100,0)/av.length):null,qa=S.quiz.reduce((a,x)=>a+x.tot,0),qe=S.sims.reduce((a,x)=>a+(Number(x.tot)||0),0);
+ $("s-kpis").innerHTML=kpiCard("Questões resolvidas",q.n,"de "+S.cfg.goalQ+" · "+qa+" na plataforma, "+qe+" externas","",pct(q.n,S.cfg.goalQ))+kpiCard("Acerto geral",q.n?pct(q.ok,q.n)+"%":"–",q.n?q.ok+" de "+q.n+" certas":"Sem questões ainda","",q.n?pct(q.ok,q.n):null)+kpiCard("Simulados completos",fs.length,"de "+S.cfg.goalFull+" inéditos","",pct(fs.length,S.cfg.goalFull))+kpiCard("Média dos 3 últimos",avg==null?"–":avg+"%",avg==null?"Conta só completos e inéditos":avg>=80?"Na meta":"Meta: 80%",avg==null?"":avg>=80?"ok":avg>=70?"warn":"bad",avg)+kpiCard("Refeitos",S.sims.filter(x=>x.re).length,"Contam nas questões, não na média","",null);
+ $("g-q").textContent=S.cfg.goalQ;$("g-f").textContent=S.cfg.goalFull;
+ const tb=$("simt").querySelector("tbody"),l=S.sims.slice().sort((a,b)=>a.date<b.date?1:-1);
+ tb.innerHTML=l.length?l.map(s=>`<tr><td>${esc(brY(s.date))}</td><td>${esc(s.src)}${s.name?`<br><span class="xs mut">${esc(s.name)}</span>`:""}</td><td><b>${pct(s.ok,s.tot)}%</b> <span class="xs mut">${esc(s.ok)}/${esc(s.tot)}${s.min?" · "+esc(s.min)+" min":""}</span></td><td>${s.full?"Completo":"Parcial"}${s.re?`<span class="tag">refeito</span>`:""}</td><td class="sm">${esc(s.note)}</td><td><button class="ghost sm" data-del="${esc(s.id)}">Apagar</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhum simulado registrado. O primeiro está previsto para a semana 8.</td></tr>`;
  tb.querySelectorAll("button[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.c){S.sims=S.sims.filter(x=>x.id!==b.dataset.del);save();render(["sims","dash","side","evo"])}else{b.dataset.c="1";b.textContent="Confirmar"}});
- const qt=$("quizt").querySelector("tbody");const ql=S.quiz.slice().reverse();qt.innerHTML=ql.length?ql.map(x=>`<tr><td>${esc(brY(x.date))}</td><td>${x.dom==="all"?"Todos":esc(DOM[x.dom]?.s)}</td><td><b>${pct(x.ok,x.tot)}%</b> <span class="xs mut">${x.ok}/${x.tot}</span></td><td>${Math.floor(x.secs/60)} min</td></tr>`).join(""):`<tr><td colspan="4" class="empty">Nenhuma rodada no app ainda.</td></tr>`}
+ const qt=$("quizt").querySelector("tbody"),ql=S.quiz.slice().reverse();qt.innerHTML=ql.length?ql.map(x=>`<tr><td>${esc(brY(x.date))}</td><td>${x.dom==="all"?"Todos":esc(DOM[x.dom]?.s)}</td><td><b>${pct(x.ok,x.tot)}%</b> <span class="xs mut">${x.ok}/${x.tot}</span></td><td>${Math.floor(x.secs/60)} min</td></tr>`).join(""):`<tr><td colspan="4" class="empty">Nenhuma rodada ainda.</td></tr>`}
 $("s-date").value=today();
 $("simf").onsubmit=e=>{e.preventDefault();const ok=parseInt($("s-ok").value),tot=parseInt($("s-tot").value);if(isNaN(ok)||isNaN(tot)||tot<1||ok<0||ok>tot){$("s-err").textContent="Confira os acertos: precisam estar entre 0 e o total de questões.";return}if(!$("s-date").value){$("s-err").textContent="Escolha a data.";return}$("s-err").textContent="";
- S.sims.push({id:uid(),date:$("s-date").value,src:$("s-src").value,ok,tot,min:$("s-min").value||"",full:$("s-full").checked,name:$("s-name").value.trim(),note:$("s-note").value.trim()});save();["s-ok","s-min","s-name","s-note"].forEach(i=>$(i).value="");render(["sims","dash","side","evo"])};
+ S.sims.push({id:uid(),date:$("s-date").value,src:$("s-src").value,ok,tot,min:$("s-min").value||"",full:$("s-full").checked,re:$("s-re").checked,name:$("s-name").value.trim(),note:$("s-note").value.trim()});save();["s-ok","s-min","s-name","s-note"].forEach(i=>$(i).value="");$("s-re").checked=false;render(["sims","dash","side","evo"])};
 ["s-ok","s-tot"].forEach(i=>$(i).oninput=()=>$("s-err").textContent="");
+
 let ef="pend";
 function renderErrs(){const l=S.errs.filter(e=>ef==="all"||(ef==="done"?e.done:!e.done)).slice().reverse();
  $("elist").innerHTML=l.length?l.map(e=>{const q=e.qid&&QMAP[e.qid];return `<div class="ei${e.done?" done":""}"><input type="checkbox" data-ed="${esc(e.id)}" aria-label="Marcar como revisado"${e.done?" checked":""}><div><div class="xs mut">${esc(brY(e.date))} · ${esc(DOM[e.dom]?.s||"")} · ${esc(e.src)}${e.doneAt?" · revisado em "+esc(br(e.doneAt)):""}</div><div class="eq">${esc(e.txt)}</div>${q?`<div class="ea">Certa: <b>${q.a.map(i=>esc(q.o[i])).join(" + ")}</b>. <span class="mut">${esc(q.e)}</span></div>`:""}<textarea data-ew="${esc(e.id)}" placeholder="Com suas palavras: por que a certa é a certa?">${esc(e.why)}</textarea></div><button class="ghost sm" data-ex="${esc(e.id)}">Apagar</button></div>`}).join(""):`<p class="empty">${ef==="pend"?"Nenhum erro pendente.":"Nada aqui ainda."}</p>`;
@@ -687,35 +655,58 @@ document.querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>{ef=b.dataset.ef
 $("errf").onsubmit=e=>{e.preventDefault();const t=$("e-txt").value.trim();if(!t){$("e-err").textContent="Descreva o que você errou.";return}$("e-err").textContent="";S.errs.push({id:uid(),qid:null,date:today(),dom:+$("e-dom").value,src:$("e-src").value.trim()||"Simulado externo",txt:t,why:$("e-why").value.trim(),done:false,doneAt:null});save();["e-txt","e-why","e-src"].forEach(i=>$(i).value="");render(["errs","dash","side","evo"])};
 $("e-txt").oninput=()=>$("e-err").textContent="";
 
-/* ---------- materiais ---------- */
-function renderMats(){const ci=weekIdx(today());$("grid").querySelector("tbody").innerHTML=W.map((w,i)=>`<tr${i===ci?' class="cur"':""}><td>${i}<br><span class="xs mut" style="font-weight:400">${br(wStart(i))}</span></td><td>${esc(w.t)}</td><td><div class="ml">${matLinks(w.b)}</div></td><td><div class="ml">${matLinks(w.c)}</div></td><td><div class="ml">${matLinks(w.p)}</div></td></tr>`).join("");bindPd($("grid"));
+
+
+/* ======== evolução ======== */
+function renderEvo(){const ci=weekIdx(today()),last=ci<0?-1:Math.min(ci,NW-1),rows=[];
+ for(let i=0;i<=last;i++){const T=wEnd(i)<today()?wEnd(i):today();rows.push({i,T,r:readiness(T),h:minsTo(wEnd(i),wStart(i))/60,cum:minsTo(T)/60,plan:plannedTo(T),q:qTotals(T).n,sims:S.sims.filter(s=>s.date>=wStart(i)&&s.date<=wEnd(i)),open:S.errs.filter(e=>e.date<=T&&!(e.doneAt&&e.doneAt<=T)).length})}
+ if(!rows.length){["ch-idx","ch-cum","ch-q"].forEach(id=>$(id).innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">O histórico começa na largada (${br(wStart(0))}).</text>`);$("evt").querySelector("tbody").innerHTML=`<tr><td colspan="7" class="empty">Ainda não há semanas no histórico.</td></tr>`}
+ else{const L=rows.map(r=>r.i===0?"L":"S"+r.i);
+  lineChart($("ch-idx"),{labels:L,series:[{v:rows.map(r=>r.r.idx)}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35},{from:65,to:80,c:"#ffe600",o:.12}],refs:[65,80]});
+  lineChart($("ch-cum"),{labels:L,series:[{v:rows.map(r=>r.plan),dash:"5 5",w:2,dots:false},{v:rows.map(r=>r.cum)}],yMax:Math.max(4,...rows.map(r=>Math.max(r.plan,r.cum)))*1.1,unit:"h"});
+  const qg=S.cfg.goalQ,qp=rows.map(r=>Math.round(qg*clamp((r.i-7)/3,0,1)));lineChart($("ch-q"),{labels:L,series:[{v:qp,dash:"5 5",w:2,dots:false},{v:rows.map(r=>r.q)}],yMax:Math.max(50,qg,...rows.map(r=>r.q))*1.05});
+  $("evt").querySelector("tbody").innerHTML=rows.slice().reverse().map(r=>`<tr${r.i===ci?' class="cur"':""}><td><b>${r.i===0?"Largada":r.i}</b> <span class="xs mut">${br(wStart(r.i))}</span></td><td>${nf(r.h)}h <span class="xs mut">/ ${nf(weekTargetH(r.i))}h</span></td><td>${nf(r.cum)}h <span class="xs mut">/ ${nf(r.plan)}h</span></td><td>${r.q}</td><td>${r.sims.length?r.sims.map(s=>pct(s.ok,s.tot)+"%"+(s.re?" (refeito)":s.full?"":" (parcial)")).join(", "):"–"}</td><td>${r.open}</td><td><b>${r.r.idx}</b></td></tr>`).join("")}
+ const ms=[],ss=S.sessions.slice().sort((a,b)=>a.date<b.date?-1:1);if(ss.length)ms.push([ss[0].date,"Primeira sessão registrada"]);
+ [[1200,"20 horas de estudo"],[2700,"45 horas de estudo"]].forEach(([lim,txt])=>{let a=0;for(const s of ss){a+=Number(s.min)||0;if(a>=lim){ms.push([s.date,txt]);break}}});
+ const evs=[...S.quiz.map(q=>[q.date,q.tot]),...S.sims.map(s=>[s.date,Number(s.tot)||0])].sort((a,b)=>a[0]<b[0]?-1:1);[[100,"100 questões resolvidas"],[S.cfg.goalQ,S.cfg.goalQ+" questões resolvidas"]].forEach(([lim,txt])=>{let a=0;for(const e of evs){a+=e[1];if(a>=lim){ms.push([e[0],txt]);break}}});
+ const fs=fullSims();if(fs.length)ms.push([fs[0].date,"Primeiro simulado completo"]);const f80=fs.find(x=>x.ok/x.tot>=.8);if(f80)ms.push([f80.date,"Primeiro simulado completo com 80% ou mais"]);
+ let c80=null;rows.forEach(r=>{if(!c80&&r.r.idx>=80)c80=r.T});if(c80)ms.push([c80,"Índice de prontidão passou de 80"]);
+ const ct=W.slice(1,8).flatMap((_,k)=>tasks(k+1)).filter(counted);if(ct.length&&ct.every(x=>S.done[x.id]))ms.push([ct.map(x=>S.done[x.id]).sort().pop(),"Conteúdo concluído"]);
+ if(S.cfg.booked&&S.cfg.bookedAt)ms.push([S.cfg.bookedAt,"Prova agendada"]);ms.sort((a,b)=>a[0]<b[0]?-1:1);
+ const pend=["Primeira sessão registrada","Primeiro simulado completo","Índice de prontidão passou de 80","Prova agendada"].filter(n=>!ms.some(m=>m[1]===n));
+ $("ms").innerHTML=ms.map(m=>`<li><span class="mut">${brY(m[0])}</span><span>${esc(m[1])}</span></li>`).join("")+pend.map(n=>`<li class="no"><span>Pendente</span><span>${esc(n)}</span></li>`).join("")}
+
+/* ======== materiais ======== */
+function renderMats(){const ci=weekIdx(today());$("grid").querySelector("tbody").innerHTML=W.map((w,i)=>`<tr${i===ci?' class="cur"':""}><td>${i===0?"Largada":i}<br><span class="xs mut" style="font-weight:400">${br(wStart(i))}</span></td><td>${esc(w.t)}</td><td><div class="ml">${matLinks(w.b)}</div></td><td><div class="ml">${matLinks(w.c)}</div></td><td><div class="ml">${matLinks(w.p)}</div></td></tr>`).join("");bindPd($("grid"));
  $("m-cat").innerHTML=Object.entries(MGRP).map(([g,gn])=>`<h3 class="mgrp">${gn}</h3><div class="mats">${Object.entries(MAT).filter(([,m])=>m.g===g).map(([id,m])=>`<div class="mat${g==="k"?" key":""}"><span class="k">${esc(m.why)}<span class="lang">${m.l}</span></span><h3><a href="${m.u}" target="_blank" rel="noopener">${esc(m.t)}</a></h3><span class="xs mut">${esc(m.by)}</span><span class="sm">${esc(m.d)}</span><label class="own"><input type="checkbox" data-m="${id}"${S.mats[id]?" checked":""}> ${g==="k"||g==="o"?"Já tenho":"Já usei"}</label></div>`).join("")}</div>`).join("")+`<p class="sm mut" style="margin-top:22px">Notas e avaliações vistas em 16/12/2026. Nos vídeos marcados como Dublado, escolha no player: Configurações, Faixa de áudio, Português.</p>`;
  $("m-cat").querySelectorAll("input[data-m]").forEach(c=>c.onchange=()=>{S.mats[c.dataset.m]=c.checked;save()})}
 document.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-mt]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("m-grade").hidden=b.dataset.mt!=="grade";$("m-cat").hidden=b.dataset.mt!=="cat"});
 
-/* ---------- configurações ---------- */
-function renderCfg(){const c=S.cfg;$("c-start").value=c.start;$("c-exam").value=c.exam||"";$("c-wd").value=c.wdH;$("c-we").value=c.weH;$("c-place").value=c.place;$("c-booked").checked=!!c.booked;
- $("c-dates-info").textContent="Largada em "+brY(wStart(0))+" · semana 18 termina em "+brY(wEnd(NW-1))+" · data sugerida para a prova: "+brY(sugExam(c.start))+".";
- $("c-target").innerHTML="Meta de AWS: <b>"+weekTargetH(1).toLocaleString("pt-BR")+"h por semana</b>, "+planTotalH().toLocaleString("pt-BR")+"h no plano inteiro. Uma Associate costuma pedir de 60 a 90 horas.";
- $("c-days").innerHTML=[1,2,3,4,5,6,0].map(d=>`<label>${DN[d]}<select data-day="${d}"><option value="aws">AWS</option><option value="reserva">Reserva</option><option value="livre">Livre</option></select></label>`).join("");
- $("c-days").querySelectorAll("select").forEach(s=>{s.value=c.days[s.dataset.day];s.onchange=()=>{c.days[s.dataset.day]=s.value;save();render()}});
+/* ======== configurações ======== */
+function renderCfg(){const c=S.cfg;$("c-start").value=c.start;$("c-exam").value=examDate();$("c-hol").checked=!!c.holOff;$("c-gq").value=c.goalQ;$("c-gf").value=c.goalFull;$("c-place").value=c.place;$("c-booked").checked=!!c.booked;
+ $("c-dates-info").textContent="Largada em "+brY(wStart(0))+" · semana da prova começa em "+brY(wStart(NW-1))+" · data sugerida para a prova: "+brY(sugExam())+".";
+ $("c-target").innerHTML="Meta de <b>"+nf(weekCap())+"h por semana</b> e "+nf(planTotalH())+"h no plano inteiro, já descontados os feriados. Uma Associate costuma pedir de 60 a 90 horas.";
+ const opts=[0,.5,1,1.5,2,2.5,3,4];$("c-days").innerHTML=[1,2,3,4,5,6,0].map(d=>`<label>${DN[d]}<select data-day="${d}">${opts.map(o=>`<option value="${o}">${o?nf(o)+"h":"Folga"}</option>`).join("")}</select></label>`).join("");
+ $("c-days").querySelectorAll("select").forEach(s=>{s.value=String(hOf(+s.dataset.day));s.onchange=()=>{c.hrs[s.dataset.day]=parseFloat(s.value);save();render()}});
  $("b-last").textContent=c.lastBackup?new Date(c.lastBackup).toLocaleString("pt-BR"):"nunca"}
-$("c-start").onchange=e=>{const v0=e.target.value;if(!v0)return;const m=monday(v0);S.cfg.start=m;save();render();$("c-shift-msg").textContent=m!==v0?"Ajustei para a segunda-feira, "+brY(m)+".":""};
-$("c-exam").onchange=e=>{S.cfg.exam=e.target.value;save();render(["side","dash","cfg"])};
-$("c-suggest").onclick=()=>{S.cfg.exam=sugExam(S.cfg.start);save();render()};
-const shift=n=>{S.cfg.start=addD(S.cfg.start,7*n);if(S.cfg.exam)S.cfg.exam=addD(S.cfg.exam,7*n);save();render();$("c-shift-msg").textContent="Plano "+(n>0?"adiado":"adiantado")+" em 1 semana. As sessões já registradas continuam nas datas em que aconteceram."};
+$("c-start").onchange=e=>{const v0=e.target.value;if(!v0)return;const m=monday(v0);S.cfg.start=m;save();mCur=null;render();$("c-msg").textContent=m!==v0?"Ajustei para a segunda-feira, "+brY(m)+".":""};
+$("c-exam").onchange=e=>{if(!e.target.value)return;S.cfg.exam=e.target.value;save();render(["side","dash","cfg","cron"])};
+$("c-suggest").onclick=()=>{S.cfg.exam=null;save();render()};
+const shift=n=>{S.cfg.start=addD(S.cfg.start,7*n);if(S.cfg.exam)S.cfg.exam=addD(S.cfg.exam,7*n);save();mCur=null;render();$("c-msg").textContent="Plano "+(n>0?"adiado":"adiantado")+" em 1 semana. As sessões registradas continuam nas datas em que aconteceram."};
 $("c-shift").onclick=()=>shift(1);$("c-unshift").onclick=()=>shift(-1);
-["c-wd","c-we"].forEach(id=>$(id).onchange=e=>{const v=parseFloat(e.target.value);if(isNaN(v)||v<=0){renderCfg();return}S.cfg[id==="c-wd"?"wdH":"weH"]=v;save();render()});
+$("c-hol").onchange=e=>{S.cfg.holOff=e.target.checked;save();render()};
+$("c-gq").onchange=e=>{const v=parseInt(e.target.value);if(v>=50){S.cfg.goalQ=v;save();render()}else renderCfg()};
+$("c-gf").onchange=e=>{const v=parseInt(e.target.value);if(v>=1&&v<=12){S.cfg.goalFull=v;save();render()}else renderCfg()};
 $("c-place").onchange=e=>{S.cfg.place=e.target.value;save()};
 $("c-booked").onchange=e=>{S.cfg.booked=e.target.checked;S.cfg.bookedAt=e.target.checked?today():null;save();render(["dash","side","evo"])};
-const dump=()=>JSON.stringify(Object.assign({},S,{timer:null,exportedAt:new Date().toISOString(),app:"estudos-saa-c03"}),null,1);
+const dump=()=>JSON.stringify(Object.assign({},S,{timer:null,exportedAt:new Date().toISOString(),app:"estudos-aws"}),null,1);
 const msg=(t,bad)=>{$("b-msg").textContent=t;$("b-msg").style.color=bad?"var(--bad)":""};
-$("b-exp").onclick=()=>{try{S.cfg.lastBackup=Date.now();save();const b=new Blob([dump()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="backup-saa-c03-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg("Backup baixado. Guarde o arquivo num lugar seguro, fora do repositório.");renderCfg()}catch(e){msg("O download não funcionou aqui. Use Copiar backup.",true)}};
+$("b-exp").onclick=()=>{try{S.cfg.lastBackup=Date.now();save();const b=new Blob([dump()],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="backup-saa-c03-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg("Backup baixado. Guarde fora do repositório.");renderCfg()}catch(e){msg("O download não funcionou aqui. Use Copiar backup.",true)}};
 $("b-copy").onclick=async()=>{try{await navigator.clipboard.writeText(dump());S.cfg.lastBackup=Date.now();save();renderCfg();msg("Backup copiado. Cole num arquivo de texto e salve.")}catch(e){$("b-txt").value=dump();$("b-txt").closest("details").open=true;msg("Não consegui copiar sozinho: o backup está na caixa abaixo.",true)}};
-function importTxt(t){try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;let n;if(d.v===2&&d.cfg)n=normalize(d);else if(d.profile&&Array.isArray(d.sims))n=fromV1(d);else throw 0;delete n.exportedAt;delete n.app;n.timer=null;S=n;save();render();applyTheme();msg("Backup importado. Tudo foi atualizado.")}catch(e){msg("Esse arquivo não parece um backup desta plataforma. Nada foi alterado.",true)}}
+function importTxt(t){try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;let n;if(d.cfg)n=normalize(d);else if(d.profile&&Array.isArray(d.sims))n=fromV1(d);else throw 0;delete n.exportedAt;delete n.app;n.timer=null;S=n;save();mCur=null;render();applyTheme();msg("Backup importado. Tudo foi atualizado.")}catch(e){msg("Esse arquivo não parece um backup desta plataforma. Nada foi alterado.",true)}}
 $("b-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(importTxt);e.target.value=""};
 $("b-paste").onclick=()=>importTxt($("b-txt").value);
-$("b-reset").onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c="1";b.textContent="Tem certeza? Clique de novo para apagar tudo";return}const th=S.cfg.theme;S=blank();S.cfg.theme=th;save();render();b.dataset.c="";b.textContent="Apagar todos os dados deste navegador";msg("Dados apagados. A plataforma recomeçou do zero.")};
+$("b-reset").onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c="1";b.textContent="Tem certeza? Clique de novo para apagar tudo";return}const th=S.cfg.theme;S=blank();S.cfg.theme=th;save();mCur=null;render();b.dataset.c="";b.textContent="Apagar todos os dados deste navegador";msg("Dados apagados. A plataforma recomeçou do zero.")};
 
 /* ---------- tema ---------- */
 const TH={auto:{n:"Tema automático",i:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg>'},light:{n:"Tema claro",i:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'},dark:{n:"Tema escuro",i:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>'}};
@@ -728,13 +719,13 @@ $("thm").onclick=()=>{const o=["auto","light","dark"];setTheme(o[(o.indexOf(S.cf
 document.querySelectorAll("#c-theme [data-th]").forEach(b=>b.onclick=()=>setTheme(b.dataset.th));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if((S.cfg.theme||"auto")==="auto")applyTheme()});
 
-/* ---------- rotas ---------- */
-function render(parts){const all=!parts,p=new Set(parts||[]);const on=x=>all||p.has(x);if(on("side"))renderSide();if(on("dash"))renderDash();if(on("evo"))renderEvo();if(on("cron"))renderCron();else if(p.has("cronpill"))renderPills();if(on("horas"))renderHoras();if(all)renderQuizCfg();if(on("sims"))renderSims();if(on("errs"))renderErrs();if(all)renderMats();if(on("cfg")||all)renderCfg();save()}
-const VIEWS=["dashboard","evolucao","cronograma","horas","praticar","simulados","erros","materiais","config"];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"dashboard";document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- if(v==="dashboard"){weekBars();simChart()}if(v==="evolucao")renderEvo();window.scrollTo(0,0)}
+
+
+/* ======== rotas ======== */
+function render(parts){const all=!parts,p=new Set(parts||[]),on=x=>all||p.has(x);if(on("side"))renderSide();if(on("dash"))renderDash();if(on("evo"))renderEvo();if(on("cron"))renderCron();else{if(p.has("pills"))renderPills();if(p.has("mes"))renderMes()}if(on("horas"))renderHoras();if(all)renderQuizCfg();if(on("sims"))renderSims();if(on("errs"))renderErrs();if(all)renderMats();if(on("cfg"))renderCfg();save()}
+const VIEWS=["dashboard","cronograma","horas","praticar","simulados","erros","evolucao","materiais","config"];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"dashboard";document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(v==="dashboard"){weekBars();simChart()}if(v==="evolucao")renderEvo();window.scrollTo(0,0)}
 addEventListener("hashchange",route);
-$("d-log-btn").onclick=()=>{const el=$("d-logwrap");if(el){el.scrollIntoView({block:"center"});const m=$("d-m");if(m)m.focus()}};
 const ro=new ResizeObserver(()=>{const v=location.hash.slice(1)||"dashboard";if(v==="dashboard"){weekBars();simChart()}if(v==="evolucao")renderEvo()});ro.observe(document.querySelector("main"));
 addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{S=normalize(JSON.parse(e.newValue));render();applyTheme()}catch(_){}}});
 render();applyTheme();route();

@@ -6,44 +6,54 @@ Plataforma pessoal de estudos para a certificação **AWS Certified Solutions Ar
 
 ## O que ela tem
 
-- **Dashboard:** índice de prontidão (diz se já dá para marcar a prova), horas da semana, sequência de estudo, mapa de dias estudados, domínios da prova e simulados.
-- **Evolução:** histórico semana a semana do índice, das horas acumuladas comparadas ao plano e do acerto por domínio, mais os marcos alcançados.
-- **Cronograma:** semana de largada e mais 18 semanas, com tópicos, sessões para marcar, feriados e materiais de cada semana.
-- **Horas de estudo:** registro de sessões com cronômetro, editável direto na tabela.
-- **Praticar:** 41 questões originais por domínio, com explicações e modo cronometrado.
-- **Simulados** e **caderno de erros.**
-- **Materiais:** só conteúdo em português ou com dublagem automática, organizado por semana.
-- **Configurações:** data de início, data da prova, horas por dia, rotina da semana, tema (automático, claro ou escuro) e backup.
-
-## Como usar
-
-- **Pelo link:** `https://SEU-USUARIO.github.io/NOME-DO-REPO/`
-- **Sem internet:** baixe o `index.html` e abra no navegador.
+- **Dashboard:**
+  - faixa com o índice de prontidão, que diz se já dá para marcar a prova;
+  - registro de estudo com cronômetro;
+  - sessão do dia;
+  - cards de totais: dias até a prova, horas, questões, simulados e sequência;
+  - horas por semana, domínios, dias de estudo e simulados.
+- **Cronograma:**
+  - visão por semanas e por mês;
+  - semana de largada, 7 semanas de conteúdo (dois temas por semana), 3 de prática e a semana da prova;
+  - lab da semana, com o lembrete do que apagar no fim.
+- **Horas de estudo:** sessões editáveis direto na tabela.
+- **Praticar:** 41 questões originais por domínio, com explicações.
+- **Simulados:**
+  - registro dos simulados externos;
+  - meta de questões e de simulados completos;
+  - simulados refeitos contam como questões, mas ficam fora da média.
+- **Caderno de erros**, **Evolução** e **Materiais:** só conteúdo em português ou com dublagem automática.
+- **Configurações:**
+  - data de início e data da prova;
+  - horas de cada dia da semana (zero é folga);
+  - folga nos feriados;
+  - metas, tema e backup.
 
 ## Seus dados
 
-- **Os dados ficam só no navegador** da máquina em que você usa (no `localStorage`). Nada é enviado para o GitHub nem para nenhum servidor.
-- **Em outra máquina, a plataforma começa do zero.** Para levar o progresso, vá em *Configurações → Exportar backup* e, na outra máquina, em *Importar backup*.
+- **Os dados ficam só no navegador** da máquina em que você usa (no `localStorage`). Nada vai para o GitHub nem para nenhum servidor.
+- **Em outra máquina, a plataforma começa do zero.** Para levar o progresso, use *Configurações → Exportar backup* e, na outra máquina, *Importar backup*.
 - **Limpar os dados do navegador apaga o progresso daquela máquina.** Exporte o backup de vez em quando.
-- O link do Pages e o arquivo aberto do disco guardam dados separados, mesmo na mesma máquina.
 - **Não faça commit dos backups.** O `.gitignore` já ignora os arquivos `backup-*.json`.
 
 ## Como atualizar
 
-Edite o `index.html` e faça commit. O GitHub Pages publica a nova versão em cerca de um minuto, e os dados salvos no navegador continuam lá.
+Edite o `index.html` e faça commit. O GitHub Pages publica a nova versão em cerca de um minuto, e os dados salvos continuam no navegador.
 
-Onde mexer no código, dentro do `<script>`:
+Todo o conteúdo da certificação fica num bloco no início do `<script>`:
 
 | O que | Constante |
 |---|---|
-| Semanas, tópicos e materiais de cada semana | `W` |
+| Domínios e pesos da prova | `DOM` |
 | Catálogo de materiais | `MAT` |
-| Banco de questões | `Q` |
+| Semanas, temas, roteiro das sessões, labs e materiais de cada semana | `W` |
 | Feriados | `HOL` |
-| Pesos do índice de prontidão | função `readiness` |
+| Banco de questões | `Q` |
+
+Para outra certificação no futuro, o caminho é criar um bloco desses para ela.
 
 ## Publicar no GitHub Pages
 
 1. Em *Settings → Pages*, escolha *Deploy from a branch*.
 2. Selecione a branch `main`, pasta `/ (root)`, e salve.
-3. O link aparece na mesma página em cerca de um minuto.
+3. O link aparece em cerca de um minuto: `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
