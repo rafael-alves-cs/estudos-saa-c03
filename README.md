@@ -9,7 +9,7 @@ Plataforma pessoal de estudos para a certificação **AWS Certified Solutions Ar
 - **Dashboard:** índice de prontidão (diz se já dá para marcar a prova), horas da semana, sequência de estudo, mapa de dias estudados, domínios da prova e simulados.
 - **Evolução:** histórico semana a semana do índice, das horas acumuladas comparadas ao plano e do acerto por domínio, mais os marcos alcançados.
 - **Cronograma:** semana de largada e mais 18 semanas, com tópicos, sessões para marcar, feriados e materiais de cada semana.
-- **Horas de estudo:** registro de sessões (AWS e outros estudos) com cronômetro, editável direto na tabela.
+- **Horas de estudo:** registro de sessões com cronômetro, editável direto na tabela.
 - **Praticar:** 41 questões originais por domínio, com explicações e modo cronometrado.
 - **Simulados** e **caderno de erros.**
 - **Materiais:** só conteúdo em português ou com dublagem automática, organizado por semana.
