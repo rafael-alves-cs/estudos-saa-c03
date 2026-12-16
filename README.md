@@ -13,7 +13,7 @@ Plataforma pessoal de estudos para a certificação **AWS Certified Solutions Ar
 - **Praticar:** 41 questões originais por domínio, com explicações e modo cronometrado.
 - **Simulados** e **caderno de erros.**
 - **Materiais:** só conteúdo em português ou com dublagem automática, organizado por semana.
-- **Configurações:** data de início, data da prova, horas por dia, rotina da semana e backup.
+- **Configurações:** data de início, data da prova, horas por dia, rotina da semana, tema (automático, claro ou escuro) e backup.
 
 ## Como usar
 

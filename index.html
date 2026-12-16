@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--y:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--o:light-dark(#a3a39c,#6b6b66)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--y:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--o:light-dark(#a3a39c,#6b6b66);--h1:light-dark(#d4d4cf,#3f3f3b);--h2:light-dark(#9a9a94,#77776f);--h3:light-dark(#55554f,#b8b8b0);--h4:light-dark(#111110,#ededea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -29,6 +29,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;ma
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{const t=(JSON.parse(localStorage.getItem("saa-c03-plataforma-v2")||"{}").cfg||{}).theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -47,6 +48,9 @@ aside nav a[aria-current=page] svg{stroke:#111110}
 .sfoot b{color:#fff;font-size:28px;display:block;line-height:1}
 .mini{height:6px;background:#2e2e2b;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--y)}
 #status{display:block;margin-top:10px}
+.thm{display:flex;align-items:center;gap:8px;margin:0 10px 18px;min-height:40px;padding:6px 12px;border:1px solid #3a3a37;border-radius:6px;background:transparent;color:#d6d6d1;font-weight:500;font-size:14px;width:calc(100% - 20px)}
+.thm:hover{background:#242422;color:#fff}.thm svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:900px){.thm{order:3;margin:0;width:auto;flex:none;padding:6px 10px}.thm span{display:none}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}}
 @media(max-width:560px){aside nav a svg{display:none}.brand b{font-size:18px}}
 main{padding:clamp(16px,3vw,36px);max-width:1320px;width:100%}
@@ -72,6 +76,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <div class="app">
 <aside>
  <div class="brand"><b>SAA-C03</b><span>Plataforma de estudos</span></div>
+ <button type="button" class="thm" id="thm" aria-label="Tema"></button>
  <nav id="nav">
   <a href="#dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></a>
   <a href="#evolucao"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg><span>Evolução</span></a>
@@ -119,9 +124,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .timer b{font-size:28px;font-variant-numeric:tabular-nums;min-width:4.5em}
 .hm{display:grid;gap:3px;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
 .hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--pl);min-width:8px}
-.hm i.l1{background:#d4d4cf}.hm i.l2{background:#9a9a94}.hm i.l3{background:#55554f}.hm i.l4{background:#111110}
-:root[data-theme=dark] .hm i.l1{background:#3f3f3b}:root[data-theme=dark] .hm i.l2{background:#77776f}:root[data-theme=dark] .hm i.l3{background:#b8b8b0}:root[data-theme=dark] .hm i.l4{background:#ededea}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hm i.l1{background:#3f3f3b}:root:not([data-theme=light]) .hm i.l2{background:#77776f}:root:not([data-theme=light]) .hm i.l3{background:#b8b8b0}:root:not([data-theme=light]) .hm i.l4{background:#ededea}}
+.hm i.l1{background:var(--h1)}.hm i.l2{background:var(--h2)}.hm i.l3{background:var(--h3)}.hm i.l4{background:var(--h4)}
 .hm i.t{outline:2px solid var(--y);outline-offset:1px}
 .hm i.x{background:transparent}
 .hm em{font-style:normal;font-size:11px;color:var(--mut);text-align:center;line-height:1}
@@ -148,7 +151,7 @@ svg.ch text{fill:currentColor;font-size:12px}
   <div class="card c3 kpi"><span>Plano concluído</span><b id="k-plan">0%</b><span class="tg" id="k-plan-t"></span></div>
   <div class="card c8"><h3>Horas por semana</h3><p class="sub">AWS e outros estudos registrados em cada semana. A marca amarela é a meta semanal de AWS.</p><svg class="ch" id="ch-week" height="240" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>AWS</span><span><s style="background:var(--o)"></s>Outros estudos</span><span><s style="background:var(--y)"></s>Meta de AWS</span></div></div>
   <div class="card c4"><h3>Domínios da prova</h3><p class="sub">Acerto no banco de questões do app. A marca amarela é 80%.</p><div id="dom-bars"></div></div>
-  <div class="card c7"><h3>Dias de estudo</h3><p class="sub">Cada quadrado é um dia do plano. Quanto mais escuro, mais tempo de estudo (AWS e outros).</p><div class="scroll"><div class="hm" id="hm"></div></div><div class="leg"><span>Menos</span><span><s style="background:var(--pl)"></s></span><span><s style="background:#d4d4cf"></s></span><span><s style="background:#9a9a94"></s></span><span><s style="background:#55554f"></s></span><span><s style="background:#111110"></s></span><span>Mais</span><span><s style="background:transparent;outline:2px solid var(--y)"></s>Hoje</span></div></div>
+  <div class="card c7"><h3>Dias de estudo</h3><p class="sub">Cada quadrado é um dia do plano. Quanto mais escuro, mais tempo de estudo (AWS e outros).</p><div class="scroll"><div class="hm" id="hm"></div></div><div class="leg"><span>Menos</span><span><s style="background:var(--pl)"></s></span><span><s style="background:var(--h1)"></s></span><span><s style="background:var(--h2)"></s></span><span><s style="background:var(--h3)"></s></span><span><s style="background:var(--h4)"></s></span><span>Mais</span><span><s style="background:transparent;outline:2px solid var(--y)"></s>Hoje</span></div></div>
   <div class="card c5"><h3>Simulados</h3><p class="sub">Nota de cada simulado registrado. A faixa amarela vai de 80% a 100%.</p><svg class="ch" id="ch-sim" height="200" role="img" aria-label="Notas dos simulados"></svg></div>
  </div>
 </section>
@@ -354,6 +357,7 @@ details.w summary::-webkit-details-marker{display:none}
   <div class="card c12"><h3>Rotina da semana</h3><p class="sub">Escolha o que cada dia recebe. As sessões do cronograma seguem os dias de AWS, na ordem da semana.</p>
    <div class="days" id="c-days"></div>
   </div>
+  <div class="card c12"><h3>Aparência</h3><p class="sub">Automático segue o tema do seu sistema operacional.</p><div class="chips" role="group" aria-label="Tema" id="c-theme"><button type="button" data-th="auto">Automático</button><button type="button" data-th="light">Claro</button><button type="button" data-th="dark">Escuro</button></div></div>
   <div class="card c6"><h3>Sua prova</h3>
    <div class="set" style="margin-top:10px">
     <label>Local<select id="c-place"><option>A definir</option><option>SoftSell (Curitiba)</option><option>KNN Idiomas (Curitiba)</option><option>On-line</option></select></label>
@@ -497,7 +501,7 @@ const monday=s=>{const d=pd(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k)
 const sugExam=start=>addD(start,17*7+3);
 
 const KEY="saa-c03-plataforma-v2",OLD="saa-c03-preparacao-v1";
-const blank=()=>({v:2,cfg:{start:"2027-01-04",exam:"2027-05-06",wdH:1,weH:2,days:{0:"outro",1:"aws",2:"aws",3:"outro",4:"outro",5:"reserva",6:"aws"},place:"A definir",booked:false,bookedAt:null,lastBackup:null},weeks:{},sessions:[],sims:[],quiz:[],errs:[],mats:{},qs:{},timer:null});
+const blank=()=>({v:2,cfg:{start:"2027-01-04",exam:"2027-05-06",wdH:1,weH:2,days:{0:"outro",1:"aws",2:"aws",3:"outro",4:"outro",5:"reserva",6:"aws"},place:"A definir",booked:false,bookedAt:null,lastBackup:null,theme:"auto"},weeks:{},sessions:[],sims:[],quiz:[],errs:[],mats:{},qs:{},timer:null});
 function normalize(d){const b=blank();const o=Object.assign(b,d||{});o.cfg=Object.assign(blank().cfg,(d&&d.cfg)||{});o.cfg.days=Object.assign(blank().cfg.days,(d&&d.cfg&&d.cfg.days)||{});["sessions","sims","quiz","errs"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});return o}
 function fromV1(d){const o=blank();o.sims=d.sims||[];o.quiz=d.quiz||[];o.errs=(d.errs||[]).map(e=>Object.assign({},e,{doneAt:e.done?(e.doneAt||e.date):null}));o.mats=(d.profile&&d.profile.mats)||{};o.qs=(d.profile&&d.profile.qs)||{};if(d.profile){o.cfg.place=d.profile.place||o.cfg.place;o.cfg.booked=!!d.profile.booked}
  Object.entries(d.weeks||{}).forEach(([k,v])=>{o.weeks[k]={d:(v.d||[]).map(x=>x?today():false),n:v.n||""};if(Number(v.h)>0)o.sessions.push({id:uid(),date:today(),min:Math.round(Number(v.h)*60),kind:"aws",note:"Importado da versão anterior ("+k+")"})});return o}
@@ -581,7 +585,7 @@ function taskRow(i,j,pre){const t=tasks(i)[j];const st=wkS(W[i].k);const id=pre+
 function bindTasks(root){root.querySelectorAll("input[data-wi]").forEach(c=>c.onchange=()=>{const i=+c.dataset.wi,j=+c.dataset.j;const st=wkS(W[i].k);st.d[j]=c.checked?today():false;save();render(["dash","side","evo","cronpill"]);document.querySelectorAll(`input[data-wi="${i}"][data-j="${j}"]`).forEach(o=>o.checked=c.checked)})}
 
 function renderDash(){const t=today(),ci=weekIdx(t),dow=new Date().getDay();
- const r=readiness(),v=verdict(r);$("g-val").textContent=r.idx;$("g-arc").setAttribute("stroke-dasharray",(r.idx/100*327).toFixed(1)+" 327");
+ const r=readiness(),v=verdict(r);$("g-val").textContent=r.idx;$("g-arc").setAttribute("stroke-dasharray",(r.idx/100*327).toFixed(1)+" 327");$("g-arc").style.opacity=r.idx>0?1:0;
  const bd=$("r-badge");bd.className="badge "+v.c;bd.textContent=v.b;$("r-verdict").textContent=v.t;
  const drag=r.parts.map(p=>[p[0],(100-p[1])*p[2]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>1).slice(0,2).map(x=>x[0].toLowerCase());
  $("r-why").textContent=(r.capped?"O índice fica limitado a 79 até você fazer 2 simulados completos. ":"")+(drag.length?"O que mais pesa agora: "+drag.join(" e ")+".":"Tudo em dia.");
@@ -708,10 +712,21 @@ const dump=()=>JSON.stringify(Object.assign({},S,{timer:null,exportedAt:new Date
 const msg=(t,bad)=>{$("b-msg").textContent=t;$("b-msg").style.color=bad?"var(--bad)":""};
 $("b-exp").onclick=()=>{try{S.cfg.lastBackup=Date.now();save();const b=new Blob([dump()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="backup-saa-c03-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg("Backup baixado. Guarde o arquivo num lugar seguro, fora do repositório.");renderCfg()}catch(e){msg("O download não funcionou aqui. Use Copiar backup.",true)}};
 $("b-copy").onclick=async()=>{try{await navigator.clipboard.writeText(dump());S.cfg.lastBackup=Date.now();save();renderCfg();msg("Backup copiado. Cole num arquivo de texto e salve.")}catch(e){$("b-txt").value=dump();$("b-txt").closest("details").open=true;msg("Não consegui copiar sozinho: o backup está na caixa abaixo.",true)}};
-function importTxt(t){try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;let n;if(d.v===2&&d.cfg)n=normalize(d);else if(d.profile&&Array.isArray(d.sims))n=fromV1(d);else throw 0;delete n.exportedAt;delete n.app;n.timer=null;S=n;save();render();msg("Backup importado. Tudo foi atualizado.")}catch(e){msg("Esse arquivo não parece um backup desta plataforma. Nada foi alterado.",true)}}
+function importTxt(t){try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;let n;if(d.v===2&&d.cfg)n=normalize(d);else if(d.profile&&Array.isArray(d.sims))n=fromV1(d);else throw 0;delete n.exportedAt;delete n.app;n.timer=null;S=n;save();render();applyTheme();msg("Backup importado. Tudo foi atualizado.")}catch(e){msg("Esse arquivo não parece um backup desta plataforma. Nada foi alterado.",true)}}
 $("b-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(importTxt);e.target.value=""};
 $("b-paste").onclick=()=>importTxt($("b-txt").value);
-$("b-reset").onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c="1";b.textContent="Tem certeza? Clique de novo para apagar tudo";return}S=blank();save();render();b.dataset.c="";b.textContent="Apagar todos os dados deste navegador";msg("Dados apagados. A plataforma recomeçou do zero.")};
+$("b-reset").onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c="1";b.textContent="Tem certeza? Clique de novo para apagar tudo";return}const th=S.cfg.theme;S=blank();S.cfg.theme=th;save();render();b.dataset.c="";b.textContent="Apagar todos os dados deste navegador";msg("Dados apagados. A plataforma recomeçou do zero.")};
+
+/* ---------- tema ---------- */
+const TH={auto:{n:"Tema automático",i:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg>'},light:{n:"Tema claro",i:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'},dark:{n:"Tema escuro",i:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>'}};
+function applyTheme(){const t=S.cfg.theme||"auto";if(t==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+ const b=$("thm");b.innerHTML=TH[t].i+"<span>"+TH[t].n+"</span>";b.title=TH[t].n+" (clique para trocar)";b.setAttribute("aria-label",TH[t].n+". Clique para trocar.");
+ document.querySelectorAll("#c-theme [data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===t));
+ const v=location.hash.slice(1)||"dashboard";if(v==="dashboard"){weekBars();simChart()}if(v==="evolucao")renderEvo()}
+const setTheme=t=>{S.cfg.theme=t;save();applyTheme()};
+$("thm").onclick=()=>{const o=["auto","light","dark"];setTheme(o[(o.indexOf(S.cfg.theme||"auto")+1)%3])};
+document.querySelectorAll("#c-theme [data-th]").forEach(b=>b.onclick=()=>setTheme(b.dataset.th));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if((S.cfg.theme||"auto")==="auto")applyTheme()});
 
 /* ---------- rotas ---------- */
 function render(parts){const all=!parts,p=new Set(parts||[]);const on=x=>all||p.has(x);if(on("side"))renderSide();if(on("dash"))renderDash();if(on("evo"))renderEvo();if(on("cron"))renderCron();else if(p.has("cronpill"))renderPills();if(on("horas"))renderHoras();if(all)renderQuizCfg();if(on("sims"))renderSims();if(on("errs"))renderErrs();if(all)renderMats();if(on("cfg")||all)renderCfg();save()}
@@ -721,8 +736,8 @@ function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"das
 addEventListener("hashchange",route);
 $("d-log-btn").onclick=()=>{const el=$("d-logwrap");if(el){el.scrollIntoView({block:"center"});const m=$("d-m");if(m)m.focus()}};
 const ro=new ResizeObserver(()=>{const v=location.hash.slice(1)||"dashboard";if(v==="dashboard"){weekBars();simChart()}if(v==="evolucao")renderEvo()});ro.observe(document.querySelector("main"));
-addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{S=normalize(JSON.parse(e.newValue));render()}catch(_){}}});
-render();route();
+addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{S=normalize(JSON.parse(e.newValue));render();applyTheme()}catch(_){}}});
+render();applyTheme();route();
 }
 </script>
 </body>
