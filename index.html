@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudos SAA-C03</title>
+<meta name="claude:search" content="Plataforma pessoal de estudos para a certificação AWS Solutions Architect Associate (SAA-C03), com menu lateral, dashboard de estatísticas, índice de prontidão para marcar a prova, histórico de evolução, cronograma editável, registro de horas com cronômetro, banco de questões, simulados, caderno de erros e materiais em português. Funciona offline num único arquivo HTML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--y:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--o:light-dark(#a3a39c,#6b6b66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:600}
+a{color:inherit;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:var(--card);border-radius:6px;cursor:pointer;font-weight:600}
+button:hover{background:var(--pl2)}button.pri{background:var(--ink);color:var(--card)}button.pri:hover{opacity:.88}
+button.ghost{border-color:var(--line);font-weight:500}button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button.danger{border-color:var(--bad);color:var(--bad)}
+:focus-visible{outline:3px solid #1d63ff;outline-offset:2px}
+input[type=text],input[type=number],input[type=date],select,textarea{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);width:100%}
+textarea{min-height:70px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;margin:0}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%;background:linear-gradient(to right,var(--side) 248px,transparent 248px)}
+aside{background:var(--side);color:#ededea;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px}
+.brand{padding:0 10px 18px}.brand b{display:block;font-size:22px;letter-spacing:-.01em}.brand span{font-size:13px;color:#a1a19b}
+aside nav{display:flex;flex-direction:column;gap:2px}
+aside nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;text-decoration:none;color:#d6d6d1;font-weight:500;font-size:15px;min-height:44px}
+aside nav a svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+aside nav a:hover{background:#242422;color:#fff}
+aside nav a[aria-current=page]{background:#fff;color:#111110}
+aside nav a[aria-current=page] svg{stroke:#111110}
+.sfoot{margin-top:auto;border-top:1px solid #2e2e2b;padding:16px 10px 0;font-size:13px;color:#a1a19b}
+.sfoot b{color:#fff;font-size:28px;display:block;line-height:1}
+.mini{height:6px;background:#2e2e2b;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--y)}
+#status{display:block;margin-top:10px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}}
+@media(max-width:560px){aside nav a svg{display:none}.brand b{font-size:18px}}
+main{padding:clamp(16px,3vw,36px);max-width:1320px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.top h1{font-size:clamp(28px,3.4vw,40px)}
+.top p{margin:6px 0 0;color:var(--mut)}
+section[data-v]{display:none}section[data-v].on{display:block}
+.card{background:var(--card);border-radius:10px;padding:20px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card .sub{font-size:14px;color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:16px}
+.g12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}.c6{grid-column:span 12}}
+@media(max-width:560px){.c3{grid-column:span 12}}
+.kpi b{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1;font-weight:600;margin:6px 0 4px}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi .tg{font-size:13px;font-weight:600}
+.tg.ok{color:var(--ok)}.tg.warn{color:var(--warn)}.tg.bad{color:var(--bad)}
+.empty{color:var(--mut);padding:14px 0}
+</style>
+
+<div class="app">
+<aside>
+ <div class="brand"><b>SAA-C03</b><span>Plataforma de estudos</span></div>
+ <nav id="nav">
+  <a href="#dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></a>
+  <a href="#evolucao"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg><span>Evolução</span></a>
+  <a href="#cronograma"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Cronograma</span></a>
+  <a href="#horas"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Horas de estudo</span></a>
+  <a href="#praticar"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg><span>Praticar</span></a>
+  <a href="#simulados"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Simulados</span></a>
+  <a href="#erros"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Caderno de erros</span></a>
+  <a href="#materiais"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h13"/></svg><span>Materiais</span></a>
+  <a href="#config"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Configurações</span></a>
+ </nav>
+ <div class="sfoot">
+  Índice de prontidão<b id="sf-idx">–</b><div class="mini"><i id="sf-bar" style="width:0"></i></div>
+  <span id="sf-exam">Prova: –</span>
+  <span id="status">Salvo neste navegador</span>
+ </div>
+</aside>
+
+<main>
+<style>
+.ready{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.gauge{position:relative;width:170px;height:170px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge .v b{font-size:46px;line-height:1}.gauge .v span{font-size:13px;color:var(--mut)}
+.verdict{font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.15;margin-bottom:6px}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.badge.ok{background:#d9f2e0;color:#14532d}.badge.warn{background:#fff3b0;color:#5c4400}.badge.bad{background:#fde0dd;color:#7a1d16}
+.comp{display:grid;gap:8px;margin-top:12px}
+.comp div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.comp .t{height:8px;background:var(--pl);border-radius:4px;overflow:hidden}.comp .t i{display:block;height:100%;background:var(--ink)}
+@media(max-width:640px){.ready{grid-template-columns:minmax(0,1fr)}.gauge{margin:0 auto}}
+.today h3{font-size:20px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}.task label{flex:1;cursor:pointer}
+.task .when{font-size:13px;color:var(--mut)}
+.note{font-size:15px;border-left:3px solid var(--y);padding-left:10px;margin:10px 0}
+.log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.log label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.log .w2,.log .w4{grid-column:1/-1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:36px;padding:4px 12px;font-size:14px;border-color:var(--line);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;padding:12px;background:var(--pl2);border-radius:8px}
+.timer b{font-size:28px;font-variant-numeric:tabular-nums;min-width:4.5em}
+.hm{display:grid;gap:3px;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
+.hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--pl);min-width:8px}
+.hm i.l1{background:#d4d4cf}.hm i.l2{background:#9a9a94}.hm i.l3{background:#55554f}.hm i.l4{background:#111110}
+:root[data-theme=dark] .hm i.l1{background:#3f3f3b}:root[data-theme=dark] .hm i.l2{background:#77776f}:root[data-theme=dark] .hm i.l3{background:#b8b8b0}:root[data-theme=dark] .hm i.l4{background:#ededea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hm i.l1{background:#3f3f3b}:root:not([data-theme=light]) .hm i.l2{background:#77776f}:root:not([data-theme=light]) .hm i.l3{background:#b8b8b0}:root:not([data-theme=light]) .hm i.l4{background:#ededea}}
+.hm i.t{outline:2px solid var(--y);outline-offset:1px}
+.hm i.x{background:transparent}
+.hm em{font-style:normal;font-size:11px;color:var(--mut);text-align:center;line-height:1}
+.hm .dl{font-size:11px;color:var(--mut);display:flex;align-items:center}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px;align-items:center}
+.leg s{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;text-decoration:none}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.bar .t{height:12px;background:var(--pl);position:relative;border-radius:6px;overflow:hidden}.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px}
+.bar .t s{position:absolute;top:0;bottom:0;width:2px;background:var(--y);left:80%}
+svg.ch{width:100%;display:block;overflow:visible}
+svg.ch text{fill:currentColor;font-size:12px}
+</style>
+<section data-v="dashboard">
+ <div class="top"><div><h1 id="d-title">Dashboard</h1><p id="d-sub"></p></div><button class="pri" id="d-log-btn">Registrar estudo</button></div>
+ <div class="grid g12">
+  <div class="card c8"><div class="ready">
+   <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" style="stroke:var(--pl)" stroke-width="12" fill="none"/><circle id="g-arc" cx="60" cy="60" r="52" style="stroke:var(--ink)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="0 327"/><circle cx="60" cy="60" r="52" style="stroke:var(--y)" stroke-width="12" fill="none" stroke-dasharray="2 325" stroke-dashoffset="-261"/></svg><div class="v"><b id="g-val">–</b><span>de 100</span></div></div>
+   <div><span class="badge" id="r-badge">–</span><div class="verdict" id="r-verdict"></div><div class="mut sm" id="r-why"></div><div class="comp" id="r-comp"></div></div>
+  </div></div>
+  <div class="card c4 today" id="today"></div>
+  <div class="card c3 kpi"><span>Dias até a prova</span><b id="k-days">–</b><span class="tg" id="k-days-t"></span></div>
+  <div class="card c3 kpi"><span>Horas de AWS</span><b id="k-hours">0</b><span class="tg" id="k-hours-t"></span></div>
+  <div class="card c3 kpi"><span>Sequência de estudo</span><b id="k-streak">0</b><span class="tg" id="k-streak-t"></span></div>
+  <div class="card c3 kpi"><span>Plano concluído</span><b id="k-plan">0%</b><span class="tg" id="k-plan-t"></span></div>
+  <div class="card c8"><h3>Horas por semana</h3><p class="sub">AWS e outros estudos registrados em cada semana. A marca amarela é a meta semanal de AWS.</p><svg class="ch" id="ch-week" height="240" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>AWS</span><span><s style="background:var(--o)"></s>Outros estudos</span><span><s style="background:var(--y)"></s>Meta de AWS</span></div></div>
+  <div class="card c4"><h3>Domínios da prova</h3><p class="sub">Acerto no banco de questões do app. A marca amarela é 80%.</p><div id="dom-bars"></div></div>
+  <div class="card c7"><h3>Dias de estudo</h3><p class="sub">Cada quadrado é um dia do plano. Quanto mais escuro, mais tempo de estudo (AWS e outros).</p><div class="scroll"><div class="hm" id="hm"></div></div><div class="leg"><span>Menos</span><span><s style="background:var(--pl)"></s></span><span><s style="background:#d4d4cf"></s></span><span><s style="background:#9a9a94"></s></span><span><s style="background:#55554f"></s></span><span><s style="background:#111110"></s></span><span>Mais</span><span><s style="background:transparent;outline:2px solid var(--y)"></s>Hoje</span></div></div>
+  <div class="card c5"><h3>Simulados</h3><p class="sub">Nota de cada simulado registrado. A faixa amarela vai de 80% a 100%.</p><svg class="ch" id="ch-sim" height="200" role="img" aria-label="Notas dos simulados"></svg></div>
+ </div>
+</section>
+
+<style>
+.wt{width:100%;border-collapse:collapse;font-size:15px}
+.wt th,.wt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wt th{font-size:13px;color:var(--mut);font-weight:600}
+.wt tr.cur td{background:var(--pl2)}
+.ms{list-style:none;padding:0;margin:0}
+.ms li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.ms li:first-child{border-top:0}.ms li.no{color:var(--mut)}
+</style>
+<section data-v="evolucao">
+ <div class="top"><div><h1>Evolução</h1><p>Seu histórico semana a semana, recalculado a partir dos registros. Se você corrigir uma data ou uma hora, o histórico se ajusta.</p></div></div>
+ <div class="grid g12">
+  <div class="card c8"><h3>Índice de prontidão por semana</h3><p class="sub">Acima da linha de 80 dá para marcar a prova. Entre 65 e 80, marque para 3 ou 4 semanas depois.</p><svg class="ch" id="ch-idx" height="240" role="img" aria-label="Índice de prontidão por semana"></svg></div>
+  <div class="card c4"><h3>Marcos</h3><p class="sub">Conquistas do caminho, com a data em que aconteceram.</p><ul class="ms" id="ms"></ul></div>
+  <div class="card c6"><h3>Horas de AWS acumuladas</h3><p class="sub">Linha cheia: o que você registrou. Tracejada: o que o plano previa.</p><svg class="ch" id="ch-cum" height="220" role="img" aria-label="Horas acumuladas"></svg></div>
+  <div class="card c6"><h3>Acerto por domínio</h3><p class="sub">Acerto acumulado no banco do app, semana a semana.</p><svg class="ch" id="ch-dom" height="220" role="img" aria-label="Acerto por domínio ao longo das semanas"></svg><div class="leg" id="dom-leg"></div></div>
+  <div class="card c12"><h3>Semana a semana</h3><div class="scroll"><table class="wt stack" id="evt"><thead><tr><th>Semana</th><th>Horas AWS</th><th>Acumulado</th><th>Outros</th><th>Simulados</th><th>Pior domínio</th><th>Erros abertos</th><th>Índice</th></tr></thead><tbody></tbody></table></div></div>
+ </div>
+</section>
+
+<style>
+.wl{display:grid;gap:10px}
+details.w{background:var(--card);border-radius:10px}
+details.w.cur{box-shadow:inset 5px 0 0 var(--y)}
+details.w summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:6.5em minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px}
+details.w summary::-webkit-details-marker{display:none}
+.wn{font-weight:700;font-size:15px}.wd{font-size:13px;color:var(--mut)}
+.wtt{font-weight:600}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pl2);white-space:nowrap}
+.pill.done{background:var(--ink);color:var(--card)}
+.pill.hol{background:#fff3b0;color:#5c4400}
+.wb{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.wb{grid-template-columns:minmax(0,1fr)}details.w summary{grid-template-columns:5.2em minmax(0,1fr)}details.w summary .pill{grid-column:2;justify-self:start}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tags span{font-size:13px;background:var(--pl2);padding:3px 9px;border-radius:4px}
+.ml{display:flex;flex-direction:column;gap:3px;margin-top:6px}.ml a{font-weight:500}
+.lang{font-size:11px;font-weight:700;border:1px solid var(--line);padding:0 5px;border-radius:3px;margin-left:6px;white-space:nowrap}
+.hbar{height:8px;background:var(--pl);border-radius:4px;overflow:hidden;margin:6px 0 2px}.hbar i{display:block;height:100%;background:var(--ink)}
+.rot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 18px}
+.rot div{background:var(--card);padding:10px 4px;text-align:center;font-size:13px;border-radius:6px}
+.rot div.aws{background:var(--ink);color:var(--card)}.rot div.res{background:var(--pl)}
+.rot b{display:block;font-size:15px}
+@media(max-width:600px){.rot{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section data-v="cronograma">
+ <div class="top"><div><h1>Cronograma</h1><p id="cr-sub"></p></div><a href="#config" class="sm">Mudar datas e rotina</a></div>
+ <div class="rot" id="rot"></div>
+ <div class="wl" id="weeks"></div>
+</section>
+
+<style>
+.st{width:100%;border-collapse:collapse;font-size:15px}
+.st th,.st td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.st th{font-size:13px;color:var(--mut);font-weight:600;padding-block:10px}
+.st input,.st select{min-height:38px;padding:4px 8px;font-size:15px}
+.st td.n{width:7em}.st td.d{width:10.5em}.st td.k{width:9em}
+.sumrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.sumrow div{background:var(--pl2);border-radius:8px;padding:10px 14px;font-size:14px}.sumrow b{font-size:20px;display:block}
+</style>
+<section data-v="horas">
+ <div class="top"><div><h1>Horas de estudo</h1><p>Registre cada sessão de estudo, de AWS ou dos outros estudos. Tudo aqui pode ser editado direto na tabela: data, duração, tipo e nota.</p></div></div>
+ <div class="grid g12">
+  <div class="card c5"><h3>Nova sessão</h3><p class="sub">Use o cronômetro ou informe a duração.</p><div id="logbox"></div></div>
+  <div class="card c7"><h3>Resumo</h3><p class="sub">Totais de todo o período e da semana atual.</p><div class="sumrow" id="h-sum"></div>
+   <label class="sm" for="h-filter" style="font-weight:600">Mostrar</label> <select id="h-filter" style="max-width:20em;margin-top:4px"></select>
+  </div>
+  <div class="card c12"><div class="scroll"><table class="st stack" id="st"><thead><tr><th>Data</th><th>Minutos</th><th>Tipo</th><th>Nota</th><th>Semana</th><th></th></tr></thead><tbody></tbody></table></div></div>
+ </div>
+</section>
+
+<style>
+.qz{max-width:860px}
+.qopts{display:grid;gap:10px;margin:18px 0}
+.qopt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);padding:12px 14px;border-radius:8px;cursor:pointer;background:var(--card)}
+.qopt:has(input:checked){border-color:var(--ink)}
+.qopt input{margin-top:2px}
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px}
+.qtext{font-size:18px;font-weight:500}
+.qnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:6px 0 18px}
+.cfg label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+@media(max-width:640px){.cfg{grid-template-columns:minmax(0,1fr)}}
+.res{border-top:1px solid var(--line);padding:14px 0}
+.res .okk{color:var(--ok);font-weight:700}.res .no{color:var(--bad);font-weight:700}
+.big{font-size:clamp(44px,7vw,72px);font-weight:600;line-height:1}
+.err{color:var(--bad);font-size:14px;margin-top:6px}
+</style>
+<section data-v="praticar">
+ <div class="top"><div><h1>Praticar</h1><p>41 questões originais por domínio, no estilo da prova, para fixar cada tema. Não substituem os simulados completos. As que você errar vão para o caderno de erros.</p></div></div>
+ <div class="card qz" id="qz"></div>
+</section>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end}
+.form label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.form .w2{grid-column:span 2}.form .w6{grid-column:1/-1}
+@media(max-width:760px){.form{grid-template-columns:repeat(2,minmax(0,1fr))}.form .w2{grid-column:1/-1}}
+.lt{width:100%;border-collapse:collapse;font-size:15px}
+.lt th,.lt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.lt th{font-size:13px;color:var(--mut);font-weight:600}
+</style>
+<section data-v="simulados">
+ <div class="top"><div><h1>Simulados</h1><p>Registre os simulados feitos fora do app. Só os completos (65 questões, cronometrados) entram na média do índice de prontidão.</p></div></div>
+ <div class="grid g12">
+  <div class="card c12"><form class="form" id="simf">
+   <label>Data<input type="date" id="s-date" required></label>
+   <label class="w2">Fonte<select id="s-src"><option>CloudForAll (Udemy)</option><option>Gustavo Dambros (Udemy)</option><option>Questões oficiais AWS</option><option>Simulado do grupo do time</option><option>Outro</option></select></label>
+   <label>Acertos<input type="number" id="s-ok" min="0" required></label>
+   <label>Questões<input type="number" id="s-tot" min="1" value="65" required></label>
+   <label>Minutos<input type="number" id="s-min" min="0" placeholder="130"></label>
+   <label class="w2 ck" style="font-weight:600"><input type="checkbox" id="s-full" checked> Completo e cronometrado</label>
+   <label class="w2">Nome<input type="text" id="s-name" placeholder="Simulado 2"></label>
+   <label class="w2">Observação<input type="text" id="s-note" placeholder="Errei muito em VPC"></label>
+   <div class="w6"><button class="pri" type="submit">Registrar simulado</button><div class="err" id="s-err"></div></div>
+  </form></div>
+  <div class="card c12"><h3>Histórico</h3><div class="scroll"><table class="lt stack" id="simt"><thead><tr><th>Data</th><th>Fonte</th><th>Nota</th><th>Tipo</th><th>Obs.</th><th></th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card c12"><h3>Rodadas no banco do app</h3><div class="scroll"><table class="lt stack" id="quizt"><thead><tr><th>Data</th><th>Domínio</th><th>Nota</th><th>Tempo</th></tr></thead><tbody></tbody></table></div></div>
+ </div>
+</section>
+
+<style>
+.ef{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.ef button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.ei{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.ei.done .eq{text-decoration:line-through;color:var(--mut)}
+.eq{font-weight:500}.ea{font-size:15px;margin-top:4px}
+.ei textarea{min-height:44px;margin-top:8px;font-size:15px}
+</style>
+<section data-v="erros">
+ <div class="top"><div><h1>Caderno de erros</h1><p>Para cada erro, escreva com suas palavras por que a resposta certa é a certa, depois marque como revisado. É o que mais faz a nota subir.</p></div></div>
+ <div class="grid g12">
+  <div class="card c12"><form class="form" id="errf">
+   <label class="w2">Domínio<select id="e-dom"><option value="1">Seguras</option><option value="2">Resilientes</option><option value="3">Alto desempenho</option><option value="4">Custo</option></select></label>
+   <label class="w2">Origem<input type="text" id="e-src" placeholder="CloudForAll, simulado 1, questão 12"></label>
+   <label class="w2">O que errei<input type="text" id="e-txt" placeholder="Confundi gateway com interface endpoint"></label>
+   <label class="w6">Por que a certa é a certa<textarea id="e-why"></textarea></label>
+   <div class="w6"><button class="pri" type="submit">Adicionar ao caderno</button><div class="err" id="e-err"></div></div>
+  </form></div>
+  <div class="card c12"><div class="ef" role="group" aria-label="Filtro"><button type="button" class="ghost sm" data-ef="pend" aria-pressed="true">Pendentes</button><button type="button" class="ghost sm" data-ef="done" aria-pressed="false">Revisados</button><button type="button" class="ghost sm" data-ef="all" aria-pressed="false">Todos</button></div><div id="elist"></div></div>
+ </div>
+</section>
+
+<style>
+.gt{width:100%;border-collapse:collapse;font-size:15px}
+.gt th,.gt td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+.gt th{font-size:13px;color:var(--mut);font-weight:600}
+.gt tr.cur td{background:var(--pl2)}
+.gt td:first-child{white-space:nowrap;font-weight:600}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mat{background:var(--card);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
+.mat.key{box-shadow:inset 0 0 0 2px var(--ink)}
+.mat h3{font-size:17px}.mat .k{font-size:13px;font-weight:700;color:var(--mut)}
+.mat .own{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:15px}
+.mgrp{margin:26px 0 12px;font-size:21px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+</style>
+<section data-v="materiais">
+ <div class="top"><div><h1>Materiais</h1><p>Só conteúdo em português, ou com dublagem automática em português no YouTube. O kit essencial custa cerca de R$ 50 em promoção da Udemy (R$ 24,90 cada em 16/12/2026). A prova é paga à parte: US$ 150 mais impostos.</p></div></div>
+ <div class="tabs"><button class="ghost" data-mt="grade" aria-pressed="true">Por semana</button><button class="ghost" data-mt="cat" aria-pressed="false">Catálogo</button></div>
+ <div id="m-grade" class="card"><div class="scroll"><table class="gt stack" id="grid"><thead><tr><th>Semana</th><th>Tema</th><th>Base</th><th>Complemento</th><th>Prática</th></tr></thead><tbody></tbody></table></div></div>
+ <div id="m-cat" hidden></div>
+</section>
+
+<style>
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.set label{display:grid;gap:5px;font-size:14px;font-weight:600}.set label.ck{display:flex;gap:10px;align-items:center}
+@media(max-width:700px){.set{grid-template-columns:minmax(0,1fr)}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days label{display:grid;gap:5px;font-size:13px;font-weight:700;text-align:center}
+.days select{padding:6px 4px;font-size:14px}
+@media(max-width:700px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bk{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lst{padding-left:20px;margin:8px 0}.lst li{margin:6px 0}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.info div{background:var(--pl2);padding:12px;border-radius:8px;font-size:14px}.info b{display:block;font-size:22px}
+@media(max-width:700px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section data-v="config">
+ <div class="top"><div><h1>Configurações</h1><p>Datas, rotina da semana, dados da prova e backup. Ao mudar a data de início ou a rotina, o cronograma, as metas e os gráficos se recalculam.</p></div></div>
+ <div class="grid g12">
+  <div class="card c7"><h3>Datas do plano</h3><p class="sub">O plano tem uma semana de largada e 18 semanas. A data de início vai para a segunda-feira da semana escolhida.</p>
+   <div class="set">
+    <label>Início da semana 1<input type="date" id="c-start"></label>
+    <label>Data da prova<input type="date" id="c-exam"></label>
+    <label>&nbsp;<button type="button" class="ghost" id="c-suggest">Usar a data sugerida</button></label>
+   </div>
+   <p class="sm mut" id="c-dates-info" style="margin:10px 0 0"></p>
+   <div class="bk"><button type="button" id="c-shift">Adiar tudo em 1 semana</button><button type="button" class="ghost" id="c-unshift">Adiantar 1 semana</button></div>
+   <p class="sm mut" id="c-shift-msg" role="status"></p>
+  </div>
+  <div class="card c5"><h3>Horas por dia</h3><p class="sub">Quanto tempo de estudo cabe em cada dia. Isso define a meta semanal.</p>
+   <div class="set" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <label>Dias úteis (h)<input type="number" id="c-wd" min="0.5" max="6" step="0.5"></label>
+    <label>Sábado e domingo (h)<input type="number" id="c-we" min="0.5" max="8" step="0.5"></label>
+   </div>
+   <p class="sm" id="c-target" style="margin:12px 0 0"></p>
+  </div>
+  <div class="card c12"><h3>Rotina da semana</h3><p class="sub">Escolha o que cada dia recebe. As sessões do cronograma seguem os dias de AWS, na ordem da semana.</p>
+   <div class="days" id="c-days"></div>
+  </div>
+  <div class="card c6"><h3>Sua prova</h3>
+   <div class="set" style="margin-top:10px">
+    <label>Local<select id="c-place"><option>A definir</option><option>SoftSell (Curitiba)</option><option>KNN Idiomas (Curitiba)</option><option>On-line</option></select></label>
+    <label class="ck" style="font-weight:600"><input type="checkbox" id="c-booked"> Prova agendada</label>
+   </div>
+   <div class="info"><div><b>65</b>questões (50 valem nota)</div><div><b>130 min</b>de duração</div><div><b>720</b>de 1.000 para passar</div></div>
+   <ul class="lst sm">
+    <li><b>SoftSell:</b> Rua Emiliano Perneta, 680, 9º andar, Centro, Curitiba</li>
+    <li><b>KNN Idiomas:</b> R. Dr. Alcídes Viêira Arco-Verde, 681, Guabirotuba, Curitiba</li>
+    <li>A prova é oferecida em português. Dá para remarcar sem custo até 24h antes. No centro de testes, leve dois documentos com foto.</li>
+    <li>Labs: use uma conta AWS pessoal no plano gratuito e nunca as contas da empresa. Não crie Organizations nem Control Tower nela (isso tira a conta do plano gratuito). Apague NAT gateway, load balancers e RDS ao fim de cada lab.</li>
+   </ul>
+  </div>
+  <div class="card c6"><h3>Backup e outra máquina</h3><p class="sub">Seus dados ficam só neste navegador. Em outra máquina a plataforma começa do zero. Para levar o progresso, exporte aqui e importe lá. Importar substitui o que estiver salvo naquele navegador.</p>
+   <div class="bk"><button class="pri" type="button" id="b-exp">Exportar backup</button><button type="button" id="b-copy">Copiar backup</button>
+    <label style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;font-weight:600;cursor:pointer;background:var(--card)">Importar backup<input type="file" id="b-imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+   <p class="sm" id="b-msg" role="status"></p>
+   <details style="margin-top:10px"><summary class="sm" style="cursor:pointer">Colar backup como texto</summary><textarea id="b-txt" placeholder="Cole aqui o conteúdo do backup"></textarea><button type="button" id="b-paste" style="margin-top:8px">Importar texto colado</button></details>
+   <p class="sm mut" style="margin-top:14px">Último backup: <span id="b-last">nunca</span></p>
+   <div class="bk" style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px"><button type="button" class="danger" id="b-reset">Apagar todos os dados deste navegador</button></div>
+  </div>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+{
+const DOM={1:{n:"Arquiteturas seguras",p:30,s:"Seguras"},2:{n:"Arquiteturas resilientes",p:26,s:"Resilientes"},3:{n:"Alto desempenho",p:24,s:"Desempenho"},4:{n:"Custo otimizado",p:20,s:"Custo"}};
+const DN=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const DNL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const HOL={"2026-12-25":"Natal","2027-01-01":"Ano-novo","2027-02-08":"Carnaval","2027-02-09":"Carnaval","2027-03-26":"Sexta-feira Santa","2027-04-21":"Tiradentes","2027-05-01":"Dia do Trabalho","2027-05-27":"Corpus Christi","2027-09-07":"Independência","2027-09-08":"N. Sra. da Luz (Curitiba)","2027-10-12":"N. Sra. Aparecida","2027-11-02":"Finados","2027-11-15":"Proclamação da República","2027-11-20":"Consciência Negra","2027-12-25":"Natal"};
+
+const yt=id=>"https://www.youtube.com/watch?v="+id;
+const MAT={
+ c1:{sh:"Curso CloudForAll: seções do tema",t:"Certificação AWS Solutions Architect Associate SAA-C03 PT-BR",by:"Marlon Anesi (CloudForAll), Udemy",l:"PT",u:"https://www.udemy.com/course/certificacao-aws-solutions-architect-associate-saa-c03-curso/",d:"Nota 4,8 (466 avaliações), 23h de vídeo e mais de 50 labs, atualizado em 08/2026. Cenários com diagramas, bom para quem já é dev.",g:"k",why:"Curso principal"},
+ s1:{sh:"Simulados CloudForAll",t:"[Simulados] AWS Solutions Architect Associate SAA-C03 PT-BR",by:"Marlon Anesi e Marta Pego (CloudForAll), Udemy",l:"PT",u:"https://www.udemy.com/course/aws-solutions-architect-saa-c03-simulados-explicados/",d:"Nota 4,9 (172 avaliações), 6 simulados de 65 questões com explicação de todas as alternativas, atualizado em 09/2026.",g:"k",why:"Simulados principais"},
+ o1:{sh:"Exam Prep Standard Course (AWS)",t:"Exam Prep Standard Course: SAA-C03",by:"AWS Skill Builder (oficial)",l:"PT",u:"https://skillbuilder.aws/",d:"Gratuito, com versão em português. Mostra como a prova cobra cada domínio. Busque pelo nome do curso no Skill Builder.",g:"f",why:"Grátis e oficial"},
+ o2:{sh:"Questões oficiais AWS (20)",t:"Official Practice Question Set: SAA-C03",by:"AWS Skill Builder (oficial)",l:"PT",u:"https://skillbuilder.aws/",d:"20 questões oficiais gratuitas, com versão em português e explicações. Faça na largada como diagnóstico e de novo na reta final.",g:"f",why:"Grátis e oficial"},
+ o3:{sh:"Página oficial da prova",t:"AWS Certified Solutions Architect – Associate",by:"AWS, página em português",l:"PT",u:"https://aws.amazon.com/pt/certification/certified-solutions-architect-associate/",d:"Formato, idiomas, agendamento e o link para o guia do exame, com os domínios e serviços cobrados.",g:"f",why:"Grátis e oficial"},
+ o4:{sh:"AWS Free Tier",t:"Nível gratuito da AWS",by:"AWS",l:"PT",u:"https://aws.amazon.com/pt/free/",d:"Conta nova com até US$ 200 em créditos por 6 meses no plano gratuito. É onde você faz os labs.",g:"f",why:"Para os labs"},
+ y1:{sh:"Curso grátis do Adriano Torres",t:"Curso SAA-C03 grátis em português",by:"Adriano Torres, YouTube",l:"PT",u:yt("bPT2ITDjrPo"),d:"29 aulas, com teoria e labs. Canal pequeno e recente: use para rever um tema com outra explicação.",g:"y",why:"Curso grátis"},
+ y2:{sh:"Pegadinhas da SAA-C03",t:"Como passar no AWS SAA-C03: as pegadinhas que eliminam sua resposta",by:"Cloud For All, YouTube",l:"PT",u:yt("WY2O_Rwqnc8"),d:"8 min, dos mesmos autores do curso principal. Como ler o enunciado e eliminar alternativas.",g:"y",why:"Estratégia de prova"},
+ y3:{sh:"Simulado comentado ao vivo",t:"Arquiteto de Soluções Certificado AWS – Associado (SAA-C03), live de 29/05/2026",by:"Maik Biazi, Cloud & DevOps, YouTube",l:"PT",u:yt("piJLjlF4uYo"),d:"56 min resolvendo questões no estilo da prova. Bom para ver o raciocínio de outra pessoa.",g:"y",why:"Simulado comentado"},
+ b1:{sh:"IAM em 7 minutos",t:"Visão geral do AWS IAM em 7 minutos",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("y8cbKJAo3B4"),d:"8 min. Revisão rápida de usuários, grupos, roles e políticas.",g:"d",why:"Revisão rápida"},
+ b2:{sh:"Bucket policy x IAM",t:"AWS S3 Bucket Policy vs IAM: qual é a diferença?",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("gWAwqY76JQs"),d:"12 min. Quando usar política de recurso e quando usar política de identidade.",g:"d",why:"Tema que confunde"},
+ b3:{sh:"Aurora x DynamoDB",t:"AWS Aurora vs DynamoDB",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("crHwekf0gTA"),d:"39 min. Relacional e NoSQL lado a lado, com critérios de escolha.",g:"d",why:"Escolha de banco"},
+ b4:{sh:"SQS x SNS x EventBridge",t:"AWS SQS vs SNS vs EventBridge: quando usar cada um?",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("RoKAEzdcr7k"),d:"23 min. O vídeo mais visto do canal sobre mensageria, com critérios de escolha.",g:"d",why:"Desacoplamento"},
+ b5:{sh:"Kinesis comparado",t:"Introdução ao Amazon Kinesis (com comparações entre SNS e SQS)",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("_bRTlb9b59Y"),d:"31 min. Quando streaming faz sentido e quando fila basta.",g:"d",why:"Desacoplamento"},
+ b6:{sh:"Introdução à VPC",t:"Introdução ao Amazon VPC (com tutorial no console)",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("3FumWkHSusY"),d:"70 min. A melhor explicação de VPC do canal, com o console aberto.",g:"d",why:"VPC"},
+ b7:{sh:"VPC com sub-redes",t:"Como criar uma VPC na AWS com sub-redes públicas e privadas",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("ApGz8tpNLgo"),d:"13 min. Bom para repetir como lab no sábado.",g:"d",why:"VPC na prática"},
+ b8:{sh:"Endpoints de VPC",t:"Mantenha o tráfego na AWS com endpoints de VPC",by:"Be A Better Dev, YouTube",l:"Dublado",u:yt("jo3X_aay4Vs"),d:"17 min. Gateway e interface endpoint na prática, tema que cai muito.",g:"d",why:"VPC"},
+ s2:{sh:"Simulados Gustavo Dambros",t:"AWS Certified Solutions Architect Associate - Simulados",by:"Gustavo Dambros, Udemy",l:"PT",u:"https://www.udemy.com/courses/search/?q=Gustavo%20Dambros%20simulados%20solutions%20architect",d:"Nota 4,6 (175 avaliações), 325 questões. Segundo banco, para não decorar as questões do primeiro.",g:"o",why:"Segundo banco"},
+ a1:{sh:"Curso Andre Iacono",t:"Certificação AWS Solutions Architect Associate SAA-C03",by:"Andre Iacono, Udemy",l:"PT",u:"https://www.udemy.com/course/certificacao-amazon-aws-2019-solutions-architect/",d:"Nota 4,7 (12.123 avaliações), 30,5h, atualizado em 09/2026. Alternativa ao curso principal, se preferir o estilo dele (veja a prévia).",g:"o",why:"Curso alternativo"}
+};
+const MGRP={k:"Kit essencial",f:"Grátis e oficiais",y:"YouTube em português",d:"YouTube com dublagem automática",o:"Opcionais"};
+
+const DEFR=["aulas do tema no curso","revisão ativa e questões","lab no console e questões"];
+const W=[
+ {k:"w00",t:"Largada",tp:["Página oficial da prova","Vídeo de pegadinhas","Conta AWS de estudos","Diagnóstico"],r:["página oficial da prova e vídeo de pegadinhas","conta AWS pessoal no plano gratuito, com alerta de orçamento","diagnóstico: questões oficiais sem estudar"],nt:"Opcional, no ritmo das festas. Compre o curso e os simulados numa promoção e combine com o grupo do time como vai acompanhar.",b:["c1"],c:["o3","y2"],p:["o2"]},
+ {k:"w01",t:"Fundamentos, contas e IAM",tp:["Regiões e AZs","IAM: usuários, grupos, roles e políticas","STS e AssumeRole","MFA","Organizations e SCPs","IAM Identity Center"],nt:"Seu território. Use o tempo extra para entender como a AWS avalia permissões: deny explícito, SCP, boundary.",b:["c1"],c:["y1","b1"],p:["app:1"]},
+ {k:"w02",t:"EC2 e armazenamento",tp:["Tipos de instância","Sob demanda, Reserved, Spot e Savings Plans","AMI","EBS e snapshots","Instance store","EFS e FSx"],b:["c1"],c:["y1"],p:["app:4"]},
+ {k:"w03",t:"Alta disponibilidade e escala",tp:["ALB, NLB e GWLB","Auto Scaling","Health checks","Placement groups","Multi-AZ"],b:["c1"],c:["y1"],p:["app:2"]},
+ {k:"w04",t:"Bancos de dados e cache",tp:["RDS: Multi-AZ x read replica","Aurora Serverless v2 e Global","RDS Proxy","ElastiCache","Relacional x DynamoDB"],b:["c1"],c:["b3"],p:["app:3"]},
+ {k:"w05",t:"Route 53 e S3 (parte 1)",tp:["Políticas de roteamento","Health checks","Classes e lifecycle","Versionamento","Replicação"],b:["c1"],c:["y1","b2"],p:["app:4"]},
+ {k:"w06",t:"S3 (parte 2)",tp:["Criptografia","Bucket policy x IAM","Block Public Access","URLs pré-assinadas","Multipart e Transfer Acceleration","Notificações de eventos"],b:["c1"],c:["o1"],p:["app:1"]},
+ {k:"w07",t:"Transferência de dados e borda",tp:["Snow Family","DataSync","Storage Gateway","Transfer Family","CloudFront e OAC","Global Accelerator"],nt:"Checkpoint: no fim da semana, 20 questões mistas no app.",b:["c1"],c:["y1"],p:["app:all"]},
+ {k:"w08",t:"Desacoplamento e eventos",tp:["SQS standard e FIFO","DLQ e visibility timeout","SNS e fan-out","EventBridge","Kinesis Data Streams e Firehose","Amazon MQ","Step Functions"],nt:"Você já vive filas e DLQs no trabalho. Foque em quando escolher cada serviço.",b:["c1"],c:["b4","b5"],p:["app:2"]},
+ {k:"w09",t:"Containers e serverless",tp:["ECS, Fargate e EKS","ECR","Lambda: limites e concorrência","API Gateway","DynamoDB: DAX, streams, global tables","Cognito"],b:["c1"],c:["y1"],p:["app:3"]},
+ {k:"w10",t:"VPC (parte 1)",tp:["CIDR e sub-redes","Tabelas de rota","Internet gateway e NAT gateway","Security group x NACL","Flow Logs"],nt:"O tema que mais derruba devs na prova. Se precisar, use o dia de reserva.",b:["c1"],c:["b6","b7"],p:["app:1"]},
+ {k:"w11",t:"VPC (parte 2)",tp:["Gateway endpoint e interface endpoint","PrivateLink","Peering","Transit Gateway","VPN","Direct Connect"],b:["c1"],c:["b8"],p:["app:4"]},
+ {k:"w12",t:"Segurança e criptografia",tp:["KMS","Secrets Manager x Parameter Store","ACM","WAF e Shield","GuardDuty, Inspector, Macie, Security Hub","Permission boundaries"],nt:"Liga direto com o time de Autenticação e Autorização: anote um exemplo do trabalho para cada serviço.",b:["c1"],c:["y1"],p:["app:1"]},
+ {k:"w13",t:"Observabilidade, governança e dados",tp:["CloudWatch","CloudTrail","Config","Control Tower","Trusted Advisor","Athena, Glue, Redshift, EMR","OpenSearch, QuickSight, Lake Formation","Serviços de ML: o que cada um faz"],b:["c1"],c:["o1"],p:["app:3"]},
+ {k:"w14",t:"DR, migração e custos",tp:["Backup e restore, pilot light, warm standby, multi-site","RPO e RTO","AWS Backup e Elastic Disaster Recovery","DMS e Application Migration Service","Savings Plans, Cost Explorer, Budgets","Well-Architected"],nt:"Fim do conteúdo.",b:["c1"],c:["y1"],p:["app:4"]},
+ {k:"w15",t:"Prática por domínio",tp:["Simulado no modo prática","Revisão dos erros","Domínio mais fraco"],r:["simulado 1 da CloudForAll no modo prática","revisar todos os erros no caderno","banco do app no domínio mais fraco"],b:["s1"],c:["y3"],p:["s1","app:all"]},
+ {k:"w16",t:"Simulados completos",tp:["Pontos fracos","Simulado cronometrado"],r:["estudar os pontos fracos do caderno de erros","questões do segundo banco nesses temas","simulado completo 2, cronometrado (130 min: estenda um pouco a sessão)"],b:["s1"],c:["s2"],p:["s1","s2"]},
+ {k:"w17",t:"Reta final",tp:["Simulados completos","Questões oficiais de novo"],r:["revisar os erros do simulado 2","simulado completo 3 (use a reserva se precisar)","simulado completo 4 e questões oficiais"],nt:"Semana de aperto: se der, use a reserva e um dia dos outros estudos para simulados.",b:["s1"],c:["y2"],p:["s1","o2"]},
+ {k:"w18",t:"Semana da prova",tp:["Último simulado","Revisão leve","Descanso"],r:["último simulado e revisão dos erros","revisão leve, nada de conteúdo novo","prova"],nt:"Na véspera, só revisão leve e descanso.",b:["s1"],c:[],p:["s1"]}
+];
+
+const Q=[
+{id:"q101",d:1,q:"Uma função Lambda precisa gravar itens em uma tabela DynamoDB. Qual é a forma mais segura de dar esse acesso?",o:["Criar um usuário IAM e guardar as chaves de acesso em variáveis de ambiente da função","Associar à função uma role de execução IAM que permita apenas dynamodb:PutItem naquela tabela","Usar as credenciais da conta root guardadas no Secrets Manager","Abrir a tabela com uma política que aceite qualquer principal da conta"],a:[1],e:"A role de execução entrega credenciais temporárias, trocadas automaticamente, e a política restrita à ação e à tabela aplica o menor privilégio. Chave de longo prazo em variável de ambiente e uso da root são más práticas."},
+{id:"q102",d:1,q:"Um site estático no S3 deve ser servido só pelo CloudFront. O acesso direto ao bucket precisa ser negado.",o:["Ativar a hospedagem de site estático e deixar o bucket público","Configurar Origin Access Control (OAC) na distribuição e uma bucket policy que só aceite essa distribuição, mantendo o Block Public Access ativo","Gerar URLs pré-assinadas de 7 dias para todos os objetos","Restringir o acesso pelo cabeçalho Referer na bucket policy"],a:[1],e:"Com OAC o CloudFront assina as requisições à origem, e a bucket policy aceita só o serviço CloudFront daquela distribuição. O Referer pode ser falsificado."},
+{id:"q103",d:1,q:"Instâncias EC2 em sub-redes privadas precisam ler objetos do S3 sem que o tráfego passe pela internet e sem pagar processamento por GB de NAT.",o:["NAT gateway em uma sub-rede pública","Gateway endpoint de VPC para o S3, associado às tabelas de rota das sub-redes privadas","Internet gateway e IP público nas instâncias","VPN site-to-site até a região"],a:[1],e:"Gateway endpoints (S3 e DynamoDB) não têm custo adicional e mantêm o tráfego dentro da rede da AWS."},
+{id:"q104",d:1,q:"Numa organização com várias contas, ninguém pode desligar o CloudTrail, nem os administradores das contas-membro.",o:["Política IAM negando cloudtrail:StopLogging em cada usuário","Service Control Policy (SCP) no AWS Organizations negando cloudtrail:StopLogging e cloudtrail:DeleteTrail","Regra do AWS Config que avisa quando a trilha é desligada","Permissions boundary nos administradores"],a:[1],e:"A SCP define o limite máximo de permissões de todas as identidades das contas-membro, administradores incluídos. O Config só detecta, e políticas por usuário são fáceis de contornar."},
+{id:"q105",d:1,q:"As credenciais de um banco RDS precisam de rotação automática, sem mudar o código da aplicação a cada troca.",o:["Guardar a senha no Secrets Manager com rotação automática, e a aplicação lê o segredo em tempo de execução","Parâmetro do tipo String no Parameter Store, atualizado à mão","Senha criptografada com KMS dentro do código","Variável de ambiente nas instâncias, trocada por script"],a:[0],e:"O Secrets Manager tem rotação nativa integrada ao RDS. A aplicação sempre busca o valor atual."},
+{id:"q106",d:1,q:"Uma API atrás de um Application Load Balancer recebe tentativas de SQL injection e cross-site scripting.",o:["Security group do ALB","AWS WAF com regras gerenciadas associado ao ALB","AWS Shield Standard","Network ACL da sub-rede"],a:[1],e:"O WAF inspeciona a camada 7 (HTTP). Security groups e NACLs olham só IP e porta, e o Shield foca em DDoS."},
+{id:"q107",d:1,q:"Objetos no S3 precisam de criptografia em repouso, com controle de quem pode usar a chave e registro de cada uso dela no CloudTrail.",o:["SSE-S3","SSE-KMS com chave gerenciada pelo cliente (customer managed key)","SSE-C, com a chave enviada pelo cliente em cada requisição","Só HTTPS em trânsito"],a:[1],e:"Com SSE-KMS e uma chave gerenciada pelo cliente você define a key policy e audita cada uso no CloudTrail. O SSE-S3 não dá esse controle."},
+{id:"q108",d:1,q:"Um IP específico está atacando uma aplicação numa sub-rede pública. Como bloqueá-lo na rede?",o:["Regra de deny no security group","Regra de deny na network ACL da sub-rede","Remover a rota para o internet gateway","Mudar a instância de AZ"],a:[1],e:"Security groups só têm regras de allow (e são stateful). NACLs aceitam allow e deny e são stateless."},
+{id:"q109",d:1,q:"Um app mobile precisa de login com redes sociais e de acesso direto a um bucket S3 com credenciais temporárias por usuário.",o:["Um usuário IAM por cliente","Cognito user pool para autenticar e Cognito identity pool para trocar o token por credenciais AWS temporárias","Uma chave de acesso embutida no app","Bucket público com um prefixo por usuário"],a:[1],e:"O user pool autentica, incluindo login social. O identity pool troca o token por credenciais temporárias de uma role restrita."},
+{id:"q110",d:1,q:"Desenvolvedores da conta A precisam administrar recursos da conta B sem criar usuários na conta B.",o:["Compartilhar as chaves de um usuário da conta B","Criar na conta B uma role com trust policy para a conta A e permitir sts:AssumeRole aos desenvolvedores","Usar o AWS RAM para compartilhar a conta B","Copiar os usuários IAM da conta A para a conta B"],a:[1],e:"Acesso entre contas se faz com roles e AssumeRole, que gera credenciais temporárias."},
+{id:"q111",d:1,q:"Você quer detecção contínua de ameaças, como chamadas de API vindas de IPs maliciosos conhecidos e instâncias falando com servidores de mineração.",o:["Amazon Inspector","Amazon GuardDuty","Amazon Macie","AWS Config"],a:[1],e:"O GuardDuty analisa CloudTrail, VPC Flow Logs e DNS atrás de ameaças. O Inspector procura vulnerabilidades e o Macie, dados sensíveis no S3."},
+{id:"q112",d:1,q:"Quais DUAS ações protegem melhor a conta root?",o:["Ativar MFA na root","Usar a root nas tarefas administrativas do dia a dia","Não ter chaves de acesso na root e usar usuários ou roles no dia a dia","Compartilhar a senha da root com o time de plantão","Desativar o CloudTrail para reduzir exposição"],a:[0,2],e:"MFA e nenhuma chave de acesso na root são as práticas recomendadas. Uso diário e senha compartilhada aumentam o risco."},
+{id:"q201",d:2,q:"Uma aplicação web stateless roda numa única instância EC2. Como deixá-la altamente disponível?",o:["Trocar por uma instância maior","Auto Scaling group em várias AZs atrás de um Application Load Balancer","Auto Scaling group numa única AZ","Snapshots diários do EBS"],a:[1],e:"Várias instâncias em várias AZs, com o ALB distribuindo e tirando as que falham, eliminam o ponto único de falha."},
+{id:"q202",d:2,q:"Um banco RDS deve continuar disponível se uma AZ cair, com failover automático.",o:["Read replica na mesma AZ","Implantação Multi-AZ","Snapshots automáticos de hora em hora","Instância maior com IOPS provisionados"],a:[1],e:"O Multi-AZ mantém uma standby síncrona em outra AZ e faz o failover sozinho. Read replica é assíncrona e serve para leitura."},
+{id:"q203",d:2,q:"Um sistema de pedidos tem picos e o serviço de processamento às vezes fica fora do ar. Nenhum pedido pode ser perdido.",o:["Chamar o processador direto e repetir em caso de erro","Colocar uma fila SQS entre o front-end e os processadores","Publicar num tópico SNS sem assinantes duráveis","Guardar os pedidos na memória do front-end"],a:[1],e:"O SQS desacopla e guarda as mensagens (até 14 dias) até o consumidor processar."},
+{id:"q204",d:2,q:"Algumas mensagens de uma fila falham repetidamente e atrapalham o processamento das outras.",o:["Reduzir o visibility timeout para 0","Configurar uma dead-letter queue com maxReceiveCount na redrive policy","Aumentar a retenção da fila para 14 dias","Apagar e recriar a fila"],a:[1],e:"Depois de N tentativas, a mensagem vai para a DLQ, onde pode ser analisada e reprocessada. É o mesmo padrão das DLQs do trabalho."},
+{id:"q205",d:2,q:"Um evento precisa chegar a três serviços diferentes, e cada um processa no seu ritmo.",o:["Uma fila SQS consumida pelos três","Tópico SNS com três filas SQS inscritas (fan-out)","Três chamadas síncronas em sequência","Uma Lambda fazendo polling de um bucket"],a:[1],e:"No fan-out, cada fila recebe sua própria cópia e cada serviço consome sem depender dos outros. Numa fila só, cada mensagem iria para um consumidor apenas."},
+{id:"q206",d:2,q:"Plano de DR com RPO de 24 horas e RTO de algumas horas, pelo menor custo possível.",o:["Multi-site ativo-ativo","Warm standby","Backup e restauração em outra região","Pilot light"],a:[2],e:"Backup e restore é a estratégia mais barata e atende RPO e RTO folgados."},
+{id:"q207",d:2,q:"Na região secundária, só o banco fica replicado e ligado. Os servidores de aplicação só são criados se houver desastre. Que estratégia é essa?",o:["Backup e restauração","Pilot light","Warm standby","Multi-site"],a:[1],e:"Pilot light mantém só o núcleo mínimo (os dados) ativo. Warm standby mantém uma versão reduzida do ambiente inteiro rodando."},
+{id:"q208",d:2,q:"O tráfego deve ir para a região primária e, se ela ficar indisponível, para a secundária automaticamente.",o:["Roteamento simples no Route 53","Roteamento de failover no Route 53 com health checks","Roteamento ponderado 50/50","Roteamento por geolocalização"],a:[1],e:"A política de failover usa health checks para mandar o tráfego à secundária quando a primária falha."},
+{id:"q209",d:2,q:"Várias instâncias Linux em AZs diferentes precisam ler e gravar os mesmos arquivos ao mesmo tempo.",o:["Volume EBS gp3","Amazon EFS","Instance store","Um EBS por instância sincronizado por script"],a:[1],e:"O EFS é um NFS gerenciado, multi-AZ e compartilhado. O EBS fica preso a uma AZ."},
+{id:"q210",d:2,q:"Quais DUAS medidas aumentam a disponibilidade de uma aplicação em EC2?",o:["Distribuir as instâncias em várias AZs","Usar um placement group do tipo cluster","Usar health checks do load balancer para tirar instâncias com problema","Aumentar o tamanho da instância","Guardar os dados em instance store"],a:[0,2],e:"Várias AZs e health checks removem pontos únicos de falha. O placement group cluster concentra as instâncias, o que aumenta o risco."},
+{id:"q301",d:3,q:"Um RDS sofre com a mesma consulta repetida milhares de vezes, sempre com o mesmo resultado. O requisito é latência abaixo de 1 milissegundo.",o:["Ativar o Multi-AZ","Colocar um cache ElastiCache na frente do banco","Aumentar o armazenamento do RDS","Trocar o volume para st1"],a:[1],e:"Um cache em memória responde leituras repetidas em menos de 1 ms. Multi-AZ é disponibilidade, não desempenho."},
+{id:"q302",d:3,q:"Usuários do mundo todo baixam arquivos estáticos de um bucket em us-east-1 e reclamam da latência.",o:["Replicar o bucket para todas as regiões e usar DNS simples","Distribuir pelo Amazon CloudFront","Aumentar o throughput do bucket","Usar S3 One Zone-IA"],a:[1],e:"O CloudFront guarda cópias nos edge locations, perto dos usuários."},
+{id:"q303",d:3,q:"Clientes em vários continentes enviam arquivos grandes para um único bucket S3 e o upload está lento.",o:["S3 Transfer Acceleration","CloudFront com cache de objetos","Trocar para S3 Glacier","Amazon EFS"],a:[0],e:"O Transfer Acceleration leva o upload pelos edge locations e pela rede da AWS. Para arquivos grandes, combine com multipart upload."},
+{id:"q304",d:3,q:"Uma tabela DynamoDB com leitura muito intensa precisa de latência de microssegundos.",o:["DynamoDB Accelerator (DAX)","Read replica do DynamoDB","Itens maiores","ElastiCache for Memcached na frente do RDS"],a:[0],e:"O DAX é um cache em memória feito para o DynamoDB e responde em microssegundos."},
+{id:"q305",d:3,q:"Eventos de clique em tempo real devem ser consumidos por vários sistemas, com a opção de reprocessar as últimas 24 horas.",o:["Fila SQS standard","Kinesis Data Streams","Tópico SNS","Upload em lote para o S3 de hora em hora"],a:[1],e:"O Kinesis guarda os registros durante o período de retenção e permite vários consumidores no mesmo stream, inclusive relendo dados."},
+{id:"q306",d:3,q:"Um workload de HPC precisa da menor latência de rede possível entre as instâncias.",o:["Placement group cluster","Placement group spread","Instâncias em várias regiões","Placement group partition"],a:[0],e:"O cluster coloca as instâncias próximas, na mesma AZ, com rede de baixa latência e alta vazão."},
+{id:"q307",d:3,q:"Você precisa rodar consultas SQL de vez em quando sobre logs guardados no S3, sem gerenciar servidores.",o:["Amazon Athena","Cluster Redshift provisionado","Importar os logs para o RDS","Cluster EMR sempre ligado"],a:[0],e:"O Athena consulta direto no S3, sem servidor, e cobra pelos dados lidos."},
+{id:"q308",d:3,q:"Relatórios pesados estão deixando o RDS principal lento para a aplicação.",o:["Criar read replicas e apontar os relatórios para elas","Ativar o Multi-AZ e ler da standby","Aumentar a retenção de backup","Remover os índices"],a:[0],e:"Read replicas tiram a carga de leitura do primário. A standby do Multi-AZ tradicional não aceita leitura."},
+{id:"q309",d:3,q:"Um banco instalado em EC2 precisa de IOPS altos e constantes no disco.",o:["EBS io2 (Provisioned IOPS)","EBS sc1","EBS st1","S3 Standard"],a:[0],e:"O io2 entrega IOPS provisionados e consistentes. st1 e sc1 são HDD, voltados para vazão e custo."},
+{id:"q310",d:3,q:"Um jogo usa UDP, precisa de IPs estáticos e de latência baixíssima no balanceamento.",o:["Application Load Balancer","Network Load Balancer","API Gateway","Classic Load Balancer com HTTP"],a:[1],e:"O NLB trabalha na camada 4 (TCP e UDP), aceita um IP elástico por AZ e tem latência muito baixa."},
+{id:"q401",d:4,q:"Um workload roda 24/7 de forma estável pelos próximos 3 anos, mas pode trocar de família de instância e até levar parte para Fargate ou Lambda.",o:["Instâncias sob demanda","Compute Savings Plans","Instâncias Spot","Dedicated Hosts"],a:[1],e:"O Compute Savings Plan dá desconto alto com flexibilidade de família, região e entre EC2, Fargate e Lambda."},
+{id:"q402",d:4,q:"Um processamento em lote pode ser interrompido e reiniciado sem problema e precisa sair o mais barato possível.",o:["Instâncias Spot","Reserved Instances de 3 anos","Sob demanda","Dedicated Instances"],a:[0],e:"Spot tem o maior desconto em troca de poder ser interrompida, o que combina com trabalho tolerante a interrupção."},
+{id:"q403",d:4,q:"Dados lidos mais ou menos uma vez por trimestre precisam ser recuperados em milissegundos, resistir à perda de uma AZ e custar o mínimo.",o:["S3 Standard","S3 Glacier Instant Retrieval","S3 One Zone-IA","S3 Glacier Deep Archive"],a:[1],e:"O Glacier Instant Retrieval é para acesso raro com leitura em milissegundos e dados em várias AZs. O One Zone-IA não resiste à perda da AZ e o Deep Archive leva horas."},
+{id:"q404",d:4,q:"O padrão de acesso aos objetos é desconhecido e muda com o tempo, e você não quer manter regras de lifecycle.",o:["S3 Intelligent-Tiering","S3 Standard-IA","S3 Glacier Flexible Retrieval","S3 One Zone-IA"],a:[0],e:"O Intelligent-Tiering move os objetos entre camadas sozinho, conforme o uso."},
+{id:"q405",d:4,q:"Registros de conformidade devem ser guardados por 7 anos. Quase nunca são lidos, e recuperar em até 48 horas é aceitável.",o:["S3 Glacier Deep Archive","S3 Standard","Snapshots de EBS","S3 Standard-IA"],a:[0],e:"O Deep Archive é a classe mais barata e aceita recuperação em horas."},
+{id:"q406",d:4,q:"O custo do NAT gateway disparou porque instâncias privadas baixam muitos dados do S3 e do DynamoDB.",o:["Trocar o NAT gateway por uma instância NAT maior","Criar gateway endpoints para S3 e DynamoDB","Mover as instâncias para sub-redes públicas com IP público","Comprimir os dados no S3"],a:[1],e:"Gateway endpoints não cobram por hora nem por GB e tiram esse tráfego do NAT."},
+{id:"q407",d:4,q:"O time quer ser avisado quando o gasto previsto do mês passar de US$ 500.",o:["AWS Budgets com alerta sobre o valor previsto","AWS CloudTrail","Relatório mensal do Cost Explorer, sem alertas","AWS Trusted Advisor"],a:[0],e:"O Budgets dispara alertas sobre o gasto real ou previsto."},
+{id:"q408",d:4,q:"Uma API recebe poucas centenas de requisições por dia, em horários imprevisíveis.",o:["EC2 sob demanda ligada 24/7","API Gateway com AWS Lambda","Cluster EKS dedicado","Reserved Instance de 1 ano"],a:[1],e:"Serverless cobra por uso. Com tráfego baixo e intermitente, o custo fica perto de zero quando a API está ociosa."},
+{id:"q409",d:4,q:"Um banco relacional tem carga muito variável, com horas quase ociosas e picos curtos, e o time não quer dimensionar capacidade à mão.",o:["Aurora Serverless v2","RDS na maior instância disponível","DynamoDB com capacidade provisionada fixa","Banco em EC2 com Reserved Instance"],a:[0],e:"O Aurora Serverless v2 ajusta a capacidade sozinho conforme a carga."}
+];
+const QMAP=Object.fromEntries(Q.map(x=>[x.id,x]));
+
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const br=s=>{const d=pd(s);return pad(d.getDate())+"/"+pad(d.getMonth()+1)};
+const brY=s=>br(s)+"/"+pd(s).getFullYear();
+const today=()=>ymd(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmtH=m=>{const h=m/60;return (Math.round(h*10)/10).toLocaleString("pt-BR")};
+const monday=s=>{const d=pd(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)};
+const sugExam=start=>addD(start,17*7+3);
+
+const KEY="saa-c03-plataforma-v2",OLD="saa-c03-preparacao-v1";
+const blank=()=>({v:2,cfg:{start:"2027-01-04",exam:"2027-05-06",wdH:1,weH:2,days:{0:"outro",1:"aws",2:"aws",3:"outro",4:"outro",5:"reserva",6:"aws"},place:"A definir",booked:false,bookedAt:null,lastBackup:null},weeks:{},sessions:[],sims:[],quiz:[],errs:[],mats:{},qs:{},timer:null});
+function normalize(d){const b=blank();const o=Object.assign(b,d||{});o.cfg=Object.assign(blank().cfg,(d&&d.cfg)||{});o.cfg.days=Object.assign(blank().cfg.days,(d&&d.cfg&&d.cfg.days)||{});["sessions","sims","quiz","errs"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});return o}
+function fromV1(d){const o=blank();o.sims=d.sims||[];o.quiz=d.quiz||[];o.errs=(d.errs||[]).map(e=>Object.assign({},e,{doneAt:e.done?(e.doneAt||e.date):null}));o.mats=(d.profile&&d.profile.mats)||{};o.qs=(d.profile&&d.profile.qs)||{};if(d.profile){o.cfg.place=d.profile.place||o.cfg.place;o.cfg.booked=!!d.profile.booked}
+ Object.entries(d.weeks||{}).forEach(([k,v])=>{o.weeks[k]={d:(v.d||[]).map(x=>x?today():false),n:v.n||""};if(Number(v.h)>0)o.sessions.push({id:uid(),date:today(),min:Math.round(Number(v.h)*60),kind:"aws",note:"Importado da versão anterior ("+k+")"})});return o}
+let S=blank(),storeOk=true;
+try{const raw=localStorage.getItem(KEY);if(raw)S=normalize(JSON.parse(raw));else{const old=localStorage.getItem(OLD);if(old)S=fromV1(JSON.parse(old))}}catch(e){storeOk=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}catch(e){storeOk=false}const el=$("status");el.textContent=storeOk?"Salvo neste navegador":"Não está salvando: exporte o backup";el.style.color=storeOk?"":"#ff8a80"}
+
+/* ---------- plano ---------- */
+const NW=W.length;
+const wStart=i=>i===0?addD(S.cfg.start,-7):addD(S.cfg.start,7*(i-1));
+const wEnd=i=>addD(wStart(i),6);
+function weekIdx(d){const s0=wStart(0);if(d<s0)return -1;const i=Math.floor(diffD(s0,d)/7);return i>=NW?NW:i}
+const awsDays=()=>[1,2,3,4,5,6,0].filter(d=>S.cfg.days[d]==="aws");
+const dayH=d=>(d===0||d===6)?Number(S.cfg.weH)||0:Number(S.cfg.wdH)||0;
+const weekTargetH=i=>{const t=awsDays().reduce((a,d)=>a+dayH(d),0);return i===0?Math.round(t/2*2)/2:t};
+const planTotalH=()=>W.reduce((a,_,i)=>a+weekTargetH(i),0);
+function tasks(i){const ad=awsDays();const r=W[i].r||DEFR;const n=Math.max(ad.length,1);return Array.from({length:n},(_,j)=>({day:ad[j],label:(r[j]||(j<r.length?r[j]:"revisão e questões"))}))}
+const wkS=k=>S.weeks[k]||(S.weeks[k]={d:[],n:""});
+function dateOfTask(i,day){if(day==null)return wStart(i);return addD(wStart(i),(day+6)%7)}
+function holidaysIn(i){const out=[];for(let k=0;k<7;k++){const d=addD(wStart(i),k);if(HOL[d])out.push([d,HOL[d]])}return out}
+
+/* ---------- métricas ---------- */
+const minsBy=(kind,until,from)=>S.sessions.filter(s=>s.kind===kind&&(!until||s.date<=until)&&(!from||s.date>=from)).reduce((a,s)=>a+(Number(s.min)||0),0);
+function plannedTo(T){let h=0;W.forEach((_,i)=>{const s=wStart(i),e=wEnd(i);if(e<=T)h+=weekTargetH(i);else if(s<=T){const ad=awsDays();if(ad.length){const done=ad.filter(d=>dateOfTask(i,d)<=T).length;h+=weekTargetH(i)*done/ad.length}}});return h}
+function taskDone(i,j,T){const v=wkS(W[i].k).d[j];return v&&(!T||v<=T)}
+function contentPct(T){let t=0,d=0;for(let i=1;i<=14;i++){tasks(i).forEach((_,j)=>{t++;if(taskDone(i,j,T))d++})}return t?d/t*100:0}
+function planPct(){let t=0,d=0;W.forEach((_,i)=>tasks(i).forEach((_,j)=>{t++;if(taskDone(i,j))d++}));return t?Math.round(d/t*100):0}
+function fullSims(T){return S.sims.filter(x=>x.full&&(!T||x.date<=T)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+function domAcc(T){const r={1:[0,0],2:[0,0],3:[0,0],4:[0,0]};S.quiz.filter(q=>!T||q.date<=T).forEach(q=>Object.entries(q.by||{}).forEach(([d,v])=>{if(r[d]){r[d][0]+=v[0];r[d][1]+=v[1]}}));return r}
+function readiness(T){T=T||today();
+ const fs=fullSims(T),last=fs.slice(-3),avg=last.length?last.reduce((a,x)=>a+x.ok/x.tot*100,0)/last.length:null;
+ const sim=avg==null?0:clamp((avg-50)/35,0,1)*100;
+ const cont=contentPct(T);
+ const da=domAcc(T);const accs=[1,2,3,4].map(d=>da[d][1]>=5?da[d][0]/da[d][1]*100:0);const worst=Math.min(...accs);const dom=clamp((worst-50)/35,0,1)*100;
+ const pl=plannedTo(T),hrs=pl>0?clamp(minsBy("aws",T)/60/pl,0,1)*100:(minsBy("aws",T)>0?100:0);
+ const errsT=S.errs.filter(e=>e.date<=T),res=errsT.filter(e=>e.doneAt&&e.doneAt<=T).length;const er=errsT.length?res/errsT.length*100:(fs.length?100:0);
+ let idx=.5*sim+.2*cont+.15*dom+.1*hrs+.05*er;const capped=fs.length<2&&idx>79;if(fs.length<2)idx=Math.min(idx,79);
+ return{idx:Math.round(idx),avg,nFull:fs.length,capped,parts:[["Simulados completos",sim,.5,avg==null?"nenhum ainda":Math.round(avg)+"% de média"],["Conteúdo concluído",cont,.2,Math.round(cont)+"% das sessões"],["Pior domínio no app",dom,.15,accs.some(a=>a>0)?Math.round(worst)+"% de acerto":"sem dados"],["Horas em dia",hrs,.1,Math.round(hrs)+"% do previsto"],["Erros revisados",er,.05,errsT.length?res+" de "+errsT.length:"nenhum erro"]]}}
+function verdict(r){if(r.idx>=80)return{c:"ok",b:"Pode marcar",t:"Você está pronto para marcar a prova."};if(r.idx>=65)return{c:"warn",b:"Quase lá",t:"Marque a prova para daqui a 3 ou 4 semanas."};return{c:"bad",b:"Ainda não",t:"Ainda não é hora de marcar a prova."}}
+function streak(){const days=new Set(S.sessions.map(s=>s.date));let d=today(),n=0;if(!days.has(d))d=addD(d,-1);while(days.has(d)){n++;d=addD(d,-1)}return n}
+
+/* ---------- gráficos ---------- */
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+function inkColor(){return getComputedStyle(document.body).color}
+function lineChart(svg,{labels,series,yMax,yMin=0,bands=[],refs=[],unit=""}){const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:40,r:14,t:12,b:28};const n=labels.length;if(!n){svg.innerHTML="";return}
+ const X=i=>P.l+(n===1?0.5:i/(n-1))*(Wd-P.l-P.r),Y=v=>P.t+(yMax-v)/(yMax-yMin)*(H-P.t-P.b);const ink=inkColor();let g="";
+ bands.forEach(b=>g+=`<rect x="${P.l}" y="${Y(b.to)}" width="${Wd-P.l-P.r}" height="${Y(b.from)-Y(b.to)}" fill="${b.c}" opacity="${b.o||.3}"/>`);
+ const ticks=[yMin,(yMin+yMax)/2,yMax,...refs];[...new Set(ticks)].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${refs.includes(v)?.45:.12}" ${refs.includes(v)?'stroke-dasharray="4 4"':""}/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${Math.round(v)}${unit}</text>`);
+ const step=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((Wd-P.l)/46))));labels.forEach((l,i)=>{if(i%step===0||i===n-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" opacity=".7">${esc(l)}</text>`});
+ series.forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:[X(i),Y(clamp(v,yMin,yMax))]).filter(Boolean);if(!pts.length)return;const col=s.c||ink;if(pts.length>1)g+=`<polyline fill="none" stroke="${col}" stroke-width="${s.w||2.5}" ${s.dash?`stroke-dasharray="${s.dash}"`:""} points="${pts.map(p=>p.join(",")).join(" ")}"/>`;if(s.dots!==false)pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${s.r||3.5}" fill="${col}"/>`)});
+ svg.innerHTML=g}
+function weekBars(){const svg=$("ch-week");const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:32,r:8,t:10,b:28};const ci=weekIdx(today());
+ const data=W.map((_,i)=>[minsBy("aws",wEnd(i),wStart(i))/60,minsBy("outro",wEnd(i),wStart(i))/60,weekTargetH(i)]);const ymax=Math.max(4,...data.map(d=>Math.max(d[0]+d[1],d[2])))*1.1;
+ const bw=(Wd-P.l-P.r)/NW,Y=v=>P.t+(ymax-v)/ymax*(H-P.t-P.b);const ink=inkColor(),oc=css("--o")||"#a3a39c";let g="";
+ [0,Math.round(ymax/2),Math.floor(ymax)].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${v}h</text>`);
+ data.forEach(([a,o,t],i)=>{const x=P.l+i*bw+bw*.18,w=bw*.64;if(i===ci)g+=`<rect x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${H-P.t-P.b}" fill="currentColor" opacity=".06"/>`;
+  g+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" style="fill:var(--ink)"><title>Semana ${i}: ${fmtH(a*60)}h de AWS</title></rect><rect x="${x}" y="${Y(a+o)}" width="${w}" height="${Y(a)-Y(a+o)}" style="fill:var(--o)"><title>Semana ${i}: ${fmtH(o*60)}h de outros estudos</title></rect><line x1="${x-2}" x2="${x+w+2}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ffe600" stroke-width="3"/>`;
+  if(NW<=20&&(bw>18||i%2===0))g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" opacity="${i===ci?1:.7}" ${i===ci?'font-weight="700"':""}>${i}</text>`});
+ svg.innerHTML=g}
+function heatmap(){const el=$("hm");const t=today();const days={};S.sessions.forEach(s=>days[s.date]=(days[s.date]||0)+(Number(s.min)||0));let h='<span class="dl"></span>'+[1,2,3,4,5,6,0].map(d=>`<span class="dl">${DN[d][0]}</span>`).join("");
+ W.forEach((_,i)=>{h+=`<em>${i}</em>`;for(let k=0;k<7;k++){const d=addD(wStart(i),k),m=days[d]||0;const l=m===0?"":m<30?"l1":m<60?"l2":m<120?"l3":"l4";h+=`<i class="${l}${d===t?" t":""}" title="${br(d)}: ${m} min${HOL[d]?" · "+esc(HOL[d]):""}"></i>`}});
+ el.style.gridTemplateColumns=`1.2em repeat(${NW},minmax(10px,1fr))`;el.innerHTML=h}
+
+/* ---------- render ---------- */
+function renderSide(){const r=readiness();$("sf-idx").textContent=r.idx;$("sf-bar").style.width=r.idx+"%";const ex=S.cfg.exam;const dd=ex?diffD(today(),ex):null;$("sf-exam").textContent=ex?"Prova em "+brY(ex)+(dd>=0?" · faltam "+dd+" dias":""):"Prova: sem data"}
+
+function logForm(pre){return `<div class="timer"><b id="${pre}tm">00:00:00</b><button type="button" class="${S.timer?"":"pri"}" id="${pre}tb">${S.timer?"Parar e preencher":"Iniciar cronômetro"}</button>${S.timer?`<button type="button" class="ghost sm" id="${pre}tx">Descartar</button>`:""}</div>
+ <form class="log" id="${pre}f"><label>Data<input type="date" id="${pre}d" value="${today()}" required></label><label>Minutos<input type="number" id="${pre}m" min="5" max="600" step="5" placeholder="60"></label><label class="w2">Tipo<select id="${pre}k"><option value="aws">AWS (SAA-C03)</option><option value="outro">Outros estudos</option></select></label>
+ <div class="w4 chips" role="group" aria-label="Duração rápida">${[30,45,60,90,120].map(m=>`<button type="button" data-qm="${m}" aria-pressed="false">${m<60?m+" min":(m/60).toLocaleString("pt-BR")+"h"}</button>`).join("")}</div>
+ <label class="w4">Nota<input type="text" id="${pre}n" placeholder="Ex.: seção de VPC, 2 labs"></label><div class="w4"><button class="pri" type="submit">Registrar sessão</button> <span class="sm" id="${pre}msg" role="status"></span><div class="err" id="${pre}e"></div></div></form>`}
+function bindLog(pre){const f=$(pre+"f");if(!f)return;const k=$(pre+"k");const td=weekIdx(today());const dow=new Date().getDay();k.value=S.cfg.days[dow]==="outro"?"outro":"aws";
+ f.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{$(pre+"m").value=b.dataset.qm;f.querySelectorAll("[data-qm]").forEach(x=>x.setAttribute("aria-pressed",x===b));$(pre+"e").textContent=""});
+ $(pre+"m").oninput=()=>{$(pre+"e").textContent="";f.querySelectorAll("[data-qm]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.qm===$(pre+"m").value))};
+ f.onsubmit=e=>{e.preventDefault();const m=parseInt($(pre+"m").value),d=$(pre+"d").value;if(!d){$(pre+"e").textContent="Escolha a data.";return}if(isNaN(m)||m<5||m>600){$(pre+"e").textContent="Informe a duração em minutos, entre 5 e 600.";return}
+  S.sessions.push({id:uid(),date:d,min:m,kind:k.value,note:$(pre+"n").value.trim()});save();$(pre+"m").value="";$(pre+"n").value="";f.querySelectorAll("[data-qm]").forEach(x=>x.setAttribute("aria-pressed","false"));render(["dash","horas","side","evo","cron"]);const msg=$(pre+"msg");if(msg)msg.textContent="Sessão registrada."};
+ $(pre+"tb").onclick=()=>{if(S.timer){const m=Math.max(5,Math.round((Date.now()-S.timer.start)/60000));const start=S.timer;S.timer=null;save();render(["dash","horas"]);setTimeout(()=>{["d-","h-"].forEach(p=>{if($(p+"m")){$(p+"m").value=m;$(p+"d").value=ymd(new Date(start.start))}});const fm=$(pre+"m");if(fm)fm.focus()},0)}else{S.timer={start:Date.now()};save();render(["dash","horas"])}};
+ if($(pre+"tx"))$(pre+"tx").onclick=()=>{S.timer=null;save();render(["dash","horas"])}}
+setInterval(()=>{if(!S.timer)return;const s=Math.floor((Date.now()-S.timer.start)/1000);const t=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);["d-tm","h-tm"].forEach(id=>{const el=$(id);if(el)el.textContent=t})},1000);
+
+function taskRow(i,j,pre){const t=tasks(i)[j];const st=wkS(W[i].k);const id=pre+W[i].k+"-"+j;const d=dateOfTask(i,t.day);return `<div class="task"><input type="checkbox" id="${id}" data-wi="${i}" data-j="${j}"${st.d[j]?" checked":""}><label for="${id}">${t.day!=null?`<span class="when">${DN[t.day]} ${br(d)}${HOL[d]?" · "+esc(HOL[d]):""}</span><br>`:""}${esc(t.label.charAt(0).toUpperCase()+t.label.slice(1))}</label></div>`}
+function bindTasks(root){root.querySelectorAll("input[data-wi]").forEach(c=>c.onchange=()=>{const i=+c.dataset.wi,j=+c.dataset.j;const st=wkS(W[i].k);st.d[j]=c.checked?today():false;save();render(["dash","side","evo","cronpill"]);document.querySelectorAll(`input[data-wi="${i}"][data-j="${j}"]`).forEach(o=>o.checked=c.checked)})}
+
+function renderDash(){const t=today(),ci=weekIdx(t),dow=new Date().getDay();
+ const r=readiness(),v=verdict(r);$("g-val").textContent=r.idx;$("g-arc").setAttribute("stroke-dasharray",(r.idx/100*327).toFixed(1)+" 327");
+ const bd=$("r-badge");bd.className="badge "+v.c;bd.textContent=v.b;$("r-verdict").textContent=v.t;
+ const drag=r.parts.map(p=>[p[0],(100-p[1])*p[2]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>1).slice(0,2).map(x=>x[0].toLowerCase());
+ $("r-why").textContent=(r.capped?"O índice fica limitado a 79 até você fazer 2 simulados completos. ":"")+(drag.length?"O que mais pesa agora: "+drag.join(" e ")+".":"Tudo em dia.");
+ $("r-comp").innerHTML=r.parts.map(p=>`<div><span>${esc(p[0])} <span class="mut">${Math.round(p[2]*100)}%</span></span><span class="t"><i style="width:${Math.round(p[1])}%"></i></span><span class="xs mut">${Math.round(p[1])}</span></div>`).join("");
+ $("d-sub").textContent=ci<0?"O plano começa em "+brY(wStart(1))+", com a semana de largada a partir de "+brY(wStart(0))+".":ci>=NW?"As 18 semanas terminaram.":"Semana "+ci+" de 18 · "+W[ci].t;
+ let td="";if(ci<0||ci>=NW){const i=ci<0?0:NW-1;td=`<h3>${ci<0?"Próxima semana: largada":"Plano concluído"}</h3><p class="sub">${ci<0?"Começa em "+brY(wStart(0))+".":"Depois da prova, o próximo passo natural é a Developer Associate, com 50% de desconto."}</p>${ci<0?tasks(0).map((_,j)=>taskRow(0,j,"d-")).join(""):""}`}
+ else{const role=S.cfg.days[dow];const msg={aws:"Hoje é dia de AWS.",outro:"Hoje é dia dos outros estudos.",reserva:"Hoje é reserva: folga ou recuperar o que ficou para trás.",folga:"Hoje é folga."}[role];const wa=minsBy("aws",wEnd(ci),wStart(ci));
+  td=`<div class="xs mut">${DNL[dow].charAt(0).toUpperCase()+DNL[dow].slice(1)}, ${br(t)}${HOL[t]?" · "+esc(HOL[t]):""}</div><h3>${esc(msg)}</h3><p class="sub" style="margin-top:4px">Semana ${ci}: ${esc(W[ci].t)}</p>${tasks(ci).map((_,j)=>taskRow(ci,j,"d-")).join("")}<div class="sm" style="margin-top:8px">AWS nesta semana: <b>${fmtH(wa)}h</b> de ${weekTargetH(ci).toLocaleString("pt-BR")}h</div><div class="hbar"><i style="width:${clamp(pct(wa/60,weekTargetH(ci)),0,100)}%"></i></div>`}
+ $("today").innerHTML=td+`<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px" id="d-logwrap">${logForm("d-")}</div>`;bindTasks($("today"));bindLog("d-");
+ const ex=S.cfg.exam,dd=ex?diffD(t,ex):null;$("k-days").textContent=dd==null?"–":dd<0?"Feita":dd;$("k-days-t").textContent=ex?brY(ex)+(S.cfg.booked?" · agendada":" · não agendada"):"Defina em Configurações";$("k-days-t").className="tg "+(S.cfg.booked?"ok":"warn");
+ const ah=minsBy("aws")/60,pl=plannedTo(t);$("k-hours").textContent=fmtH(minsBy("aws"));const diff=ah-pl;$("k-hours-t").textContent=pl>0?(diff>=-0.25?"Em dia com o plano ("+fmtH(pl*60)+"h previstas)":fmtH(-diff*60)+"h abaixo do previsto até hoje"):"de "+planTotalH().toLocaleString("pt-BR")+"h no plano";$("k-hours-t").className="tg "+(pl>0?(diff>=-0.25?"ok":diff>=-2?"warn":"bad"):"");
+ const sk=streak();$("k-streak").textContent=sk+(sk===1?" dia":" dias");$("k-streak-t").textContent=S.sessions.length?"Total: "+new Set(S.sessions.map(s=>s.date)).size+" dias com estudo":"Registre sua primeira sessão";$("k-streak-t").className="tg";
+ const pp=planPct();$("k-plan").textContent=pp+"%";let tot=0,dn=0;W.forEach((_,i)=>tasks(i).forEach((_,j)=>{tot++;if(taskDone(i,j))dn++}));$("k-plan-t").textContent=dn+" de "+tot+" sessões marcadas";$("k-plan-t").className="tg";
+ const da=domAcc();$("dom-bars").innerHTML=[1,2,3,4].map(d=>{const[ok,n]=da[d];const p=n?pct(ok,n):null;return `<div class="bar"><span>${DOM[d].s} <span class="mut xs">${DOM[d].p}%</span></span><div class="t"><i style="width:${p||0}%"></i><s></s></div><b>${p==null?"–":p+"%"}</b></div>`}).join("")+`<p class="sm mut">${Object.keys(S.qs).length} de ${Q.length} questões já respondidas. <a href="#praticar">Praticar</a></p>`;
+ weekBars();heatmap();simChart()}
+function simChart(){const svg=$("ch-sim");const pts=S.sims.slice().sort((a,b)=>a.date<b.date?-1:1);if(!pts.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">Os simulados registrados aparecem aqui.</text>`;return}
+ lineChart(svg,{labels:pts.map(p=>br(p.date)),series:[{v:pts.map(p=>p.ok/p.tot*100),dots:true}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35}],refs:[72],unit:"%"})}
+
+function weeklySeries(){const ci=weekIdx(today());const last=ci<0?-1:Math.min(ci,NW-1);const rows=[];for(let i=0;i<=last;i++){const T=wEnd(i)<today()?wEnd(i):today();const r=readiness(T);const da=domAcc(T);const accs=[1,2,3,4].map(d=>da[d][1]?da[d][0]/da[d][1]*100:null);const valid=accs.map((a,k)=>[a,k+1]).filter(x=>x[0]!=null);const worst=valid.length?valid.sort((a,b)=>a[0]-b[0])[0]:null;
+ const sw=S.sims.filter(s=>s.date>=wStart(i)&&s.date<=wEnd(i));rows.push({i,T,r,accs,worst,aws:minsBy("aws",wEnd(i),wStart(i)),out:minsBy("outro",wEnd(i),wStart(i)),cum:minsBy("aws",T)/60,plan:plannedTo(T),sims:sw,open:S.errs.filter(e=>e.date<=T&&!(e.doneAt&&e.doneAt<=T)).length})}return rows}
+function renderEvo(){const rows=weeklySeries();const ci=weekIdx(today());
+ if(!rows.length){["ch-idx","ch-cum","ch-dom"].forEach(id=>$(id).innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">O histórico começa na semana de largada (${br(wStart(0))}).</text>`);$("evt").querySelector("tbody").innerHTML=`<tr><td colspan="8" class="empty">Ainda não há semanas no histórico.</td></tr>`}
+ else{const L=rows.map(r=>"S"+r.i);
+  lineChart($("ch-idx"),{labels:L,series:[{v:rows.map(r=>r.r.idx)}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35},{from:65,to:80,c:"#ffe600",o:.12}],refs:[65,80]});
+  lineChart($("ch-cum"),{labels:L,series:[{v:rows.map(r=>r.plan),dash:"5 5",w:2,dots:false},{v:rows.map(r=>r.cum)}],yMax:Math.max(4,...rows.map(r=>Math.max(r.plan,r.cum)))*1.1,unit:"h"});
+  const dash=["","6 4","2 4","10 4 2 4"];lineChart($("ch-dom"),{labels:L,series:[1,2,3,4].map((d,k)=>({v:rows.map(r=>r.accs[k]),dash:dash[k],r:2.5})),yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.25}],unit:"%"});
+  $("dom-leg").innerHTML=[1,2,3,4].map((d,k)=>`<span><svg width="26" height="10" style="vertical-align:middle;margin-right:5px"><line x1="0" x2="26" y1="5" y2="5" stroke="currentColor" stroke-width="2.5" ${dash[k]?`stroke-dasharray="${dash[k]}"`:""}/></svg>${DOM[d].s}</span>`).join("");
+  $("evt").querySelector("tbody").innerHTML=rows.slice().reverse().map(r=>`<tr${r.i===ci?' class="cur"':""}><td><b>${r.i}</b> <span class="xs mut">${br(wStart(r.i))}</span></td><td>${fmtH(r.aws)}h <span class="xs mut">/ ${weekTargetH(r.i).toLocaleString("pt-BR")}h</span></td><td>${(Math.round(r.cum*10)/10).toLocaleString("pt-BR")}h <span class="xs mut">/ ${(Math.round(r.plan*10)/10).toLocaleString("pt-BR")}h</span></td><td>${fmtH(r.out)}h</td><td>${r.sims.length?r.sims.map(s=>pct(s.ok,s.tot)+"%"+(s.full?"":"*")).join(", "):"–"}</td><td>${r.worst?DOM[r.worst[1]].s+" "+Math.round(r.worst[0])+"%":"–"}</td><td>${r.open}</td><td><b>${r.r.idx}</b></td></tr>`).join("")}
+ const ms=[];const ss=S.sessions.slice().sort((a,b)=>a.date<b.date?-1:1);if(ss.length)ms.push([ss[0].date,"Primeira sessão registrada"]);
+ let acc=0;for(const s of ss.filter(x=>x.kind==="aws")){acc+=Number(s.min)||0;if(acc>=1200){ms.push([s.date,"20 horas de AWS"]);break}}
+ acc=0;for(const s of ss.filter(x=>x.kind==="aws")){acc+=Number(s.min)||0;if(acc>=3000){ms.push([s.date,"50 horas de AWS"]);break}}
+ const fs=fullSims();if(fs.length)ms.push([fs[0].date,"Primeiro simulado completo"]);const f80=fs.find(x=>x.ok/x.tot>=.8);if(f80)ms.push([f80.date,"Primeiro simulado completo com 80% ou mais"]);
+ let c65=null,c80=null;rows.forEach(r=>{if(!c65&&r.r.idx>=65)c65=r.T;if(!c80&&r.r.idx>=80)c80=r.T});if(c65)ms.push([c65,"Índice de prontidão passou de 65"]);if(c80)ms.push([c80,"Índice de prontidão passou de 80"]);
+ let cd=null;for(let i=1;i<=14;i++)tasks(i).forEach((_,j)=>{const v=wkS(W[i].k).d[j];if(!v)cd="x";else if(cd!=="x"&&(!cd||v>cd))cd=v});if(cd&&cd!=="x")ms.push([cd,"Conteúdo das 14 semanas concluído"]);
+ if(S.cfg.booked&&S.cfg.bookedAt)ms.push([S.cfg.bookedAt,"Prova agendada"]);
+ ms.sort((a,b)=>a[0]<b[0]?-1:1);const pending=["Primeira sessão registrada","Primeiro simulado completo","Índice de prontidão passou de 80","Prova agendada"].filter(n=>!ms.some(m=>m[1]===n));
+ $("ms").innerHTML=ms.map(m=>`<li><span class="mut">${brY(m[0])}</span><span>${esc(m[1])}</span></li>`).join("")+pending.map(n=>`<li class="no"><span>Pendente</span><span>${esc(n)}</span></li>`).join("")}
+
+function matLinks(ids){return ids.map(id=>{if(id.startsWith("app:")){const d=id.slice(4);return `<a href="#praticar" data-pd="${d}">App: ${d==="all"?"questões mistas":DOM[d].s}</a>`}const m=MAT[id];return `<a href="${m.u}" target="_blank" rel="noopener">${esc(m.sh||m.t)}</a><span class="xs mut">${esc(m.by)}<span class="lang">${m.l}</span></span>`}).join("")}
+function bindPd(root){root.querySelectorAll("a[data-pd]").forEach(a=>a.onclick=()=>{qcfg.dom=a.dataset.pd;setTimeout(renderQuizCfg,0)})}
+
+function renderCron(){const ci=weekIdx(today());$("cr-sub").textContent="De "+brY(wStart(0))+" a "+brY(wEnd(NW-1))+" · meta de "+weekTargetH(1).toLocaleString("pt-BR")+"h de AWS por semana, "+planTotalH().toLocaleString("pt-BR")+"h no total.";
+ const lab={aws:"AWS",outro:"Outros",reserva:"Reserva",folga:"Folga"};$("rot").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${S.cfg.days[d]==="aws"?"aws":S.cfg.days[d]==="reserva"?"res":""}"><b>${DN[d]}</b>${lab[S.cfg.days[d]]} · ${dayH(d).toLocaleString("pt-BR")}h</div>`).join("");
+ $("weeks").innerHTML=W.map((w,i)=>{const st=wkS(w.k);const n=tasks(i).filter((_,j)=>st.d[j]).length,T=tasks(i).length;const hol=holidaysIn(i);const wa=minsBy("aws",wEnd(i),wStart(i));return `<details class="w${i===ci?" cur":""}" data-k="${w.k}"${i===ci||(ci<0&&i===0)?" open":""}>
+ <summary><div><div class="wn">Semana ${i}</div><div class="wd">${br(wStart(i))} a ${br(wEnd(i))}</div></div><div class="wtt">${esc(w.t)}</div>${hol.length?`<span class="pill hol">${esc(hol.map(h=>h[1]).filter((x,k,a)=>a.indexOf(x)===k).join(", "))}</span>`:"<span></span>"}<span class="pill${n===T?" done":""}" data-pill="${i}">${n===T?"Concluída":n+" de "+T}</span></summary>
+ <div class="wb"><div><div class="tags">${w.tp.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${w.nt?`<p class="note">${esc(w.nt)}</p>`:""}<div class="ml"><b class="sm">Materiais da semana</b>${matLinks([...w.b,...w.c,...w.p])}</div></div>
+ <div>${tasks(i).map((_,j)=>taskRow(i,j,"c-")).join("")}<div class="sm" style="margin-top:8px">AWS registrado: <b>${fmtH(wa)}h</b> de ${weekTargetH(i).toLocaleString("pt-BR")}h <a href="#horas" class="xs" data-hw="${i}">ver sessões</a></div><div class="hbar"><i style="width:${clamp(pct(wa/60,weekTargetH(i)),0,100)}%"></i></div>
+ <label for="n-${w.k}" class="sm" style="display:block;margin-top:12px;font-weight:600">Anotações</label><textarea id="n-${w.k}" data-n="${w.k}" placeholder="O que ficou difícil, dúvidas para levar ao grupo">${esc(st.n)}</textarea></div></div></details>`}).join("");
+ bindTasks($("weeks"));bindPd($("weeks"));$("weeks").querySelectorAll("textarea[data-n]").forEach(t=>t.oninput=()=>{wkS(t.dataset.n).n=t.value;save()});
+ $("weeks").querySelectorAll("a[data-hw]").forEach(a=>a.onclick=()=>{hFilter=a.dataset.hw;setTimeout(renderHoras,0)})}
+function renderPills(){W.forEach((w,i)=>{const el=document.querySelector(`[data-pill="${i}"]`);if(!el)return;const st=wkS(w.k);const T=tasks(i).length,n=tasks(i).filter((_,j)=>st.d[j]).length;el.textContent=n===T?"Concluída":n+" de "+T;el.classList.toggle("done",n===T)})}
+
+let hFilter="all";
+function renderHoras(){const box=$("logbox");if(!box.contains(document.activeElement)){box.innerHTML=logForm("h-");bindLog("h-")}
+ const t=today(),ci=weekIdx(t);const wa=ci>=0&&ci<NW?minsBy("aws",wEnd(ci),wStart(ci)):0,wo=ci>=0&&ci<NW?minsBy("outro",wEnd(ci),wStart(ci)):0;
+ $("h-sum").innerHTML=`<div><b>${fmtH(minsBy("aws"))}h</b>AWS no total</div><div><b>${fmtH(minsBy("outro"))}h</b>Outros no total</div><div><b>${fmtH(wa)}h</b>AWS nesta semana</div><div><b>${fmtH(wo)}h</b>Outros nesta semana</div><div><b>${S.sessions.length}</b>sessões</div>`;
+ const sel=$("h-filter");sel.innerHTML=`<option value="all">Todas as sessões</option>`+W.map((w,i)=>`<option value="${i}">Semana ${i} (${br(wStart(i))} a ${br(wEnd(i))})</option>`).join("")+`<option value="out">Fora do plano</option>`;sel.value=hFilter;sel.onchange=()=>{hFilter=sel.value;renderHoras()};
+ let l=S.sessions.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);if(hFilter!=="all")l=l.filter(s=>{const i=weekIdx(s.date);return hFilter==="out"?(i<0||i>=NW):String(i)===hFilter});
+ const tb=$("st").querySelector("tbody");if(tb.contains(document.activeElement)&&document.activeElement.tagName!=="BUTTON")return;
+ tb.innerHTML=l.length?l.map(s=>{const i=weekIdx(s.date);return `<tr data-sid="${esc(s.id)}"><td class="d"><input type="date" data-f="date" value="${esc(s.date)}" aria-label="Data"></td><td class="n"><input type="number" data-f="min" min="5" max="600" step="5" value="${esc(s.min)}" aria-label="Minutos"></td><td class="k"><select data-f="kind" aria-label="Tipo"><option value="aws"${s.kind==="aws"?" selected":""}>AWS</option><option value="outro"${s.kind==="outro"?" selected":""}>Outros</option></select></td><td><input type="text" data-f="note" value="${esc(s.note)}" aria-label="Nota" placeholder="Nota"></td><td class="xs mut">${i<0||i>=NW?"fora do plano":"Semana "+i}</td><td><button class="ghost sm" data-del="1">Apagar</button></td></tr>`}).join(""):`<tr><td colspan="6" class="empty">Nenhuma sessão ${hFilter==="all"?"registrada ainda. Use o cronômetro ou informe a duração acima.":"neste filtro."}</td></tr>`;
+ tb.querySelectorAll("tr[data-sid]").forEach(tr=>{const s=S.sessions.find(x=>x.id===tr.dataset.sid);tr.querySelectorAll("[data-f]").forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f;let v=inp.value;if(f==="min"){v=parseInt(v);if(isNaN(v)||v<5||v>600){inp.value=s.min;return}}if(f==="date"&&!v){inp.value=s.date;return}s[f]=v;save();render(["dash","side","evo","cron"]);if(f==="date"){const td=tr.querySelector("td.xs");const i=weekIdx(v);td.textContent=i<0||i>=NW?"fora do plano":"Semana "+i}});
+  tr.querySelector("[data-del]").onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S.sessions=S.sessions.filter(x=>x.id!==s.id);save();render(["dash","side","evo","cron","horas"])}else{b.dataset.c="1";b.textContent="Confirmar"}}})}
+
+/* ---------- praticar ---------- */
+const qcfg={dom:"all",n:"10",timed:false};let qs=null,tick=null;
+function pickQs(dom,n){let pool=Q.filter(q=>dom==="all"||String(q.d)===dom);const sc=q=>{const v=S.qs[q.id];return v?(v.s-v.r>0?1:2)+Math.random():Math.random()};pool=pool.map(q=>[sc(q),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return n==="all"?pool:pool.slice(0,+n)}
+function renderQuizCfg(){if(tick){clearInterval(tick);tick=null}qs=null;const lq=S.quiz[S.quiz.length-1];
+ $("qz").innerHTML=`<div class="cfg"><label>Domínio<select id="qd"><option value="all">Todos os domínios</option>${[1,2,3,4].map(d=>`<option value="${d}">${DOM[d].n} (${Q.filter(q=>q.d===d).length})</option>`).join("")}</select></label><label>Quantidade<select id="qn"><option value="10">10 questões</option><option value="20">20 questões</option><option value="all">Todas do filtro</option></select></label><label class="ck"><input type="checkbox" id="qt"> Cronometrado (2 min por questão)</label></div><button class="pri" id="qgo">Começar</button>${lq?`<p class="sm mut" style="margin-top:14px">Última rodada: ${esc(brY(lq.date))}, ${pct(lq.ok,lq.tot)}% de acerto.</p>`:""}`;
+ $("qd").value=qcfg.dom;$("qn").value=qcfg.n;$("qt").checked=qcfg.timed;$("qd").onchange=e=>qcfg.dom=e.target.value;$("qn").onchange=e=>qcfg.n=e.target.value;$("qt").onchange=e=>qcfg.timed=e.target.checked;
+ $("qgo").onclick=()=>{const list=pickQs(qcfg.dom,qcfg.n);qs={list,ans:list.map(()=>[]),i:0,start:Date.now(),limit:qcfg.timed?list.length*120:0,dom:qcfg.dom};if(qs.limit)tick=setInterval(updTimer,1000);renderQ()}}
+function updTimer(){if(!qs||!qs.limit)return;const left=qs.limit-Math.floor((Date.now()-qs.start)/1000);if(left<=0){finishQ();return}const el=$("qtime");if(el)el.textContent=Math.floor(left/60)+":"+pad(left%60)}
+function renderQ(){const q=qs.list[qs.i];const multi=q.a.length>1;const sel=qs.ans[qs.i];
+ $("qz").innerHTML=`<div class="qhead"><span>Questão ${qs.i+1} de ${qs.list.length} · ${DOM[q.d].n}</span>${qs.limit?`<span>Tempo restante <b id="qtime"></b></span>`:""}</div><div class="qtext">${esc(q.q)}</div>${multi?`<p class="sm mut">Escolha ${q.a.length} alternativas.</p>`:""}<div class="qopts">${q.o.map((o,j)=>`<label class="qopt"><input type="${multi?"checkbox":"radio"}" name="qo" value="${j}"${sel.includes(j)?" checked":""}><span>${esc(o)}</span></label>`).join("")}</div><div class="qnav"><button id="qp"${qs.i===0?" disabled":""}>Anterior</button>${qs.i<qs.list.length-1?`<button class="pri" id="qx">Próxima</button>`:`<button class="pri" id="qf">Finalizar e ver resultado</button>`}<button class="ghost" id="qa">Desistir</button></div><div class="err" id="qerr"></div>`;
+ updTimer();$("qz").querySelectorAll("input[name=qo]").forEach(inp=>inp.onchange=()=>{qs.ans[qs.i]=[...$("qz").querySelectorAll("input[name=qo]:checked")].map(x=>+x.value);$("qerr").textContent=""});
+ $("qp").onclick=()=>{qs.i--;renderQ()};if($("qx"))$("qx").onclick=()=>{qs.i++;renderQ()};
+ if($("qf"))$("qf").onclick=()=>{const nb=qs.ans.filter(a=>!a.length).length;if(nb&&!$("qf").dataset.ok){$("qerr").textContent=nb+" questão(ões) em branco contam como erro. Clique de novo para finalizar assim mesmo.";$("qf").dataset.ok="1";return}finishQ()};$("qa").onclick=renderQuizCfg}
+function finishQ(){if(tick){clearInterval(tick);tick=null}const r=qs;qs=null;let ok=0;const by={};const secs=Math.round((Date.now()-r.start)/1000);const t=today();
+ r.list.forEach((q,j)=>{const right=r.ans[j].slice().sort().join()===q.a.slice().sort().join();if(right)ok++;by[q.d]=by[q.d]||[0,0];by[q.d][1]++;if(right)by[q.d][0]++;const v=S.qs[q.id]||{s:0,r:0};v.s++;if(right)v.r++;S.qs[q.id]=v;if(!right&&!S.errs.some(e=>e.qid===q.id&&!e.done))S.errs.push({id:uid(),qid:q.id,date:t,dom:q.d,src:"Banco do app",txt:q.q,why:"",done:false,doneAt:null})});
+ S.quiz.push({id:uid(),date:t,dom:r.dom,ok,tot:r.list.length,secs,by});save();
+ $("qz").innerHTML=`<div class="big">${pct(ok,r.list.length)}%</div><p>${ok} de ${r.list.length} certas em ${Math.floor(secs/60)} min ${pad(secs%60)} s. ${r.list.length-ok?"As erradas foram para o caderno de erros.":"Nenhum erro."}</p><div class="qnav" style="margin:14px 0 8px"><button class="pri" id="qagain">Nova rodada</button><a href="#erros">Ir ao caderno de erros</a></div>`+r.list.map((q,j)=>{const a=r.ans[j],right=a.slice().sort().join()===q.a.slice().sort().join();return `<div class="res"><div class="${right?"okk":"no"}">${j+1}. ${right?"Certa":"Errada"}</div><div style="font-weight:500;margin:4px 0">${esc(q.q)}</div><div class="sm">Resposta certa: <b>${q.a.map(i=>esc(q.o[i])).join(" + ")}</b></div>${!right?`<div class="sm mut">Sua resposta: ${a.length?a.map(i=>esc(q.o[i])).join(" + "):"em branco"}</div>`:""}<p class="sm" style="margin:6px 0 0">${esc(q.e)}</p></div>`}).join("");
+ $("qagain").onclick=renderQuizCfg;render(["dash","side","evo","sims","errs"])}
+
+/* ---------- simulados e erros ---------- */
+function renderSims(){const tb=$("simt").querySelector("tbody");const l=S.sims.slice().sort((a,b)=>a.date<b.date?1:-1);
+ tb.innerHTML=l.length?l.map(s=>`<tr><td>${esc(brY(s.date))}</td><td>${esc(s.src)}${s.name?`<br><span class="xs mut">${esc(s.name)}</span>`:""}</td><td><b>${pct(s.ok,s.tot)}%</b> <span class="xs mut">${esc(s.ok)}/${esc(s.tot)}${s.min?" · "+esc(s.min)+" min":""}</span></td><td>${s.full?"Completo":"Parcial"}</td><td class="sm">${esc(s.note)}</td><td><button class="ghost sm" data-del="${esc(s.id)}">Apagar</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhum simulado registrado. O primeiro completo está previsto para a semana 15.</td></tr>`;
+ tb.querySelectorAll("button[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.c){S.sims=S.sims.filter(x=>x.id!==b.dataset.del);save();render(["sims","dash","side","evo"])}else{b.dataset.c="1";b.textContent="Confirmar"}});
+ const qt=$("quizt").querySelector("tbody");const ql=S.quiz.slice().reverse();qt.innerHTML=ql.length?ql.map(x=>`<tr><td>${esc(brY(x.date))}</td><td>${x.dom==="all"?"Todos":esc(DOM[x.dom]?.s)}</td><td><b>${pct(x.ok,x.tot)}%</b> <span class="xs mut">${x.ok}/${x.tot}</span></td><td>${Math.floor(x.secs/60)} min</td></tr>`).join(""):`<tr><td colspan="4" class="empty">Nenhuma rodada no app ainda.</td></tr>`}
+$("s-date").value=today();
+$("simf").onsubmit=e=>{e.preventDefault();const ok=parseInt($("s-ok").value),tot=parseInt($("s-tot").value);if(isNaN(ok)||isNaN(tot)||tot<1||ok<0||ok>tot){$("s-err").textContent="Confira os acertos: precisam estar entre 0 e o total de questões.";return}if(!$("s-date").value){$("s-err").textContent="Escolha a data.";return}$("s-err").textContent="";
+ S.sims.push({id:uid(),date:$("s-date").value,src:$("s-src").value,ok,tot,min:$("s-min").value||"",full:$("s-full").checked,name:$("s-name").value.trim(),note:$("s-note").value.trim()});save();["s-ok","s-min","s-name","s-note"].forEach(i=>$(i).value="");render(["sims","dash","side","evo"])};
+["s-ok","s-tot"].forEach(i=>$(i).oninput=()=>$("s-err").textContent="");
+let ef="pend";
+function renderErrs(){const l=S.errs.filter(e=>ef==="all"||(ef==="done"?e.done:!e.done)).slice().reverse();
+ $("elist").innerHTML=l.length?l.map(e=>{const q=e.qid&&QMAP[e.qid];return `<div class="ei${e.done?" done":""}"><input type="checkbox" data-ed="${esc(e.id)}" aria-label="Marcar como revisado"${e.done?" checked":""}><div><div class="xs mut">${esc(brY(e.date))} · ${esc(DOM[e.dom]?.s||"")} · ${esc(e.src)}${e.doneAt?" · revisado em "+esc(br(e.doneAt)):""}</div><div class="eq">${esc(e.txt)}</div>${q?`<div class="ea">Certa: <b>${q.a.map(i=>esc(q.o[i])).join(" + ")}</b>. <span class="mut">${esc(q.e)}</span></div>`:""}<textarea data-ew="${esc(e.id)}" placeholder="Com suas palavras: por que a certa é a certa?">${esc(e.why)}</textarea></div><button class="ghost sm" data-ex="${esc(e.id)}">Apagar</button></div>`}).join(""):`<p class="empty">${ef==="pend"?"Nenhum erro pendente.":"Nada aqui ainda."}</p>`;
+ $("elist").querySelectorAll("input[data-ed]").forEach(c=>c.onchange=()=>{const e=S.errs.find(x=>x.id===c.dataset.ed);if(e){e.done=c.checked;e.doneAt=c.checked?today():null;save();render(["errs","dash","side","evo"])}});
+ $("elist").querySelectorAll("textarea[data-ew]").forEach(t=>t.oninput=()=>{const e=S.errs.find(x=>x.id===t.dataset.ew);if(e){e.why=t.value;save()}});
+ $("elist").querySelectorAll("button[data-ex]").forEach(b=>b.onclick=()=>{if(b.dataset.c){S.errs=S.errs.filter(x=>x.id!==b.dataset.ex);save();render(["errs","dash","side","evo"])}else{b.dataset.c="1";b.textContent="Confirmar"}})}
+document.querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>{ef=b.dataset.ef;document.querySelectorAll("[data-ef]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderErrs()});
+$("errf").onsubmit=e=>{e.preventDefault();const t=$("e-txt").value.trim();if(!t){$("e-err").textContent="Descreva o que você errou.";return}$("e-err").textContent="";S.errs.push({id:uid(),qid:null,date:today(),dom:+$("e-dom").value,src:$("e-src").value.trim()||"Simulado externo",txt:t,why:$("e-why").value.trim(),done:false,doneAt:null});save();["e-txt","e-why","e-src"].forEach(i=>$(i).value="");render(["errs","dash","side","evo"])};
+$("e-txt").oninput=()=>$("e-err").textContent="";
+
+/* ---------- materiais ---------- */
+function renderMats(){const ci=weekIdx(today());$("grid").querySelector("tbody").innerHTML=W.map((w,i)=>`<tr${i===ci?' class="cur"':""}><td>${i}<br><span class="xs mut" style="font-weight:400">${br(wStart(i))}</span></td><td>${esc(w.t)}</td><td><div class="ml">${matLinks(w.b)}</div></td><td><div class="ml">${matLinks(w.c)}</div></td><td><div class="ml">${matLinks(w.p)}</div></td></tr>`).join("");bindPd($("grid"));
+ $("m-cat").innerHTML=Object.entries(MGRP).map(([g,gn])=>`<h3 class="mgrp">${gn}</h3><div class="mats">${Object.entries(MAT).filter(([,m])=>m.g===g).map(([id,m])=>`<div class="mat${g==="k"?" key":""}"><span class="k">${esc(m.why)}<span class="lang">${m.l}</span></span><h3><a href="${m.u}" target="_blank" rel="noopener">${esc(m.t)}</a></h3><span class="xs mut">${esc(m.by)}</span><span class="sm">${esc(m.d)}</span><label class="own"><input type="checkbox" data-m="${id}"${S.mats[id]?" checked":""}> ${g==="k"||g==="o"?"Já tenho":"Já usei"}</label></div>`).join("")}</div>`).join("")+`<p class="sm mut" style="margin-top:22px">Notas e avaliações vistas em 16/12/2026. Nos vídeos marcados como Dublado, escolha no player: Configurações, Faixa de áudio, Português.</p>`;
+ $("m-cat").querySelectorAll("input[data-m]").forEach(c=>c.onchange=()=>{S.mats[c.dataset.m]=c.checked;save()})}
+document.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-mt]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("m-grade").hidden=b.dataset.mt!=="grade";$("m-cat").hidden=b.dataset.mt!=="cat"});
+
+/* ---------- configurações ---------- */
+function renderCfg(){const c=S.cfg;$("c-start").value=c.start;$("c-exam").value=c.exam||"";$("c-wd").value=c.wdH;$("c-we").value=c.weH;$("c-place").value=c.place;$("c-booked").checked=!!c.booked;
+ $("c-dates-info").textContent="Largada em "+brY(wStart(0))+" · semana 18 termina em "+brY(wEnd(NW-1))+" · data sugerida para a prova: "+brY(sugExam(c.start))+".";
+ $("c-target").innerHTML="Meta de AWS: <b>"+weekTargetH(1).toLocaleString("pt-BR")+"h por semana</b>, "+planTotalH().toLocaleString("pt-BR")+"h no plano inteiro. Uma Associate costuma pedir de 60 a 90 horas.";
+ $("c-days").innerHTML=[1,2,3,4,5,6,0].map(d=>`<label>${DN[d]}<select data-day="${d}"><option value="aws">AWS</option><option value="outro">Outros</option><option value="reserva">Reserva</option><option value="folga">Folga</option></select></label>`).join("");
+ $("c-days").querySelectorAll("select").forEach(s=>{s.value=c.days[s.dataset.day];s.onchange=()=>{c.days[s.dataset.day]=s.value;save();render()}});
+ $("b-last").textContent=c.lastBackup?new Date(c.lastBackup).toLocaleString("pt-BR"):"nunca"}
+$("c-start").onchange=e=>{const v0=e.target.value;if(!v0)return;const m=monday(v0);S.cfg.start=m;save();render();$("c-shift-msg").textContent=m!==v0?"Ajustei para a segunda-feira, "+brY(m)+".":""};
+$("c-exam").onchange=e=>{S.cfg.exam=e.target.value;save();render(["side","dash","cfg"])};
+$("c-suggest").onclick=()=>{S.cfg.exam=sugExam(S.cfg.start);save();render()};
+const shift=n=>{S.cfg.start=addD(S.cfg.start,7*n);if(S.cfg.exam)S.cfg.exam=addD(S.cfg.exam,7*n);save();render();$("c-shift-msg").textContent="Plano "+(n>0?"adiado":"adiantado")+" em 1 semana. As sessões já registradas continuam nas datas em que aconteceram."};
+$("c-shift").onclick=()=>shift(1);$("c-unshift").onclick=()=>shift(-1);
+["c-wd","c-we"].forEach(id=>$(id).onchange=e=>{const v=parseFloat(e.target.value);if(isNaN(v)||v<=0){renderCfg();return}S.cfg[id==="c-wd"?"wdH":"weH"]=v;save();render()});
+$("c-place").onchange=e=>{S.cfg.place=e.target.value;save()};
+$("c-booked").onchange=e=>{S.cfg.booked=e.target.checked;S.cfg.bookedAt=e.target.checked?today():null;save();render(["dash","side","evo"])};
+const dump=()=>JSON.stringify(Object.assign({},S,{timer:null,exportedAt:new Date().toISOString(),app:"estudos-saa-c03"}),null,1);
+const msg=(t,bad)=>{$("b-msg").textContent=t;$("b-msg").style.color=bad?"var(--bad)":""};
+$("b-exp").onclick=()=>{try{S.cfg.lastBackup=Date.now();save();const b=new Blob([dump()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="backup-saa-c03-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg("Backup baixado. Guarde o arquivo num lugar seguro, fora do repositório.");renderCfg()}catch(e){msg("O download não funcionou aqui. Use Copiar backup.",true)}};
+$("b-copy").onclick=async()=>{try{await navigator.clipboard.writeText(dump());S.cfg.lastBackup=Date.now();save();renderCfg();msg("Backup copiado. Cole num arquivo de texto e salve.")}catch(e){$("b-txt").value=dump();$("b-txt").closest("details").open=true;msg("Não consegui copiar sozinho: o backup está na caixa abaixo.",true)}};
+function importTxt(t){try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;let n;if(d.v===2&&d.cfg)n=normalize(d);else if(d.profile&&Array.isArray(d.sims))n=fromV1(d);else throw 0;delete n.exportedAt;delete n.app;n.timer=null;S=n;save();render();msg("Backup importado. Tudo foi atualizado.")}catch(e){msg("Esse arquivo não parece um backup desta plataforma. Nada foi alterado.",true)}}
+$("b-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(importTxt);e.target.value=""};
+$("b-paste").onclick=()=>importTxt($("b-txt").value);
+$("b-reset").onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c="1";b.textContent="Tem certeza? Clique de novo para apagar tudo";return}S=blank();save();render();b.dataset.c="";b.textContent="Apagar todos os dados deste navegador";msg("Dados apagados. A plataforma recomeçou do zero.")};
+
+/* ---------- rotas ---------- */
+function render(parts){const all=!parts,p=new Set(parts||[]);const on=x=>all||p.has(x);if(on("side"))renderSide();if(on("dash"))renderDash();if(on("evo"))renderEvo();if(on("cron"))renderCron();else if(p.has("cronpill"))renderPills();if(on("horas"))renderHoras();if(all)renderQuizCfg();if(on("sims"))renderSims();if(on("errs"))renderErrs();if(all)renderMats();if(on("cfg")||all)renderCfg();save()}
+const VIEWS=["dashboard","evolucao","cronograma","horas","praticar","simulados","erros","materiais","config"];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"dashboard";document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="dashboard"){weekBars();simChart()}if(v==="evolucao")renderEvo();window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+$("d-log-btn").onclick=()=>{const el=$("d-logwrap");if(el){el.scrollIntoView({block:"center"});const m=$("d-m");if(m)m.focus()}};
+const ro=new ResizeObserver(()=>{const v=location.hash.slice(1)||"dashboard";if(v==="dashboard"){weekBars();simChart()}if(v==="evolucao")renderEvo()});ro.observe(document.querySelector("main"));
+addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{S=normalize(JSON.parse(e.newValue));render()}catch(_){}}});
+render();route();
+}
+</script>
+</body>
+</html>
