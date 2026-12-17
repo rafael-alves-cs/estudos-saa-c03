@@ -36,7 +36,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;ma
 
 <style>
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%;background:linear-gradient(to right,var(--side) 248px,transparent 248px)}
-aside{background:var(--side);color:#ededea;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px}
+aside{background:var(--side);color:#ededea;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;display:flex;flex-direction:column;padding:22px 14px}
 .brand{padding:0 10px 14px}.brand b{display:block;font-size:22px}.brand span{font-size:13px;color:#a1a19b}
 .thm{display:flex;align-items:center;gap:8px;margin:0 10px 16px;min-height:40px;padding:6px 12px;border:1px solid #3a3a37;border-radius:6px;background:transparent;color:#d6d6d1;font-weight:500;font-size:14px;width:calc(100% - 20px)}
 .thm:hover{background:#242422;color:#fff}.thm svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -49,7 +49,7 @@ aside nav a[aria-current=page]{background:#fff;color:#111110}
 .sfoot b{color:#fff;font-size:28px;display:block;line-height:1}
 .mini{height:6px;background:#2e2e2b;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--y)}
 #status{display:block;margin-top:10px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}.thm{order:3;margin:0;width:auto;flex:none;padding:6px 10px}.thm span{display:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;overflow:visible;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}.thm{order:3;margin:0;width:auto;flex:none;padding:6px 10px}.thm span{display:none}}
 @media(max-width:560px){aside nav a svg{display:none}.brand b{font-size:18px}}
 main{padding:clamp(16px,3vw,36px);max-width:1320px;width:100%}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
