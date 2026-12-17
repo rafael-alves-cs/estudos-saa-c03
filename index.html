@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--accent:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--h1:light-dark(#d4d4cf,#3f3f3b);--h2:light-dark(#9a9a94,#77776f);--h3:light-dark(#55554f,#b8b8b0);--h4:light-dark(#111110,#ededea)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f3,#0f1b2a);--card:light-dark(#ffffff,#192534);--ink:light-dark(#16191f,#e9ebed);--mut:light-dark(#5f6b7a,#9ba7b6);--pl:light-dark(#e3e7ec,#2a3a4d);--pl2:light-dark(#f1f3f5,#213043);--line:light-dark(#d1d6dd,#33445a);--side:#232f3e;--accent:light-dark(#ec7211,#ff9900);--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--h1:light-dark(#c9d1da,#3d5068);--h2:light-dark(#8d99a8,#5f6f84);--h3:light-dark(#4b5868,#a3b0bf);--h4:light-dark(#16191f,#e9ebed)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -36,18 +36,19 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;ma
 
 <style>
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%;background:linear-gradient(to right,var(--side) 248px,transparent 248px)}
-aside{background:var(--side);color:#ededea;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;display:flex;flex-direction:column;padding:22px 14px}
-.brand{padding:0 10px 14px}.brand b{display:block;font-size:22px}.brand span{font-size:13px;color:#a1a19b}
-.thm{display:flex;align-items:center;gap:8px;margin:0 10px 16px;min-height:40px;padding:6px 12px;border:1px solid #3a3a37;border-radius:6px;background:transparent;color:#d6d6d1;font-weight:500;font-size:14px;width:calc(100% - 20px)}
-.thm:hover{background:#242422;color:#fff}.thm svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{background:var(--side);color:#eef1f4;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#445467 transparent;display:flex;flex-direction:column;padding:22px 14px}
+.brand{padding:0 10px 14px}.brand b{display:block;font-size:22px}.brand span{font-size:13px;color:#aab7c4}
+.thm{display:flex;align-items:center;gap:8px;margin:0 10px 16px;min-height:40px;padding:6px 12px;border:1px solid #445467;border-radius:6px;background:transparent;color:#d5dbe1;font-weight:500;font-size:14px;width:calc(100% - 20px)}
+.thm:hover{background:#2f3d4f;color:#fff}.thm svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 aside nav{display:flex;flex-direction:column;gap:2px}
-aside nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;text-decoration:none;color:#d6d6d1;font-weight:500;font-size:15px;min-height:44px}
+aside nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;text-decoration:none;color:#d5dbe1;font-weight:500;font-size:15px;min-height:44px}
 aside nav a svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-aside nav a:hover{background:#242422;color:#fff}
-aside nav a[aria-current=page]{background:#fff;color:#111110}
-.sfoot{margin-top:auto;border-top:1px solid #2e2e2b;padding:16px 10px 0;font-size:13px;color:#a1a19b}
+aside nav a:hover{background:#2f3d4f;color:#fff}
+aside nav a[aria-current=page]{background:#fff;color:#16191f}
+aside :focus-visible{outline-color:#ff9900}
+.sfoot{margin-top:auto;border-top:1px solid #3a4a5e;padding:16px 10px 0;font-size:13px;color:#aab7c4}
 .sfoot b{color:#fff;font-size:28px;display:block;line-height:1}
-.mini{height:6px;background:#2e2e2b;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--accent)}
+.mini{height:6px;background:#3a4a5e;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--accent)}
 #status{display:block;margin-top:10px}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;overflow:visible;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}.thm{order:3;margin:0;width:auto;flex:none;padding:6px 10px}.thm span{display:none}}
 @media(max-width:560px){aside nav a svg{display:none}.brand b{font-size:18px}}
@@ -114,7 +115,7 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
 .logtop h3{font-size:22px}
 .tmr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--card);border-radius:10px;padding:16px 18px}
 .tmr b{font-size:clamp(34px,4vw,48px);font-variant-numeric:tabular-nums;line-height:1;min-width:5.2em}
-.tmr button{background:var(--accent);color:#111110;border-color:var(--accent)}.tmr button.ghost{background:transparent;color:var(--card);border-color:var(--mut)}
+.tmr button{background:var(--accent);color:#16191f;border-color:var(--accent)}.tmr button.ghost{background:transparent;color:var(--card);border-color:var(--mut)}
 .log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
 .log label{display:grid;gap:4px;font-size:13px;font-weight:600}.log .full{grid-column:1/-1}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -144,10 +145,10 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
   <div class="card c7 logcard" id="logcard"></div>
   <div class="card c5" id="today"></div>
   <div class="c12 kpis" id="kpis"></div>
-  <div class="card c8"><h3>Horas por semana</h3><p class="sub">Horas registradas em cada semana do plano. A marca amarela é a meta da semana.</p><svg class="ch" id="ch-week" height="230" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>Horas registradas</span><span><s style="background:var(--accent)"></s>Meta da semana</span></div></div>
-  <div class="card c4"><h3>Domínios da prova</h3><p class="sub">Acerto no banco de questões da plataforma. A marca amarela é 80%.</p><div id="dom-bars"></div></div>
+  <div class="card c8"><h3>Horas por semana</h3><p class="sub">Horas registradas em cada semana do plano. A marca laranja é a meta da semana.</p><svg class="ch" id="ch-week" height="230" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>Horas registradas</span><span><s style="background:var(--accent)"></s>Meta da semana</span></div></div>
+  <div class="card c4"><h3>Domínios da prova</h3><p class="sub">Acerto no banco de questões da plataforma. A marca laranja é 80%.</p><div id="dom-bars"></div></div>
   <div class="card c7"><h3>Dias de estudo</h3><p class="sub">Cada quadrado é um dia do plano. Quanto mais escuro, mais tempo de estudo.</p><div class="scroll"><div class="hm" id="hm"></div></div><div class="leg"><span>Menos</span><span><s style="background:var(--pl)"></s></span><span><s style="background:var(--h1)"></s></span><span><s style="background:var(--h2)"></s></span><span><s style="background:var(--h3)"></s></span><span><s style="background:var(--h4)"></s></span><span>Mais</span><span><s style="background:transparent;outline:2px solid var(--accent)"></s>Hoje</span></div></div>
-  <div class="card c5"><h3>Simulados</h3><p class="sub">Nota de cada simulado registrado. A faixa amarela vai de 80% a 100%.</p><svg class="ch" id="ch-sim" height="210" role="img" aria-label="Notas dos simulados"></svg></div>
+  <div class="card c5"><h3>Simulados</h3><p class="sub">Nota de cada simulado registrado. A faixa laranja vai de 80% a 100%.</p><svg class="ch" id="ch-sim" height="210" role="img" aria-label="Notas dos simulados"></svg></div>
  </div>
 </section>
 
@@ -178,7 +179,7 @@ details.w summary::-webkit-details-marker{display:none}
 .cal .ses{display:flex;gap:5px;align-items:flex-start;line-height:1.25}
 .cal .ses i{flex:none;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--ink);margin-top:2px}.cal .ses.ok i{background:var(--ink)}
 .cal .hol{color:var(--warn);font-weight:600}.cal .min{margin-top:auto;font-weight:700}
-.cal .exam{background:var(--accent);color:#111110;font-weight:700;border-radius:4px;padding:1px 6px;align-self:flex-start}
+.cal .exam{background:var(--accent);color:#16191f;font-weight:700;border-radius:4px;padding:1px 6px;align-self:flex-start}
 @media(max-width:760px){.cal .d{min-height:62px;padding:5px}.cal .ses span,.cal .hol{display:none}.cal .ses{display:inline-flex}.cal .d .n em{display:none}}
 </style>
 <section data-v="cronograma">
@@ -508,19 +509,19 @@ function streak(){const ds=new Set(S.sessions.map(s=>s.date));let d=today(),n=0;
 const ink=()=>getComputedStyle(document.body).color;
 function lineChart(svg,{labels,series,yMax,yMin=0,bands=[],refs=[],unit=""}){const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:42,r:14,t:12,b:28},n=labels.length;if(!n){svg.innerHTML="";return}
  const X=i=>P.l+(n===1?.5:i/(n-1))*(Wd-P.l-P.r),Y=v=>P.t+(yMax-v)/(yMax-yMin)*(H-P.t-P.b),c=ink();let g="";
- bands.forEach(b=>g+=`<rect x="${P.l}" y="${Y(b.to)}" width="${Wd-P.l-P.r}" height="${Y(b.from)-Y(b.to)}" fill="${b.c}" opacity="${b.o||.3}"/>`);
+ bands.forEach(b=>g+=`<rect x="${P.l}" y="${Y(b.to)}" width="${Wd-P.l-P.r}" height="${Y(b.from)-Y(b.to)}" style="fill:${b.c}" opacity="${b.o||.3}"/>`);
  [...new Set([yMin,Math.round((yMin+yMax)/2),Math.round(yMax),...refs])].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${refs.includes(v)?.45:.12}" ${refs.includes(v)?'stroke-dasharray="4 4"':""}/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${v}${unit}</text>`);
  const step=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((Wd-P.l)/46))));labels.forEach((l,i)=>{if(i%step===0||i===n-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" opacity=".7">${esc(l)}</text>`});
  series.forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:[X(i),Y(clamp(v,yMin,yMax))]).filter(Boolean);if(!pts.length)return;if(pts.length>1)g+=`<polyline fill="none" stroke="${c}" stroke-width="${s.w||2.5}" ${s.dash?`stroke-dasharray="${s.dash}"`:""} points="${pts.map(p=>p.join(",")).join(" ")}"/>`;if(s.dots!==false)pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${c}"/>`)});svg.innerHTML=g}
 function weekBars(){const svg=$("ch-week");const Wd=svg.clientWidth||600,H=+svg.getAttribute("height"),P={l:32,r:8,t:10,b:28},ci=weekIdx(today());
  const data=W.map((_,i)=>[minsTo(wEnd(i),wStart(i))/60,weekTargetH(i)]),ym=Math.max(4,...data.map(d=>Math.max(d[0],d[1])))*1.12,bw=(Wd-P.l-P.r)/NW,Y=v=>P.t+(ym-v)/ym*(H-P.t-P.b);let g="";
  [0,Math.round(ym/2),Math.floor(ym)].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${v}h</text>`);
- data.forEach(([a,t],i)=>{const x=P.l+i*bw+bw*.2,w=bw*.6;if(i===ci)g+=`<rect x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${H-P.t-P.b}" fill="currentColor" opacity=".06"/>`;g+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" rx="3" style="fill:var(--ink)"><title>Semana ${i}: ${nf(a)}h de ${nf(t)}h</title></rect><line x1="${x-3}" x2="${x+w+3}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ffe600" stroke-width="3"/><text x="${x+w/2}" y="${H-8}" text-anchor="middle" opacity="${i===ci?1:.7}" ${i===ci?'font-weight="700"':""}>${i}</text>`});svg.innerHTML=g}
+ data.forEach(([a,t],i)=>{const x=P.l+i*bw+bw*.2,w=bw*.6;if(i===ci)g+=`<rect x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${H-P.t-P.b}" fill="currentColor" opacity=".06"/>`;g+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" rx="3" style="fill:var(--ink)"><title>Semana ${i}: ${nf(a)}h de ${nf(t)}h</title></rect><line x1="${x-3}" x2="${x+w+3}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--accent)" stroke-width="3"/><text x="${x+w/2}" y="${H-8}" text-anchor="middle" opacity="${i===ci?1:.7}" ${i===ci?'font-weight="700"':""}>${i}</text>`});svg.innerHTML=g}
 function heatmap(){const el=$("hm"),t=today(),days={};S.sessions.forEach(s=>days[s.date]=(days[s.date]||0)+(Number(s.min)||0));let h='<span class="dl"></span>'+[1,2,3,4,5,6,0].map(d=>`<span class="dl">${DN[d][0]}</span>`).join("");
  W.forEach((_,i)=>{h+=`<em>${i}</em>`;for(let k=0;k<7;k++){const d=addD(wStart(i),k),m=days[d]||0,l=m===0?"":m<30?"l1":m<60?"l2":m<120?"l3":"l4";h+=`<i class="${l}${d===t?" t":""}" title="${br(d)}: ${m} min${HOL[d]?" · "+esc(HOL[d]):""}"></i>`}});
  el.style.gridTemplateColumns=`1.2em repeat(${NW},minmax(12px,1fr))`;el.innerHTML=h}
 function simChart(){const svg=$("ch-sim"),pts=S.sims.slice().sort((a,b)=>a.date<b.date?-1:1);if(!pts.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">Os simulados registrados aparecem aqui.</text>`;return}
- lineChart(svg,{labels:pts.map(p=>br(p.date)),series:[{v:pts.map(p=>p.ok/p.tot*100)}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35}],refs:[72],unit:"%"})}
+ lineChart(svg,{labels:pts.map(p=>br(p.date)),series:[{v:pts.map(p=>p.ok/p.tot*100)}],yMax:100,bands:[{from:80,to:100,c:"var(--accent)",o:.35}],refs:[72],unit:"%"})}
 
 /* ======== registro ======== */
 function logForm(pre,big){const wk=weekIdx(today()),wa=wk>=0&&wk<NW?minsTo(wEnd(wk),wStart(wk)):0,wt=wk>=0&&wk<NW?weekTargetH(wk):0,td=minsTo(today(),today());
@@ -662,7 +663,7 @@ function renderEvo(){const ci=weekIdx(today()),last=ci<0?-1:Math.min(ci,NW-1),ro
  for(let i=0;i<=last;i++){const T=wEnd(i)<today()?wEnd(i):today();rows.push({i,T,r:readiness(T),h:minsTo(wEnd(i),wStart(i))/60,cum:minsTo(T)/60,plan:plannedTo(T),q:qTotals(T).n,sims:S.sims.filter(s=>s.date>=wStart(i)&&s.date<=wEnd(i)),open:S.errs.filter(e=>e.date<=T&&!(e.doneAt&&e.doneAt<=T)).length})}
  if(!rows.length){["ch-idx","ch-cum","ch-q"].forEach(id=>$(id).innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">O histórico começa na largada (${br(wStart(0))}).</text>`);$("evt").querySelector("tbody").innerHTML=`<tr><td colspan="7" class="empty">Ainda não há semanas no histórico.</td></tr>`}
  else{const L=rows.map(r=>r.i===0?"L":"S"+r.i);
-  lineChart($("ch-idx"),{labels:L,series:[{v:rows.map(r=>r.r.idx)}],yMax:100,bands:[{from:80,to:100,c:"#ffe600",o:.35},{from:65,to:80,c:"#ffe600",o:.12}],refs:[65,80]});
+  lineChart($("ch-idx"),{labels:L,series:[{v:rows.map(r=>r.r.idx)}],yMax:100,bands:[{from:80,to:100,c:"var(--accent)",o:.35},{from:65,to:80,c:"var(--accent)",o:.12}],refs:[65,80]});
   lineChart($("ch-cum"),{labels:L,series:[{v:rows.map(r=>r.plan),dash:"5 5",w:2,dots:false},{v:rows.map(r=>r.cum)}],yMax:Math.max(4,...rows.map(r=>Math.max(r.plan,r.cum)))*1.1,unit:"h"});
   const qg=S.cfg.goalQ,qp=rows.map(r=>Math.round(qg*clamp((r.i-7)/3,0,1)));lineChart($("ch-q"),{labels:L,series:[{v:qp,dash:"5 5",w:2,dots:false},{v:rows.map(r=>r.q)}],yMax:Math.max(50,qg,...rows.map(r=>r.q))*1.05});
   $("evt").querySelector("tbody").innerHTML=rows.slice().reverse().map(r=>`<tr${r.i===ci?' class="cur"':""}><td><b>${r.i===0?"Largada":r.i}</b> <span class="xs mut">${br(wStart(r.i))}</span></td><td>${nf(r.h)}h <span class="xs mut">/ ${nf(weekTargetH(r.i))}h</span></td><td>${nf(r.cum)}h <span class="xs mut">/ ${nf(r.plan)}h</span></td><td>${r.q}</td><td>${r.sims.length?r.sims.map(s=>pct(s.ok,s.tot)+"%"+(s.re?" (refeito)":s.full?"":" (parcial)")).join(", "):"–"}</td><td>${r.open}</td><td><b>${r.r.idx}</b></td></tr>`).join("")}
