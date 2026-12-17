@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--y:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--h1:light-dark(#d4d4cf,#3f3f3b);--h2:light-dark(#9a9a94,#77776f);--h3:light-dark(#55554f,#b8b8b0);--h4:light-dark(#111110,#ededea)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#151514);--card:light-dark(#ffffff,#21211f);--ink:light-dark(#111110,#ededea);--mut:light-dark(#5d5d59,#a1a19b);--pl:light-dark(#e2e2de,#2e2e2b);--pl2:light-dark(#f0f0ec,#2a2a27);--line:light-dark(#d6d6d1,#363633);--side:#121211;--accent:#ffe600;--ok:light-dark(#1d7a3a,#6fd08c);--warn:light-dark(#9a6700,#f0c15a);--bad:light-dark(#b3261e,#ff8a80);--h1:light-dark(#d4d4cf,#3f3f3b);--h2:light-dark(#9a9a94,#77776f);--h3:light-dark(#55554f,#b8b8b0);--h4:light-dark(#111110,#ededea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -47,7 +47,7 @@ aside nav a:hover{background:#242422;color:#fff}
 aside nav a[aria-current=page]{background:#fff;color:#111110}
 .sfoot{margin-top:auto;border-top:1px solid #2e2e2b;padding:16px 10px 0;font-size:13px;color:#a1a19b}
 .sfoot b{color:#fff;font-size:28px;display:block;line-height:1}
-.mini{height:6px;background:#2e2e2b;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--y)}
+.mini{height:6px;background:#2e2e2b;border-radius:3px;margin:8px 0 12px;overflow:hidden}.mini i{display:block;height:100%;background:var(--accent)}
 #status{display:block;margin-top:10px}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside{height:auto;overflow:visible;position:sticky;z-index:20;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}.brand{padding:0 6px 0 0;flex:none}.brand span,.sfoot{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{flex:none;padding:8px 10px}aside nav a span{white-space:nowrap}.thm{order:3;margin:0;width:auto;flex:none;padding:6px 10px}.thm span{display:none}}
 @media(max-width:560px){aside nav a svg{display:none}.brand b{font-size:18px}}
@@ -65,7 +65,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .badge.ok{background:#d9f2e0;color:#14532d}.badge.warn{background:#fff3b0;color:#5c4400}.badge.bad{background:#fde0dd;color:#7a1d16}
 .bar8{height:8px;background:var(--pl);border-radius:4px;overflow:hidden}.bar8 i{display:block;height:100%;background:var(--ink);border-radius:4px}
 .lang{font-size:11px;font-weight:700;border:1px solid var(--line);padding:0 5px;border-radius:3px;margin-left:6px;white-space:nowrap}
-.note{font-size:15px;border-left:3px solid var(--y);padding-left:10px;margin:10px 0}
+.note{font-size:15px;border-left:3px solid var(--accent);padding-left:10px;margin:10px 0}
 .err{color:var(--bad);font-size:14px;margin-top:6px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{min-height:38px;padding:4px 14px;font-size:15px;border-color:var(--line);font-weight:500}
@@ -103,7 +103,7 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
 .rtxt{display:grid;gap:8px}.rtxt .v{font-weight:600;font-size:17px}
 .rtrack{position:relative;height:10px;background:var(--pl);border-radius:5px}
 .rtrack i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:5px}
-.rtrack s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--y);box-shadow:0 0 0 1px var(--card)}
+.rtrack s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);box-shadow:0 0 0 1px var(--card)}
 .rtick{position:relative;height:16px;font-size:12px;color:var(--mut)}.rtick span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .rstrip details{grid-column:1/-1}.rstrip summary{cursor:pointer;font-size:14px;color:var(--mut)}
 .comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
@@ -114,7 +114,7 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
 .logtop h3{font-size:22px}
 .tmr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--card);border-radius:10px;padding:16px 18px}
 .tmr b{font-size:clamp(34px,4vw,48px);font-variant-numeric:tabular-nums;line-height:1;min-width:5.2em}
-.tmr button{background:var(--y);color:#111110;border-color:var(--y)}.tmr button.ghost{background:transparent;color:var(--card);border-color:var(--mut)}
+.tmr button{background:var(--accent);color:#111110;border-color:var(--accent)}.tmr button.ghost{background:transparent;color:var(--card);border-color:var(--mut)}
 .log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
 .log label{display:grid;gap:4px;font-size:13px;font-weight:600}.log .full{grid-column:1/-1}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -126,11 +126,11 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
 .hm{display:grid;gap:3px;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
 .hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--pl);min-width:10px}
 .hm i.l1{background:var(--h1)}.hm i.l2{background:var(--h2)}.hm i.l3{background:var(--h3)}.hm i.l4{background:var(--h4)}
-.hm i.t{outline:2px solid var(--y);outline-offset:1px}
+.hm i.t{outline:2px solid var(--accent);outline-offset:1px}
 .hm em{font-style:normal;font-size:11px;color:var(--mut);text-align:center;line-height:1}.hm .dl{font-size:11px;color:var(--mut);display:flex;align-items:center}
 .dbar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
 .dbar .t{height:12px;background:var(--pl);position:relative;border-radius:6px;overflow:hidden}.dbar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px}
-.dbar .t s{position:absolute;top:0;bottom:0;width:2px;background:var(--y);left:80%}
+.dbar .t s{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);left:80%}
 </style>
 <section data-v="dashboard">
  <div class="top"><div><h1>Dashboard</h1><p id="d-sub"></p></div></div>
@@ -144,9 +144,9 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
   <div class="card c7 logcard" id="logcard"></div>
   <div class="card c5" id="today"></div>
   <div class="c12 kpis" id="kpis"></div>
-  <div class="card c8"><h3>Horas por semana</h3><p class="sub">Horas registradas em cada semana do plano. A marca amarela é a meta da semana.</p><svg class="ch" id="ch-week" height="230" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>Horas registradas</span><span><s style="background:var(--y)"></s>Meta da semana</span></div></div>
+  <div class="card c8"><h3>Horas por semana</h3><p class="sub">Horas registradas em cada semana do plano. A marca amarela é a meta da semana.</p><svg class="ch" id="ch-week" height="230" role="img" aria-label="Horas por semana"></svg><div class="leg"><span><s style="background:var(--ink)"></s>Horas registradas</span><span><s style="background:var(--accent)"></s>Meta da semana</span></div></div>
   <div class="card c4"><h3>Domínios da prova</h3><p class="sub">Acerto no banco de questões da plataforma. A marca amarela é 80%.</p><div id="dom-bars"></div></div>
-  <div class="card c7"><h3>Dias de estudo</h3><p class="sub">Cada quadrado é um dia do plano. Quanto mais escuro, mais tempo de estudo.</p><div class="scroll"><div class="hm" id="hm"></div></div><div class="leg"><span>Menos</span><span><s style="background:var(--pl)"></s></span><span><s style="background:var(--h1)"></s></span><span><s style="background:var(--h2)"></s></span><span><s style="background:var(--h3)"></s></span><span><s style="background:var(--h4)"></s></span><span>Mais</span><span><s style="background:transparent;outline:2px solid var(--y)"></s>Hoje</span></div></div>
+  <div class="card c7"><h3>Dias de estudo</h3><p class="sub">Cada quadrado é um dia do plano. Quanto mais escuro, mais tempo de estudo.</p><div class="scroll"><div class="hm" id="hm"></div></div><div class="leg"><span>Menos</span><span><s style="background:var(--pl)"></s></span><span><s style="background:var(--h1)"></s></span><span><s style="background:var(--h2)"></s></span><span><s style="background:var(--h3)"></s></span><span><s style="background:var(--h4)"></s></span><span>Mais</span><span><s style="background:transparent;outline:2px solid var(--accent)"></s>Hoje</span></div></div>
   <div class="card c5"><h3>Simulados</h3><p class="sub">Nota de cada simulado registrado. A faixa amarela vai de 80% a 100%.</p><svg class="ch" id="ch-sim" height="210" role="img" aria-label="Notas dos simulados"></svg></div>
  </div>
 </section>
@@ -158,7 +158,7 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
 .rot div{background:var(--card);padding:10px 4px;text-align:center;font-size:13px;border-radius:6px}.rot div.on{background:var(--ink);color:var(--card)}.rot b{display:block;font-size:15px}
 @media(max-width:600px){.rot{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .wl{display:grid;gap:10px}
-details.w{background:var(--card);border-radius:10px}details.w.cur{box-shadow:inset 5px 0 0 var(--y)}
+details.w{background:var(--card);border-radius:10px}details.w.cur{box-shadow:inset 5px 0 0 var(--accent)}
 details.w summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:6.5em minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px}
 details.w summary::-webkit-details-marker{display:none}
 .wn{font-weight:700;font-size:15px}.wd{font-size:13px;color:var(--mut)}.wtt{font-weight:600}
@@ -172,20 +172,20 @@ details.w summary::-webkit-details-marker{display:none}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .hd{font-size:13px;color:var(--mut);font-weight:600;padding:4px 6px}
 .cal .d{background:var(--card);border-radius:8px;min-height:104px;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:12px}
-.cal .d.out{opacity:.4}.cal .d.today{box-shadow:inset 0 0 0 2px var(--y)}
+.cal .d.out{opacity:.4}.cal .d.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .cal .d .n{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:4px}
 .cal .d .n em{font-style:normal;font-weight:500;color:var(--mut);font-size:11px}
 .cal .ses{display:flex;gap:5px;align-items:flex-start;line-height:1.25}
 .cal .ses i{flex:none;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--ink);margin-top:2px}.cal .ses.ok i{background:var(--ink)}
 .cal .hol{color:var(--warn);font-weight:600}.cal .min{margin-top:auto;font-weight:700}
-.cal .exam{background:var(--y);color:#111110;font-weight:700;border-radius:4px;padding:1px 6px;align-self:flex-start}
+.cal .exam{background:var(--accent);color:#111110;font-weight:700;border-radius:4px;padding:1px 6px;align-self:flex-start}
 @media(max-width:760px){.cal .d{min-height:62px;padding:5px}.cal .ses span,.cal .hol{display:none}.cal .ses{display:inline-flex}.cal .d .n em{display:none}}
 </style>
 <section data-v="cronograma">
  <div class="top"><div><h1>Cronograma</h1><p id="cr-sub"></p></div><a href="#config" class="sm">Mudar datas e rotina</a></div>
  <div class="vt" role="group" aria-label="Visualização"><button class="ghost" data-cv="sem" aria-pressed="true">Semanas</button><button class="ghost" data-cv="mes" aria-pressed="false">Mês</button></div>
  <div id="cv-sem"><div class="rot" id="rot"></div><div class="wl" id="weeks"></div></div>
- <div id="cv-mes" hidden><div class="vt"><button class="ghost sm" id="m-prev" aria-label="Mês anterior">‹</button><b id="m-title" style="font-size:20px;min-width:9em;text-align:center"></b><button class="ghost sm" id="m-next" aria-label="Próximo mês">›</button><button class="ghost sm" id="m-today">Hoje</button></div><div class="cal" id="cal"></div><div class="leg"><span><s style="border:1.5px solid var(--ink)"></s>Sessão planejada</span><span><s style="background:var(--ink)"></s>Sessão concluída</span><span><s style="background:var(--y)"></s>Prova</span><span>Em negrito: minutos registrados no dia</span></div></div>
+ <div id="cv-mes" hidden><div class="vt"><button class="ghost sm" id="m-prev" aria-label="Mês anterior">‹</button><b id="m-title" style="font-size:20px;min-width:9em;text-align:center"></b><button class="ghost sm" id="m-next" aria-label="Próximo mês">›</button><button class="ghost sm" id="m-today">Hoje</button></div><div class="cal" id="cal"></div><div class="leg"><span><s style="border:1.5px solid var(--ink)"></s>Sessão planejada</span><span><s style="background:var(--ink)"></s>Sessão concluída</span><span><s style="background:var(--accent)"></s>Prova</span><span>Em negrito: minutos registrados no dia</span></div></div>
 </section>
 
 <style>
