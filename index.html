@@ -69,6 +69,8 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .lang{font-size:11px;font-weight:700;border:1px solid var(--line);padding:0 5px;border-radius:3px;margin-left:6px;white-space:nowrap}
 .note{font-size:15px;border-left:3px solid var(--accent);padding-left:10px;margin:10px 0}
 .err{color:var(--bad);font-size:14px;margin-top:6px}
+.warnt{color:var(--warn);font-weight:600}
+.vrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.vrow .xs{display:block}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{min-height:38px;padding:4px 14px;font-size:15px;border-color:var(--line);font-weight:500}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -160,7 +162,7 @@ svg.ch{width:100%;display:block;overflow:visible}svg.ch text{fill:currentColor;f
 .rot div{background:var(--card);padding:10px 4px;text-align:center;font-size:13px;border-radius:6px}.rot div.on{background:var(--ink);color:var(--card)}.rot b{display:block;font-size:15px}
 @media(max-width:600px){.rot{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .wl{display:grid;gap:10px}
-details.w{background:var(--card);border-radius:10px}details.w.cur{box-shadow:inset 5px 0 0 var(--accent)}
+details.w{background:var(--card);border-radius:10px}.wpause{border:1px dashed var(--line);border-radius:10px;padding:12px 18px;font-size:14px;color:var(--mut)}.wpause b{color:var(--ink)}details.w.cur{box-shadow:inset 5px 0 0 var(--accent)}
 details.w summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:6.5em minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px}
 details.w summary::-webkit-details-marker{display:none}
 .wn{font-weight:700;font-size:15px}.wd{font-size:13px;color:var(--mut)}.wtt{font-weight:600}
@@ -179,9 +181,9 @@ details.w summary::-webkit-details-marker{display:none}
 .cal .d .n em{font-style:normal;font-weight:500;color:var(--mut);font-size:11px}
 .cal .ses{display:flex;gap:5px;align-items:flex-start;line-height:1.25}
 .cal .ses i{flex:none;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--ink);margin-top:2px}.cal .ses.ok i{background:var(--ink)}
-.cal .hol{color:var(--warn);font-weight:600}.cal .min{margin-top:auto;font-weight:700}
+.cal .hol{color:var(--warn);font-weight:600}.cal .vac{color:var(--mut);font-weight:600}.cal .d.vac{background:var(--pl2)}.cal .min{margin-top:auto;font-weight:700}
 .cal .exam{background:var(--accent);color:#16191f;font-weight:700;border-radius:4px;padding:1px 6px;align-self:flex-start}
-@media(max-width:760px){.cal .d{min-height:62px;padding:5px}.cal .ses span,.cal .hol{display:none}.cal .ses{display:inline-flex}.cal .d .n em{display:none}}
+@media(max-width:760px){.cal .d{min-height:62px;padding:5px}.cal .ses span,.cal .hol,.cal .vac{display:none}.cal .ses{display:inline-flex}.cal .d .n em{display:none}}
 </style>
 <section data-v="cronograma">
  <div class="top"><div><h1>Cronograma</h1><p id="cr-sub"></p></div><a href="#config" class="sm">Mudar datas e rotina</a></div>
@@ -324,10 +326,15 @@ details.w summary::-webkit-details-marker{display:none}
   <div class="card c7"><h3>Datas do plano</h3><p class="sub">Uma semana de largada, 7 semanas de conteúdo, 3 de prática e a semana da prova. O início vai sempre para uma segunda-feira.</p>
    <div class="set"><label>Início da semana 1<input type="date" id="c-start"></label><label>Data da prova<input type="date" id="c-exam"></label><label>&nbsp;<button type="button" class="ghost" id="c-suggest">Usar a data sugerida</button></label></div>
    <p class="sm mut" id="c-dates-info" style="margin:10px 0 0"></p>
+   <p class="sm warnt" id="c-warn" style="margin:6px 0 0" role="status"></p>
    <div class="bk"><button type="button" id="c-shift">Adiar tudo em 1 semana</button><button type="button" class="ghost" id="c-unshift">Adiantar 1 semana</button></div>
    <p class="sm mut" id="c-msg" role="status"></p></div>
   <div class="card c5"><h3>Metas</h3><p class="sub">Metas de prática usadas nos cards e na página de simulados.</p>
    <div class="set" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label>Questões no total<input type="number" id="c-gq" min="50" step="50"></label><label>Simulados completos<input type="number" id="c-gf" min="1" max="12"></label></div></div>
+  <div class="card c12"><h3>Férias</h3><p class="sub">Dias de férias viram folga. Se as férias pegarem todos os dias de estudo de uma semana, o plano pausa e as semanas seguintes andam junto, com a data sugerida da prova. Se pegarem só alguns dias, os temas desses dias passam para os outros dias da mesma semana.</p>
+   <div id="c-vac"></div>
+   <div class="set" style="margin-top:12px"><label>Primeiro dia de férias<input type="date" id="c-vf"></label><label>Último dia de férias<input type="date" id="c-vt"></label><label>&nbsp;<button type="button" id="c-vadd">Adicionar férias</button></label></div>
+   <p class="sm mut" id="c-vmsg" role="status"></p></div>
   <div class="card c12"><h3>Rotina da semana</h3><p class="sub">Horas de AWS em cada dia. Zero é folga. A meta de cada semana é a soma desses dias.</p>
    <div class="days" id="c-days"></div>
    <label class="ck sm" style="margin-top:14px;font-weight:600;display:flex;gap:10px;align-items:center"><input type="checkbox" id="c-hol"> Folga nos feriados (a sessão vira opcional e não conta na meta)</label>
@@ -461,9 +468,11 @@ const monday=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ym
 /* ======== dados ======== */
 const KEY="saa-c03-plataforma-v2",OLD="saa-c03-preparacao-v1",CERT="saa-c03";
 const DEFH={0:2,1:1,2:1,3:1,4:1,5:0,6:2};
-const blank=()=>({v:3,cert:CERT,cfg:{start:"2027-01-04",exam:null,hrs:Object.assign({},DEFH),holOff:true,goalQ:500,goalFull:5,place:"A definir",booked:false,bookedAt:null,lastBackup:null,theme:"auto"},done:{},labs:{},notes:{},sessions:[],sims:[],quiz:[],errs:[],mats:{},qs:{},timer:null});
+const isYmd=x=>/^\d{4}-\d{2}-\d{2}$/.test(x);
+const blank=()=>({v:3,cert:CERT,cfg:{start:"2027-01-04",exam:null,hrs:Object.assign({},DEFH),holOff:true,vac:[],goalQ:500,goalFull:5,place:"A definir",booked:false,bookedAt:null,lastBackup:null,theme:"auto"},done:{},labs:{},notes:{},sessions:[],sims:[],quiz:[],errs:[],mats:{},qs:{},timer:null});
 function normalize(d){const o=Object.assign(blank(),d||{});const c=(d&&d.cfg)||{};o.cfg=Object.assign(blank().cfg,c);
- if(!c.hrs)o.cfg.hrs=Object.assign({},DEFH);delete o.cfg.days;delete o.cfg.wdH;delete o.cfg.weH;delete o.weeks;
+ if(!c.hrs)o.cfg.hrs=Object.assign({},DEFH);
+ o.cfg.vac=(Array.isArray(c.vac)?c.vac:[]).filter(v=>v&&isYmd(v.from)&&isYmd(v.to)&&v.from<=v.to).map(v=>({id:v.id||uid(),from:v.from,to:v.to})).sort((a,b)=>a.from<b.from?-1:1);delete o.cfg.days;delete o.cfg.wdH;delete o.cfg.weH;delete o.weeks;
  ["sessions","sims","quiz","errs"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});["done","labs","notes","mats","qs"].forEach(k=>{if(!o[k]||typeof o[k]!=="object")o[k]={}});
  o.sessions=o.sessions.filter(x=>x.kind!=="outro");o.errs.forEach(e=>{if(e.done&&!e.doneAt)e.doneAt=e.date});o.v=3;o.cert=CERT;return o}
 function fromV1(d){const p=d.profile||{};return normalize({sims:d.sims,quiz:d.quiz,errs:d.errs,mats:p.mats,qs:p.qs,cfg:{place:p.place||"A definir",booked:!!p.booked}})}
@@ -473,15 +482,35 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}cat
 
 /* ======== plano ======== */
 const NW=W.length;
-const wStart=i=>addD(S.cfg.start,7*(i-1));
+const onVac=d=>S.cfg.vac.some(v=>d>=v.from&&d<=v.to);
+const allStudyOnVac=weekMon=>{const ds=studyDows();return ds.length>0&&ds.every(dow=>onVac(addD(weekMon,(dow+6)%7)))};
+function planWeeks(){const c=S.cfg,key=c.start+JSON.stringify(c.vac)+JSON.stringify(c.hrs);if(planWeeks.key===key)return planWeeks.val;
+ const val=[];let m=addD(c.start,-7);
+ for(let i=0;i<NW;i++){for(let skipped=0;skipped<26&&allStudyOnVac(m);skipped++)m=addD(m,7);val.push(m);m=addD(m,7)}
+ planWeeks.key=key;planWeeks.val=val;return val}
+const wStart=i=>{const p=planWeeks();return i<0?addD(p[0],7*i):i<NW?p[i]:addD(p[NW-1],7*(i-NW+1))};
 const wEnd=i=>addD(wStart(i),6);
-function weekIdx(d){const s0=wStart(0);if(d<s0)return -1;const i=Math.floor(diffD(s0,d)/7);return i>=NW?NW:i}
+function weekIdx(d){const p=planWeeks();if(d<p[0])return -1;if(d>addD(p[NW-1],6))return NW;let i=NW-1;while(p[i]>d)i--;return i}
+const inPause=d=>{const i=weekIdx(d);return i>=0&&i<NW&&d>wEnd(i)};
+function pauses(){const out=[];for(let i=1;i<NW;i++){const from=addD(wEnd(i-1),1),to=addD(wStart(i),-1);if(from<=to)out.push({before:i,from,to})}return out}
+const pauseWeeks=list=>list.reduce((a,p)=>a+(diffD(p.from,p.to)+1)/7,0);
 const sugExam=()=>addD(wStart(NW-1),2);
 const examDate=()=>S.cfg.exam||sugExam();
+function examWarn(){const ex=examDate(),during=S.cfg.vac.find(v=>ex>=v.from&&ex<=v.to);
+ if(during)return "A prova cai dentro das férias ("+br(during.from)+" a "+br(during.to)+"). Escolha outra data.";
+ const back=S.cfg.vac.find(v=>v.to<ex&&diffD(v.to,ex)<=14);
+ if(back)return "A prova fica "+diffD(back.to,ex)+" dias depois da volta das férias. O ideal são pelo menos 2 semanas para retomar o ritmo.";
+ if(S.cfg.exam&&ex<wStart(NW-1))return "A prova está antes da semana da prova do plano, que começa em "+brY(wStart(NW-1))+". Use a data sugerida ("+brY(sugExam())+") ou mude a data.";
+ return ""}
 const hOf=dow=>Number(S.cfg.hrs[dow])||0;
 const studyDows=()=>[1,2,3,4,5,6,0].filter(d=>hOf(d)>0);
 const weekCap=()=>studyDows().reduce((a,d)=>a+hOf(d),0);
-function tasks(i){const ds=studyDows(),n=ds.length,R=W[i].r||[],m=R.length;return ds.map((dow,j)=>{const idx=n<=1?0:(n<=m?Math.round(j*(m-1)/(n-1)):j);const label=idx<m?R[idx]:"revisão ativa e questões";const date=addD(wStart(i),(dow+6)%7);const hol=!!(S.cfg.holOff&&HOL[date]);return{id:W[i].k+"-"+dow,i,dow,date,h:hOf(dow),label,hol,extra:label==="descanso"||label==="prova"||(i===NW-1&&date>examDate())}})}
+const OFFPLAN=new Set(["descanso","prova"]);
+function tasks(i){const ds=studyDows(),n=ds.length,R=W[i].r||[],m=R.length;
+ const base=ds.map((dow,j)=>{const idx=n<=1?0:(n<=m?Math.round(j*(m-1)/(n-1)):j);return{dow,date:addD(wStart(i),(dow+6)%7),label:idx<m?R[idx]:"revisão ativa e questões"}});
+ const free=base.filter(b=>!onVac(b.date)),labels=base.filter(b=>!onVac(b.date)||!OFFPLAN.has(b.label)).map(b=>b.label),f=free.length,l=labels.length;
+ return free.map((b,j)=>{const parts=f===n?[b.label]:[...new Set(labels.slice(Math.floor(j*l/f),Math.floor((j+1)*l/f)))],label=parts.join(" + "),hol=!!(S.cfg.holOff&&HOL[b.date]);
+  return{id:W[i].k+"-"+b.dow,i,dow:b.dow,date:b.date,h:hOf(b.dow),label,moved:label!==b.label,hol,extra:parts.every(p=>OFFPLAN.has(p))||(i===NW-1&&b.date>examDate())}})}
 const counted=t=>!t.hol&&!t.extra&&t.i!==0;
 const weekTargetH=i=>tasks(i).filter(counted).reduce((a,t)=>a+t.h,0);
 const planTotalH=()=>W.reduce((a,_,i)=>a+weekTargetH(i),0);
@@ -520,13 +549,13 @@ function weekBars(){const svg=$("ch-week");const Wd=svg.clientWidth||600,H=+svg.
  [0,Math.round(ym/2),Math.floor(ym)].forEach(v=>g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" opacity=".7">${v}h</text>`);
  data.forEach(([a,t],i)=>{const x=P.l+i*bw+bw*.2,w=bw*.6;if(i===ci)g+=`<rect x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${H-P.t-P.b}" fill="currentColor" opacity=".06"/>`;g+=`<rect x="${x}" y="${Y(a)}" width="${w}" height="${Y(0)-Y(a)}" rx="3" style="fill:var(--ink)"><title>Semana ${i}: ${nf(a)}h de ${nf(t)}h</title></rect><line x1="${x-3}" x2="${x+w+3}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--accent)" stroke-width="3"/><text x="${x+w/2}" y="${H-8}" text-anchor="middle" opacity="${i===ci?1:.7}" ${i===ci?'font-weight="700"':""}>${i}</text>`});svg.innerHTML=g}
 function heatmap(){const el=$("hm"),t=today(),days={};S.sessions.forEach(s=>days[s.date]=(days[s.date]||0)+(Number(s.min)||0));let h='<span class="dl"></span>'+[1,2,3,4,5,6,0].map(d=>`<span class="dl">${DN[d][0]}</span>`).join("");
- W.forEach((_,i)=>{h+=`<em>${i}</em>`;for(let k=0;k<7;k++){const d=addD(wStart(i),k),m=days[d]||0,l=m===0?"":m<30?"l1":m<60?"l2":m<120?"l3":"l4";h+=`<i class="${l}${d===t?" t":""}" title="${br(d)}: ${m} min${HOL[d]?" · "+esc(HOL[d]):""}"></i>`}});
+ W.forEach((_,i)=>{h+=`<em>${i}</em>`;for(let k=0;k<7;k++){const d=addD(wStart(i),k),m=days[d]||0,l=m===0?"":m<30?"l1":m<60?"l2":m<120?"l3":"l4";h+=`<i class="${l}${d===t?" t":""}" title="${br(d)}: ${m} min${HOL[d]?" · "+esc(HOL[d]):""}${onVac(d)?" · Férias":""}"></i>`}});
  el.style.gridTemplateColumns=`1.2em repeat(${NW},minmax(12px,1fr))`;el.innerHTML=h}
 function simChart(){const svg=$("ch-sim"),pts=S.sims.slice().sort((a,b)=>a.date<b.date?-1:1);if(!pts.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" opacity=".6" font-size="14">Os simulados registrados aparecem aqui.</text>`;return}
  lineChart(svg,{labels:pts.map(p=>br(p.date)),series:[{v:pts.map(p=>p.ok/p.tot*100)}],yMax:100,bands:[{from:80,to:100,c:"var(--accent)",o:.35}],refs:[72],unit:"%"})}
 
 /* ======== registro ======== */
-function logForm(pre,big){const wk=weekIdx(today()),wa=wk>=0&&wk<NW?minsTo(wEnd(wk),wStart(wk)):0,wt=wk>=0&&wk<NW?weekTargetH(wk):0,td=minsTo(today(),today());
+function logForm(pre,big){const wk=weekIdx(today()),on=wk>=0&&wk<NW&&!inPause(today()),wa=on?minsTo(wEnd(wk),wStart(wk)):0,wt=on?weekTargetH(wk):0,td=minsTo(today(),today());
  return `<div class="logtop"><h3>Registrar estudo</h3><span class="sm mut">Hoje: <b>${td} min</b>${wt?` · semana: <b>${fmtH(wa)}h</b> de ${nf(wt)}h`:""}</span></div>${wt?`<div class="bar8"><i style="width:${clamp(pct(wa/60,wt),0,100)}%"></i></div>`:""}
  <div class="tmr"><b id="${pre}tm">${S.timer?"…":"00:00:00"}</b><button type="button" id="${pre}tb">${S.timer?"Parar e preencher":"Iniciar cronômetro"}</button>${S.timer?`<button type="button" class="ghost sm" id="${pre}tx">Descartar</button>`:""}</div>
  <form class="log" id="${pre}f"><label>Data<input type="date" id="${pre}d" value="${today()}" required></label><label>Minutos<input type="number" id="${pre}m" min="5" max="600" step="5" placeholder="60"></label>
@@ -541,7 +570,7 @@ function mountLog(boxId,pre){const box=$(boxId);if(box.contains(document.activeE
  if($(pre+"tx"))$(pre+"tx").onclick=()=>{S.timer=null;save();render(["dash","horas"])}}
 setInterval(()=>{if(!S.timer)return;const s=Math.floor((Date.now()-S.timer.start)/1000),t=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);["d-tm","h-tm"].forEach(id=>{const el=$(id);if(el)el.textContent=t})},1000);
 
-function taskRow(t,pre){const id=pre+t.id;return `<div class="task${t.hol?" hol":""}"><input type="checkbox" id="${id}" data-tid="${t.id}"${S.done[t.id]?" checked":""}><label for="${id}"><span class="when">${DN[t.dow]} ${br(t.date)} · ${nf(t.h)}h${t.hol?" · "+esc(HOL[t.date])+" (opcional)":""}</span><br>${esc(cap(t.label))}</label></div>`}
+function taskRow(t,pre){const id=pre+t.id;return `<div class="task${t.hol?" hol":""}"><input type="checkbox" id="${id}" data-tid="${t.id}"${S.done[t.id]?" checked":""}><label for="${id}"><span class="when">${DN[t.dow]} ${br(t.date)} · ${nf(t.h)}h${t.hol?" · "+esc(HOL[t.date])+" (opcional)":""}${t.moved?" · reorganizado pelas férias":""}</span><br>${esc(cap(t.label))}</label></div>`}
 function bindTasks(root){root.querySelectorAll("input[data-tid]").forEach(c=>c.onchange=()=>{const id=c.dataset.tid;if(c.checked)S.done[id]=today();else delete S.done[id];save();document.querySelectorAll(`input[data-tid="${id}"]`).forEach(o=>o.checked=c.checked);render(["dash","side","evo","pills","mes"])})}
 
 /* ======== dashboard ======== */
@@ -551,13 +580,14 @@ function renderDash(){const t=today(),ci=weekIdx(t);
  const drag=r.parts.map(p=>[p[0],(100-p[1])*p[2]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>1).slice(0,2).map(x=>x[0].toLowerCase());
  $("r-why").textContent=(r.capped?"Fica limitado a 79 até você fazer 2 simulados completos. ":"")+(drag.length?"O que mais pesa agora: "+drag.join(" e ")+".":"Tudo em dia.");
  $("r-comp").innerHTML=r.parts.map(p=>`<div>${esc(p[0])} <span class="mut xs">peso ${Math.round(p[2]*100)}%</span><b>${Math.round(p[1])}</b><span class="xs mut">${esc(p[3])}</span><div class="bar8"><i style="width:${Math.round(p[1])}%"></i></div></div>`).join("");
- $("d-sub").textContent=ci<0?"O plano começa em "+brY(wStart(1))+". A semana de largada começa em "+brY(wStart(0))+".":ci>=NW?"O plano terminou.":(ci===0?"Semana de largada":"Semana "+ci+" de "+(NW-1))+" · "+W[ci].t;
+ $("d-sub").textContent=ci<0?"O plano começa em "+brY(wStart(1))+". A semana de largada começa em "+brY(wStart(0))+".":ci>=NW?"O plano terminou.":inPause(t)?"Plano pausado nas férias · volta em "+brY(wStart(ci+1))+".":(ci===0?"Semana de largada":"Semana "+ci+" de "+(NW-1))+" · "+W[ci].t;
  mountLog("logcard","d-");
  let td;const dow=new Date().getDay();
  if(ci<0){td=`<h3>Ainda não começou</h3><p class="sub">A largada é em ${brY(wStart(0))}. Ela é opcional e serve para preparar o terreno.</p>`+tasks(0).map(x=>taskRow(x,"d-")).join("")}
  else if(ci>=NW){td=`<h3>Plano concluído</h3><p class="sub">Depois da prova, o próximo passo natural é a Developer Associate, com 50% de desconto.</p>`}
+ else if(inPause(t)){const back=tasks(ci+1).find(x=>!x.hol&&!x.extra);td=`<h3>Férias</h3><p class="sub">O plano está pausado. Ele volta em ${brY(wStart(ci+1))} com a semana ${ci+1}: ${esc(W[ci+1].t)}.</p>${back?`<p class="sm mut">Primeira sessão na volta: ${DN[back.dow]} ${br(back.date)}, ${esc(back.label)}.</p>`:""}`}
  else{const ts=tasks(ci),tt=ts.filter(x=>x.date===t),nx=ts.find(x=>x.date>t&&!x.hol&&!x.extra);
-  td=`<div class="xs mut">${cap(DNL[dow])}, ${br(t)}${HOL[t]?" · "+esc(HOL[t]):""}</div><h3 style="font-size:20px;margin:2px 0 4px">${tt.length?(tt[0].hol?"Feriado: estudar é opcional":"Sua sessão de hoje"):"Hoje é folga"}</h3><p class="sub">${esc(W[ci].t)}</p>${tt.map(x=>taskRow(x,"d-")).join("")}${nx?`<p class="sm mut" style="margin-top:10px">Próxima: ${DN[nx.dow]} ${br(nx.date)}, ${esc(nx.label)}.</p>`:""}
+  td=`<div class="xs mut">${cap(DNL[dow])}, ${br(t)}${HOL[t]?" · "+esc(HOL[t]):""}</div><h3 style="font-size:20px;margin:2px 0 4px">${tt.length?(tt[0].hol?"Feriado: estudar é opcional":"Sua sessão de hoje"):onVac(t)?"Férias: hoje não tem sessão":"Hoje é folga"}</h3><p class="sub">${esc(W[ci].t)}</p>${tt.map(x=>taskRow(x,"d-")).join("")}${nx?`<p class="sm mut" style="margin-top:10px">Próxima: ${DN[nx.dow]} ${br(nx.date)}, ${esc(nx.label)}.</p>`:""}
   <details style="margin-top:8px"><summary class="sm" style="cursor:pointer">Ver a semana inteira</summary>${ts.map(x=>taskRow(x,"dw-")).join("")}</details>`}
  $("today").innerHTML=td;bindTasks($("today"));
  const ex=examDate(),dd=diffD(t,ex),span=Math.max(1,diffD(wStart(0),ex)),el=clamp(diffD(wStart(0),t)/span*100,0,100);
@@ -577,13 +607,15 @@ function renderSide(){const r=readiness();$("sf-idx").textContent=r.idx;$("sf-ba
 function matLinks(ids){return ids.map(id=>{if(id.startsWith("app:")){const d=id.slice(4);return `<a href="#praticar" data-pd="${d}">Plataforma: ${d==="all"?"questões mistas":DOM[d].s}</a>`}const m=MAT[id];return `<a href="${m.u}" target="_blank" rel="noopener">${esc(m.sh||m.t)}</a><span class="xs mut">${esc(m.by)}<span class="lang">${m.l}</span></span>`}).join("")}
 function bindPd(root){root.querySelectorAll("a[data-pd]").forEach(a=>a.onclick=()=>{qcfg.dom=a.dataset.pd;setTimeout(renderQuizCfg,0)})}
 function weekPill(i){const ts=tasks(i).filter(t=>i===0?!t.extra:counted(t)),n=ts.filter(t=>isDone(t)).length;return[n,ts.length]}
-function renderCron(){const ci=weekIdx(today());$("cr-sub").textContent="De "+brY(wStart(0))+" a "+brY(wEnd(NW-1))+" · "+nf(weekCap())+"h por semana · "+nf(planTotalH())+"h no plano · prova sugerida em "+brY(sugExam())+".";
+function cronNotes(){const pw=pauseWeeks(pauses()),w=examWarn();return (pw?" Inclui "+(pw===1?"1 semana":pw+" semanas")+" de pausa nas férias.":"")+(w?" "+w:"")}
+function renderCron(){const ci=weekIdx(today());$("cr-sub").textContent="De "+brY(wStart(0))+" a "+brY(wEnd(NW-1))+" · "+nf(weekCap())+"h por semana · "+nf(planTotalH())+"h no plano · prova sugerida em "+brY(sugExam())+"."+cronNotes();
  $("rot").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${hOf(d)?"on":""}"><b>${DN[d]}</b>${hOf(d)?nf(hOf(d))+"h":"Folga"}</div>`).join("");
- $("weeks").innerHTML=W.map((w,i)=>{const[n,T]=weekPill(i),hol=[...new Set(tasks(i).filter(t=>t.hol).map(t=>HOL[t.date]))],wa=minsTo(wEnd(i),wStart(i)),nk="n-"+w.k;
-  return `<details class="w${i===ci?" cur":""}" data-k="${w.k}"${i===ci||(ci<0&&i===0)?" open":""}><summary><div><div class="wn">${i===0?"Largada":"Semana "+i}</div><div class="wd">${br(wStart(i))} a ${br(wEnd(i))}</div></div><div class="wtt">${esc(w.t)}</div>${hol.length?`<span class="pill hol">${esc(hol.join(", "))}</span>`:"<span></span>"}<span class="pill${T&&n===T?" done":""}" data-pill="${i}">${T&&n===T?"Concluída":n+" de "+T}</span></summary>
+ const ps=pauses();
+ $("weeks").innerHTML=W.map((w,i)=>{const[n,T]=weekPill(i),vacDays=studyDows().map(dow=>addD(wStart(i),(dow+6)%7)).filter(onVac).sort(),hol=[...new Set(tasks(i).filter(t=>t.hol).map(t=>HOL[t.date]))].concat(vacDays.length?["Férias"]:[]),wa=minsTo(wEnd(i),wStart(i)),nk="n-"+w.k,gap=ps.find(p=>p.before===i);
+  return (gap?`<div class="wpause"><b>Pausa nas férias</b> · ${br(gap.from)} a ${br(gap.to)}. O plano volta em ${br(wStart(i))}.</div>`:"")+`<details class="w${i===ci?" cur":""}" data-k="${w.k}"${i===ci||(ci<0&&i===0)?" open":""}><summary><div><div class="wn">${i===0?"Largada":"Semana "+i}</div><div class="wd">${br(wStart(i))} a ${br(wEnd(i))}</div></div><div class="wtt">${esc(w.t)}</div>${hol.length?`<span class="pill hol">${esc(hol.join(", "))}</span>`:"<span></span>"}<span class="pill${T&&n===T?" done":""}" data-pill="${i}">${T&&n===T?"Concluída":n+" de "+T}</span></summary>
   <div class="wb"><div><div class="tags">${w.tp.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${w.nt?`<p class="note">${esc(w.nt)}</p>`:""}<div class="ml"><b class="sm">Materiais da semana</b>${matLinks([...w.b,...w.c,...w.p])}</div>
   ${w.labs.length?`<div class="lab"><h4>Lab da semana</h4><p class="xs mut" style="margin:0 0 4px">Faça no fim de semana. Escolha um ou faça os dois.</p>${w.labs.map((l,j)=>`<div class="task"><input type="checkbox" id="lab-${w.k}-${j}" data-lab="${w.k}-${j}"${S.labs[w.k+"-"+j]?" checked":""}><label for="lab-${w.k}-${j}">${esc(l[0])}<br><span class="xs mut">Ao terminar: ${esc(l[1])}</span></label></div>`).join("")}</div>`:""}</div>
-  <div>${tasks(i).map(t=>taskRow(t,"c-")).join("")}<div class="sm" style="margin-top:8px">Registrado: <b>${fmtH(wa)}h</b> de ${nf(weekTargetH(i))}h</div><div class="bar8" style="margin-top:6px"><i style="width:${clamp(pct(wa/60,weekTargetH(i)),0,100)}%"></i></div>
+  <div>${vacDays.length?`<p class="sm mut" style="margin:0 0 6px">Férias em ${vacDays.map(d=>DN[pd(d).getDay()].toLowerCase()+" "+br(d)).join(", ")}: os temas desses dias foram para os outros dias da semana.</p>`:""}${tasks(i).map(t=>taskRow(t,"c-")).join("")}<div class="sm" style="margin-top:8px">Registrado: <b>${fmtH(wa)}h</b> de ${nf(weekTargetH(i))}h</div><div class="bar8" style="margin-top:6px"><i style="width:${clamp(pct(wa/60,weekTargetH(i)),0,100)}%"></i></div>
   <label for="${nk}" class="sm" style="display:block;margin-top:12px;font-weight:600">Anotações</label><textarea id="${nk}" data-n="${w.k}" placeholder="O que ficou difícil, dúvidas para levar ao grupo">${esc(S.notes[w.k]||"")}</textarea></div></div></details>`}).join("");
  bindTasks($("weeks"));bindPd($("weeks"));$("weeks").querySelectorAll("textarea[data-n]").forEach(x=>x.oninput=()=>{S.notes[x.dataset.n]=x.value;save()});
  $("weeks").querySelectorAll("input[data-lab]").forEach(c=>c.onchange=()=>{if(c.checked)S.labs[c.dataset.lab]=today();else delete S.labs[c.dataset.lab];save()});
@@ -595,7 +627,7 @@ function renderMes(){if(!mCur){const t=today(),s=wStart(0);const base=t<s?s:t;mC
  const byDate={};allTasks().forEach(x=>(byDate[x.date]=byDate[x.date]||[]).push(x));const mins={};S.sessions.forEach(s=>mins[s.date]=(mins[s.date]||0)+(Number(s.min)||0));
  let h=[1,2,3,4,5,6,0].map(d=>`<div class="hd">${DN[d]}</div>`).join("");let d=startC;
  for(let k=0;k<42;k++){const dt=pd(d);if(k>=35&&dt.getMonth()!==m)break;const ts=(byDate[d]||[]).filter(x=>!x.extra),wi=weekIdx(d);
-  h+=`<div class="d${dt.getMonth()!==m?" out":""}${d===t?" today":""}"><div class="n">${dt.getDate()}${dt.getDay()===1&&wi>=0&&wi<NW?`<em>${wi===0?"Largada":"Sem. "+wi}</em>`:""}</div>${HOL[d]?`<span class="hol">${esc(HOL[d])}</span>`:""}${d===ex?`<span class="exam">Prova</span>`:""}${ts.map(x=>`<div class="ses${S.done[x.id]?" ok":""}" title="${esc(cap(x.label))}"><i></i><span>${esc(cap(x.label))}</span></div>`).join("")}${mins[d]?`<span class="min">${mins[d]} min</span>`:""}</div>`;d=addD(d,1)}
+  h+=`<div class="d${dt.getMonth()!==m?" out":""}${d===t?" today":""}${onVac(d)?" vac":""}"><div class="n">${dt.getDate()}${wi>=0&&wi<NW&&d===wStart(wi)?`<em>${wi===0?"Largada":"Sem. "+wi}</em>`:""}</div>${HOL[d]?`<span class="hol">${esc(HOL[d])}</span>`:""}${onVac(d)?`<span class="vac">Férias</span>`:""}${d===ex?`<span class="exam">Prova</span>`:""}${ts.map(x=>`<div class="ses${S.done[x.id]?" ok":""}" title="${esc(cap(x.label))}"><i></i><span>${esc(cap(x.label))}</span></div>`).join("")}${mins[d]?`<span class="min">${mins[d]} min</span>`:""}</div>`;d=addD(d,1)}
  $("cal").innerHTML=h}
 $("m-prev").onclick=()=>{let[y,m]=mCur;m--;if(m<0){m=11;y--}mCur=[y,m];renderMes()};
 $("m-next").onclick=()=>{let[y,m]=mCur;m++;if(m>11){m=0;y++}mCur=[y,m];renderMes()};
@@ -604,12 +636,12 @@ document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>{document.queryS
 
 /* ======== horas ======== */
 let hFilter="all";
-function renderHoras(){mountLog("logcard2","h-");const t=today(),ci=weekIdx(t),wa=ci>=0&&ci<NW?minsTo(wEnd(ci),wStart(ci)):0;
+function renderHoras(){mountLog("logcard2","h-");const t=today(),ci=weekIdx(t),wa=ci>=0&&ci<NW&&!inPause(t)?minsTo(wEnd(ci),wStart(ci)):0;
  $("h-sum").innerHTML=`<div><b>${fmtH(minsTo())}h</b>no total</div><div><b>${nf(planTotalH())}h</b>previstas no plano</div><div><b>${fmtH(wa)}h</b>nesta semana</div><div><b>${S.sessions.length}</b>sessões</div>`;
  const sel=$("h-filter");sel.innerHTML=`<option value="all">Todas as sessões</option>`+W.map((w,i)=>`<option value="${i}">${i===0?"Largada":"Semana "+i} (${br(wStart(i))} a ${br(wEnd(i))})</option>`).join("")+`<option value="out">Fora do plano</option>`;sel.value=hFilter;sel.onchange=()=>{hFilter=sel.value;renderHoras()};
- let l=S.sessions.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);if(hFilter!=="all")l=l.filter(s=>{const i=weekIdx(s.date);return hFilter==="out"?(i<0||i>=NW):String(i)===hFilter});
+ let l=S.sessions.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);if(hFilter!=="all")l=l.filter(s=>{const i=inPause(s.date)?-1:weekIdx(s.date);return hFilter==="out"?(i<0||i>=NW):String(i)===hFilter});
  const tb=$("st").querySelector("tbody");if(tb.contains(document.activeElement)&&document.activeElement.tagName!=="BUTTON")return;
- const wl=d=>{const i=weekIdx(d);return i<0||i>=NW?"fora do plano":i===0?"Largada":"Semana "+i};
+ const wl=d=>{const i=weekIdx(d);return i<0||i>=NW?"fora do plano":inPause(d)?"férias":i===0?"Largada":"Semana "+i};
  tb.innerHTML=l.length?l.map(s=>`<tr data-sid="${esc(s.id)}"><td class="d"><input type="date" data-f="date" value="${esc(s.date)}" aria-label="Data"></td><td class="n"><input type="number" data-f="min" min="5" max="600" step="5" value="${esc(s.min)}" aria-label="Minutos"></td><td><input type="text" data-f="note" value="${esc(s.note)}" aria-label="Nota" placeholder="Nota"></td><td class="xs mut wkl">${wl(s.date)}</td><td><button class="ghost sm" data-del="1">Apagar</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Nenhuma sessão ${hFilter==="all"?"registrada ainda.":"neste filtro."}</td></tr>`;
  tb.querySelectorAll("tr[data-sid]").forEach(tr=>{const s=S.sessions.find(x=>x.id===tr.dataset.sid);tr.querySelectorAll("[data-f]").forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f;let v=inp.value;if(f==="min"){v=parseInt(v);if(isNaN(v)||v<5||v>600){inp.value=s.min;return}}if(f==="date"&&!v){inp.value=s.date;return}s[f]=v;save();render(["dash","side","evo","cron"]);if(f==="date")tr.querySelector(".wkl").textContent=wl(v)});
   tr.querySelector("[data-del]").onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S.sessions=S.sessions.filter(x=>x.id!==s.id);save();render(["dash","side","evo","cron","horas"])}else{b.dataset.c="1";b.textContent="Confirmar"}}})}
@@ -688,10 +720,22 @@ document.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{document.queryS
 /* ======== configurações ======== */
 function renderCfg(){const c=S.cfg;$("c-start").value=c.start;$("c-exam").value=examDate();$("c-hol").checked=!!c.holOff;$("c-gq").value=c.goalQ;$("c-gf").value=c.goalFull;$("c-place").value=c.place;$("c-booked").checked=!!c.booked;
  $("c-dates-info").textContent="Largada em "+brY(wStart(0))+" · semana da prova começa em "+brY(wStart(NW-1))+" · data sugerida para a prova: "+brY(sugExam())+".";
- $("c-target").innerHTML="Meta de <b>"+nf(weekCap())+"h por semana</b> e "+nf(planTotalH())+"h no plano inteiro, já descontados os feriados. Uma Associate costuma pedir de 60 a 90 horas.";
+ $("c-target").innerHTML="Meta de <b>"+nf(weekCap())+"h por semana</b> e "+nf(planTotalH())+"h no plano inteiro, já descontados os feriados"+(c.vac.length?" e as férias":"")+". Uma Associate costuma pedir de 60 a 90 horas.";
  const opts=[0,.5,1,1.5,2,2.5,3,4];$("c-days").innerHTML=[1,2,3,4,5,6,0].map(d=>`<label>${DN[d]}<select data-day="${d}">${opts.map(o=>`<option value="${o}">${o?nf(o)+"h":"Folga"}</option>`).join("")}</select></label>`).join("");
  $("c-days").querySelectorAll("select").forEach(s=>{s.value=String(hOf(+s.dataset.day));s.onchange=()=>{c.hrs[s.dataset.day]=parseFloat(s.value);save();render()}});
+ $("c-warn").textContent=examWarn();
+ $("c-vac").innerHTML=c.vac.length?c.vac.map(v=>`<div class="vrow"><div><b>${DN[pd(v.from).getDay()]} ${brY(v.from)} a ${DN[pd(v.to).getDay()].toLowerCase()} ${brY(v.to)}</b><span class="xs mut">${diffD(v.from,v.to)+1} dias · ${esc(vacEffect(v))}</span></div><button type="button" class="ghost sm" data-vdel="${esc(v.id)}">Remover</button></div>`).join(""):`<p class="sm mut">Nenhum período cadastrado.</p>`;
+ $("c-vac").querySelectorAll("[data-vdel]").forEach(b=>b.onclick=()=>{S.cfg.vac=S.cfg.vac.filter(v=>v.id!==b.dataset.vdel);save();mCur=null;render();$("c-vmsg").textContent="Período removido. O plano e o cronograma já foram atualizados."});
  $("b-last").textContent=c.lastBackup?new Date(c.lastBackup).toLocaleString("pt-BR"):"nunca"}
+function vacEffect(v){const pw=pauseWeeks(pauses().filter(p=>p.from<=v.to&&p.to>=v.from)),out=[];
+ if(pw)out.push("pausa o plano por "+(pw===1?"1 semana":pw+" semanas"));
+ W.forEach((_,i)=>{const k=studyDows().filter(dow=>{const d=addD(wStart(i),(dow+6)%7);return d>=v.from&&d<=v.to}).length;if(k)out.push((i===0?"largada":"semana "+i)+" com "+k+(k===1?" dia":" dias")+" a menos")});
+ if(!out.length)out.push(v.to<wStart(0)?"antes do plano: não muda nada":v.from>wEnd(NW-1)?"depois do fim do plano: não muda nada":"não pega dias de estudo");
+ return cap(out.join(" · "))}
+$("c-vadd").onclick=()=>{const a=$("c-vf").value,b=$("c-vt").value,say=t=>{$("c-vmsg").textContent=t};
+ if(!a||!b)return say("Preencha o primeiro e o último dia.");if(b<a)return say("O último dia vem antes do primeiro.");if(diffD(a,b)>90)return say("Cadastre períodos de até 90 dias.");
+ if(S.cfg.vac.some(v=>a<=v.to&&b>=v.from))return say("Esse período se sobrepõe a outro já cadastrado.");
+ S.cfg.vac.push({id:uid(),from:a,to:b});S.cfg.vac.sort((x,y)=>x.from<y.from?-1:1);save();mCur=null;render();$("c-vf").value="";$("c-vt").value="";say("Férias adicionadas. O plano e o cronograma já foram atualizados.")};
 $("c-start").onchange=e=>{const v0=e.target.value;if(!v0)return;const m=monday(v0);S.cfg.start=m;save();mCur=null;render();$("c-msg").textContent=m!==v0?"Ajustei para a segunda-feira, "+brY(m)+".":""};
 $("c-exam").onchange=e=>{if(!e.target.value)return;S.cfg.exam=e.target.value;save();render(["side","dash","cfg","cron"])};
 $("c-suggest").onclick=()=>{S.cfg.exam=null;save();render()};

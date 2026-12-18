@@ -27,6 +27,7 @@ Plataforma pessoal de estudos para a certificação **AWS Certified Solutions Ar
   - data de início e data da prova;
   - horas de cada dia da semana (zero é folga);
   - folga nos feriados;
+  - férias: dias de folga que pausam o plano quando pegam a semana inteira de estudo;
   - metas, tema e backup.
 
 ## Seus dados
